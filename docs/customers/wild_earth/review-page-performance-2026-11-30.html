@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Earth Review Page Performance</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --ring:rgba(11,11,11,.10); --band:rgba(11,11,11,.035); --band-2:rgba(11,11,11,.07);
+  --s1:#257de0; --s1-soft:#9dc8f7; --s2:#f47230; --s3:#00b894;
+  --good:#006c10; --bad:#b3261e; --warn-bg:#fff6e0; --warn-ink:#6b4b00; --warn-line:#f2c14e;
+  --chip:#eef3fb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+    --ring:rgba(255,255,255,.10); --band:rgba(255,255,255,.04); --band-2:rgba(255,255,255,.08);
+    --s1:#338ced; --s1-soft:#1b64be; --s2:#e76624; --s3:#00a888;
+    --good:#53c556; --bad:#ff8a80; --warn-bg:#2b2410; --warn-ink:#f5d77a; --warn-line:#8a6d1c;
+    --chip:#1f2733;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --ring:rgba(255,255,255,.10); --band:rgba(255,255,255,.04); --band-2:rgba(255,255,255,.08);
+  --s1:#338ced; --s1-soft:#1b64be; --s2:#e76624; --s3:#00a888;
+  --good:#53c556; --bad:#ff8a80; --warn-bg:#2b2410; --warn-ink:#f5d77a; --warn-line:#8a6d1c;
+  --chip:#1f2733;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 16px 64px}
+a{color:var(--s1)}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:22px;margin:0}
+h3{font-size:16px;margin:28px 0 8px}
+p{margin:0 0 12px}
+.lede{color:var(--ink-2);margin-bottom:20px}
+.muted{color:var(--ink-2)}
+.card,.chart-card,.acct{background:var(--surface);border:1px solid var(--ring);border-radius:12px}
+.card{padding:20px;margin:16px 0}
+.acct{padding:24px;margin:28px 0}
+.acct-head{border-bottom:1px solid var(--grid);padding-bottom:12px;margin-bottom:16px}
+.meta{color:var(--ink-2);font-size:13px;margin:4px 0 0;overflow-wrap:anywhere}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.summary .card{margin:0}
+.summary h3{margin-top:0}
+.verdict{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);margin-left:6px;vertical-align:2px}
+ul{margin:0 0 12px;padding-left:20px} li{margin:4px 0}
+.flag{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px}
+.flag strong{color:inherit}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:8px 0 18px}
+.tile{border:1px solid var(--ring);border-radius:10px;padding:12px 14px}
+.tl{font-size:12px;color:var(--ink-2)} .tv{font-size:26px;font-weight:600;line-height:1.25;margin:2px 0} .ts{font-size:12px;color:var(--ink-2)}
+.kpi-cap{font-size:13px;color:var(--ink-2);margin:0}
+.delta{font-weight:600;font-size:12px;white-space:nowrap}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)} .delta.flat{color:var(--ink-2)}
+.chart-card{padding:16px 16px 8px;margin:14px 0;border-radius:10px}
+.chart-card h3{margin:0 0 2px}
+.sub{color:var(--ink-2);font-size:13px;margin-bottom:8px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid currentColor}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:150px;display:none;z-index:2}
+.tip .d{color:var(--ink-2);margin-bottom:4px}
+.tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .r b{font-variant-numeric:tabular-nums}
+.tip .k{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.tip .k i{display:inline-block;width:12px;border-top:2px solid}
+.tbl{overflow-x:auto;border:1px solid var(--ring);border-radius:10px;margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--ink-2);background:var(--band);position:sticky;top:0}
+tbody th{font-weight:500}
+tr:last-child td,tr:last-child th{border-bottom:0}
+tr.short td,tr.short th{background:var(--warn-bg)}
+.note{display:block;font-size:11px;color:var(--ink-2);font-weight:400}
+.status{font-weight:600;white-space:nowrap}
+.ok::before{content:"✓ ";color:var(--good)} .no::before{content:"✕ ";color:var(--bad)} .wa::before{content:"! ";color:var(--warn-ink)}
+td.wrap,th.wrap{white-space:normal;min-width:220px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-size:13px}
+.toc a{text-decoration:none;background:var(--chip);padding:4px 10px;border-radius:99px;color:var(--ink)}
+pre{background:var(--band);border:1px solid var(--ring);border-radius:8px;padding:12px;overflow-x:auto;font-size:12px;line-height:1.45}
+footer{color:var(--ink-2);font-size:12px;margin-top:32px}
+@media (max-width:600px){ .acct{padding:16px} h1{font-size:23px} .tv{font-size:22px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Wild Earth Review Page Performance</h1>
+  <p class="lede">Google Search performance of wildearth.com.au/view/reviews · prepared 30 Nov 2026 · Search Console data to 27 Nov 2026</p>
+  <nav class="toc"><a href="#summary">Summary</a><a href="#we">Performance</a><a href="#seo">Page checks</a><a href="#recs">Recommendations</a><a href="#history">History</a><a href="#method">About the data</a></nav>
+</header>
+
+<section id="summary">
+<h2 style="margin-top:28px">Summary</h2>
+<div class="card">
+  <h3>Wild Earth <span class="verdict">Growing, in line with demand lately</span></h3>
+  <ul>
+    <li><strong>Equal 14-day windows</strong> (Nov 14–27, 14 observed days, vs Oct 31–Nov 13, 13 observed days because Nov 11 is missing): review-page impressions rose <strong>19%</strong> (47.5 → 56.6 a day) and whole-site impressions <strong>18%</strong> (78,149 → 92,470). Brand review and legitimacy searches across all pages rose 23% (63.2 → 77.4). On this basis the page grew with demand.</li>
+    <li><strong>Since the previous check</strong> (Oct 24–Nov 6, 14 of 14 days → Nov 7–27, 20 of 21 days): review page 31.9 → 54.6 impressions a day (+71%), whole site +21%, brand review and legitimacy searches +51%. The page grew faster than the site, which is consistent with better visibility after the October fix. This does not on its own prove a ranking gain: brand demand rose too, the query mix shifted, and Black Friday falls at the end of the window.</li>
+    <li>The review page now receives 48% of the impressions for brand review and legitimacy searches (36.1 of 75.1 a day, up from 36%), at an average position of 4.4 against 4.6 for the homepage.</li>
+    <li>Core queries are <strong>mixed</strong> (Oct 24–Nov 6 → Nov 7–27). Better: "is wildearth legit" 5.1 → 4.3, "wild earth australia reviews" 4.4 → 3.9, "wildearth reviews" 3.9 → 3.6. Worse: "wild earth reviews" 3.5 → 3.8, "is wild earth legit" 4.8 → 5.5. Flat: "wild earth trading co reviews" 3.9 → 3.8, "is wild earth a legit website" 5.0 → 5.1.</li>
+    <li><strong>Clicks are the weak point:</strong> 7 clicks in 20 observed days (CTR 0.64%) at position ~5. The page title, meta description and structured data each quote a different rating and review count (see Page checks).</li>
+  </ul>
+</div>
+<div class="flag"><strong>Reading these figures.</strong> 11 Nov is missing from the Search Console data, so the Oct 31–Nov 13 and Nov 7–27 windows have one day fewer than their calendar span; every per-day figure divides by the days actually present. Nov 26–27 include Black Friday demand (whole-site impressions 106–116k a day). Search Console only reports queries above its privacy threshold, so all figures are lower bounds.</div>
+</section>
+
+
+<section class="acct" id="we">
+  <div class="acct-head"><h2>Wild Earth</h2><p class="meta"><a href="https://www.wildearth.com.au/view/reviews">https://www.wildearth.com.au/view/reviews</a> · JSON-LD pageUrl fix 15 Oct 2026 (host fixes live by 20 Oct) · data to 2026-11-27</p></div>
+  <p class="kpi-cap">Equal calendar windows: Nov 14–27 (14 observed days) vs Oct 31–Nov 13 (13 observed days, Nov 11 missing), per observed day. Positions here come from rounded daily values, so they are approximate; the window table below is exact.</p>
+  <div class="tiles"><div class="tile"><div class="tl">Impressions / day</div><div class="tv">56.6</div><div class="ts"><span class="delta up">▲ 19%</span> vs 47.5</div></div><div class="tile"><div class="tl">Clicks (14 days)</div><div class="tv">5</div><div class="ts"><span class="delta up">▲ 25%</span> vs 4</div></div><div class="tile"><div class="tl">CTR</div><div class="tv">0.6%</div><div class="ts"><span class="delta flat">▼ 0.0</span> vs 0.7%</div></div><div class="tile"><div class="tl">Avg position</div><div class="tv">5.0</div><div class="ts"><span class="delta flat">▲ 0.1</span> vs 4.9</div></div><div class="tile"><div class="tl">Site impressions / day</div><div class="tv">92,470</div><div class="ts"><span class="delta up">▲ 18%</span> vs 78,149 (control)</div></div></div>
+  <div class="tbl" style="margin-bottom:18px"><table><thead><tr><th>Equal 14-day windows</th><th>Observed days</th><th>Review impr/day</th><th>Clicks</th><th>CTR</th><th>Pos (approx)</th><th>Brand review/legit impr/day (all pages)</th><th>Site impr/day</th><th>Site clicks/day</th><th>Site pos (approx)</th><th>Homepage pos (approx)</th></tr></thead><tbody><tr><th scope='row'>Oct 31–Nov 13</th><td>13 of 14</td><td>47.5 </td><td>4</td><td>0.7%</td><td>4.9</td><td>63.15 </td><td>78,149 </td><td>799</td><td>10.3</td><td>10.9</td></tr><tr><th scope='row'>Nov 14–27</th><td>14 of 14</td><td>56.6 <span class="delta up">▲ 19%</span></td><td>5</td><td>0.6%</td><td>5.0</td><td>77.43 <span class="delta up">▲ 23%</span></td><td>92,470 <span class="delta up">▲ 18%</span></td><td>830</td><td>9.2</td><td>9.1</td></tr></tbody></table></div>
+  <div class="chart-card"><h3>Review page impressions per day</h3><p class="sub">Daily impressions with the 7-day average. Shaded bands are the History check windows.</p><div class="chart" data-chart="daily" data-acct="we"></div></div>
+  <div class="chart-card"><h3>Review page vs brand demand vs whole site</h3><p class="sub">Weekly impressions per day, indexed to the first window after the change (= 100). A review page rising faster than the site and brand searches suggests better visibility; it doesn't prove a ranking gain on its own (query mix and seasonality also move it).</p><div class="chart" data-chart="index" data-acct="we"></div></div>
+  <div class="chart-card"><h3>Average Google position by week</h3><p class="sub">Lower is better. Review page against the homepage; impression-weighted from daily values.</p><div class="chart" data-chart="pos" data-acct="we"></div></div>
+  <h3>By check window <span class="muted">(exact)</span></h3>
+  <div class="tbl"><table><thead><tr><th>Window</th><th>Observed days</th><th>Impr/day</th><th>Clicks</th><th>CTR</th><th>Avg pos</th><th>Homepage impr/day</th><th>Homepage pos</th><th>Site impr/day</th><th>Site clicks/day</th><th>Site CTR</th><th>Site pos</th></tr></thead><tbody><tr class=""><th scope="row">Aug 30–Sep 20<span class="note">shown Sep 16–20 only (47 impressions)</span></th><td>22 of 22</td>
+<td>2.1 </td><td>0</td><td>0.0%</td>
+<td>5.1</td><td>4,504</td><td>8.1</td><td>77,414 </td><td>734</td><td>0.95%</td><td>10.7</td></tr><tr class=""><th scope="row">Sep 21–Oct 16<span class="note">0 impressions Sep 21–Oct 15; 9 on Oct 16</span></th><td>26 of 26</td>
+<td>0.3 <span class="delta down">▼ 86%</span></td><td>0</td><td>0.0%</td>
+<td>5.2</td><td>4,338</td><td>8.5</td><td>70,040 <span class="delta down">▼ 10%</span></td><td>633</td><td>0.90%</td><td>9.8</td></tr><tr class=""><th scope="row">Oct 17–23<span class="note">shown daily again from Oct 16</span></th><td>7 of 7</td>
+<td>20.7 <span class="delta up">▲ 6800%</span></td><td>0</td><td>0.0%</td>
+<td>6.5</td><td>3,820</td><td>9.6</td><td>70,663 <span class="delta flat">▲ 1%</span></td><td>616</td><td>0.87%</td><td>11.3</td></tr><tr class=""><th scope="row">Oct 24–Nov 6<span class="note"></span></th><td>14 of 14</td>
+<td>31.9 <span class="delta up">▲ 54%</span></td><td>3</td><td>0.7%</td>
+<td>5.1</td><td>3,698</td><td>10.0</td><td>73,826 <span class="delta up">▲ 4%</span></td><td>711</td><td>0.96%</td><td>10.3</td></tr><tr class=""><th scope="row">Nov 7–27<span class="note">Nov 11 missing; Black Friday at the end</span></th><td>20 of 21</td>
+<td>54.6 <span class="delta up">▲ 71%</span></td><td>7</td><td>0.6%</td>
+<td>5.0</td><td>4,858</td><td>9.5</td><td>88,964 <span class="delta up">▲ 21%</span></td><td>822</td><td>0.92%</td><td>9.5</td></tr></tbody></table></div>
+  <h3>Who wins the brand review and legitimacy searches</h3>
+  <p class="sub">Searches matching the brand plus review / legit / scam / trust, across all pages. Per day; the review page's share of all such impressions in brackets.</p>
+  <div class="tbl"><table><thead><tr><th>Window</th><th>All pages</th><th>Review page</th><th>Pos</th><th>Clicks</th><th>Homepage</th><th>Pos</th><th>Clicks</th><th>Larger</th></tr></thead><tbody><tr class=""><th scope="row">Aug 30–Sep 20</th><td>26.1</td><td>1.2 <span class="muted">(5%)</span></td><td>5.3</td><td>0</td>
+<td>11.8</td><td>2.9</td><td>6</td><td>Homepage</td></tr><tr class=""><th scope="row">Sep 21–Oct 16</th><td>15.8</td><td>0.3 <span class="muted">(2%)</span></td><td>5.0</td><td>0</td>
+<td>7.5</td><td>2.6</td><td>3</td><td>Homepage</td></tr><tr class=""><th scope="row">Oct 17–23</th><td>50.6</td><td>14.6 <span class="muted">(29%)</span></td><td>5.8</td><td>0</td>
+<td>11.4</td><td>5.2</td><td>2</td><td>Review page</td></tr><tr class=""><th scope="row">Oct 24–Nov 6</th><td>49.7</td><td>18.1 <span class="muted">(36%)</span></td><td>4.4</td><td>3</td>
+<td>14.9</td><td>5.4</td><td>1</td><td>Review page</td></tr><tr class=""><th scope="row">Nov 7–27</th><td>75.1</td><td>36.1 <span class="muted">(48%)</span></td><td>4.4</td><td>7</td>
+<td>14.7</td><td>4.6</td><td>4</td><td>Review page</td></tr></tbody></table></div>
+  <h3>Core queries: position · impressions</h3>
+  <div class="tbl"><table><thead><tr><th>Query</th><th>Aug 30–Sep 20</th><th>Sep 21–Oct 16</th><th>Oct 17–23</th><th>Oct 24–Nov 6</th><th>Nov 7–27</th></tr></thead><tbody><tr><th scope='row'>wild earth reviews</th><td>5.7<span class='muted'> · 7</span></td><td>4.5<span class='muted'> · 2</span></td><td>4.3<span class='muted'> · 16</span></td><td>3.5<span class='muted'> · 44</span></td><td>3.8<span class='muted'> · 96</span></td></tr><tr><th scope='row'>wildearth reviews</th><td>1.0<span class='muted'> · 1</span></td><td class='muted'>—</td><td>6.8<span class='muted'> · 6</span></td><td>3.9<span class='muted'> · 33</span></td><td>3.6<span class='muted'> · 74</span></td></tr><tr><th scope='row'>wild earth trading co reviews</th><td class='muted'>—</td><td class='muted'>—</td><td>5.2<span class='muted'> · 10</span></td><td>3.9<span class='muted'> · 21</span></td><td>3.8<span class='muted'> · 158</span></td></tr><tr><th scope='row'>is wildearth legit</th><td>4.7<span class='muted'> · 3</span></td><td>7.0<span class='muted'> · 1</span></td><td>6.1<span class='muted'> · 15</span></td><td>5.1<span class='muted'> · 41</span></td><td>4.3<span class='muted'> · 129</span></td></tr><tr><th scope='row'>is wild earth legit</th><td>5.1<span class='muted'> · 7</span></td><td class='muted'>—</td><td>5.0<span class='muted'> · 11</span></td><td>4.8<span class='muted'> · 29</span></td><td>5.5<span class='muted'> · 83</span></td></tr><tr><th scope='row'>is wild earth a legit website</th><td>5.3<span class='muted'> · 3</span></td><td>3.5<span class='muted'> · 2</span></td><td>7.1<span class='muted'> · 10</span></td><td>5.0<span class='muted'> · 37</span></td><td>5.1<span class='muted'> · 91</span></td></tr><tr><th scope='row'>is wildearth com au legit</th><td class='muted'>—</td><td class='muted'>—</td><td class='muted'>—</td><td>4.3<span class='muted'> · 8</span></td><td>4.6<span class='muted'> · 23</span></td></tr><tr><th scope='row'>wild earth australia reviews</th><td>5.7<span class='muted'> · 3</span></td><td class='muted'>—</td><td>4.5<span class='muted'> · 6</span></td><td>4.4<span class='muted'> · 13</span></td><td>3.9<span class='muted'> · 32</span></td></tr></tbody></table></div>
+</section>
+
+<section id="seo" class="card">
+<h2>Page checks</h2>
+<p class="sub">Live page fetched on 30 Nov 2026.</p>
+<div class="tbl"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">URL status</th><td class="status ok wrap">200. /view/reviews/ redirects (301) to /view/reviews; /reviews redirects to the homepage</td></tr>
+<tr><th scope="row">Canonical</th><td class="status wa wrap">Relative "/view/reviews". Valid, but an absolute URL is safer</td></tr>
+<tr><th scope="row">Title</th><td class="status wa wrap">"Wild Earth Reviews | 4.8/5 from 19,000+ Verified Customers"</td></tr>
+<tr><th scope="row">Meta description</th><td class="status wa wrap">"Is Wild Earth legit? Read 40,000+ verified customer reviews: rated 4.8/5 for service and 4.7/5 for gear…"</td></tr>
+<tr><th scope="row">H1</th><td class="status ok">"WILD EARTH REVIEWS"</td></tr>
+<tr><th scope="row">Structured data page URL</th><td class="status ok wrap">https://www.wildearth.com.au/view/reviews (matches the page; the September issue is fixed)</td></tr>
+<tr><th scope="row">Structured data rating</th><td class="status wa wrap">4.68 from 24,895 reviews, which differs from the title (4.8 from 19,000+) and the meta description (40,000+)</td></tr>
+<tr><th scope="row">Content freshness</th><td class="status ok">Reviews refreshed 30 Nov 2026, 02:00 UTC</td></tr>
+<tr><th scope="row">Indexing</th><td class="status ok wrap">No noindex on the page; robots.txt does not block /view/</td></tr>
+<tr><th scope="row">Server-rendered reviews</th><td class="status ok">10 review cards in the page HTML</td></tr>
+<tr><th scope="row">Rich results</th><td class="wrap">Google does not show review stars for a business rating its own site, so the structured data helps Google understand the page but will not add stars. Judge the page by position and click-through rate.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="recs" class="card">
+<h2>Recommendations</h2>
+<ul>
+  <li><strong>Make the search snippet consistent to lift clicks (highest priority).</strong> At position ~5 for "is wildearth legit" and "wild earth reviews" the page gets a 0.6% click-through rate. Use one source for the rating and review count in the title, meta description and structured data (4.68 from 24,895 today). Drop "verified" unless every counted review is order-verified. Answer "Is Wild Earth legit?" directly in the first sentence of the description.</li>
+  <li>Make the canonical URL absolute (https://www.wildearth.com.au/view/reviews) and add an og:url tag.</li>
+  <li>The About Us page also appears for brand review and legitimacy searches (209 impressions since Nov 7, no clicks). A prominent link from About Us to the review page helps Google show the right page.</li>
+  <li>Check again after Black Friday week, as Nov 26–27 are inflated by seasonal demand.</li>
+</ul>
+</section>
+
+<section id="history" class="card">
+<h2>History</h2>
+<p class="sub">Review-page impressions per day at each check. "Days" are observed days of calendar days; per-day figures divide by observed days.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked</th><th>Window</th><th>Days</th><th>Impr/day</th><th>Avg pos</th><th>Clicks</th><th>CTR</th><th>Site impr/day</th></tr></thead>
+<tbody>
+<tr><td>2026-10-26</td><td>Oct 17–23</td><td>7 of 7</td><td>20.7</td><td>6.5</td><td>0</td><td>0.0%</td><td>~70,700</td></tr>
+<tr><td>2026-11-09</td><td>Oct 24–Nov 6</td><td>14 of 14</td><td>31.9</td><td>5.1</td><td>3</td><td>0.7%</td><td>~73,800</td></tr>
+<tr style="font-weight:600"><td>2026-11-30</td><td>Nov 7–27 (Nov 11 missing)</td><td>20 of 21</td><td>54.6</td><td>5.0</td><td>7</td><td>0.6%</td><td>~89,000</td></tr>
+</tbody></table></div>
+<div class="chart-card" style="margin-top:16px"><h3>Review page impressions per day across checks</h3><p class="sub">One point per check window.</p><div class="chart" data-chart="history"></div></div>
+</section>
+
+<section id="method" class="card">
+<h2>About the data</h2>
+<ul>
+  <li>Source: Google Search Console for wildearth.com.au, page https://www.wildearth.com.au/view/reviews, Aug 30–Nov 27 2026. No duplicate rows; one missing day (Nov 11).</li>
+  <li>Positions are averages weighted by impressions. Check windows have different lengths, so compare the per-day figures; trend statements use equal 14-day windows with the whole-site and brand-search figures for the same days.</li>
+  <li>"Brand review and legitimacy searches" are searches containing Wild Earth together with review, legit, scam or trust. "Whole site" is every page and query on the property and serves as the demand control.</li>
+  <li>Weekly charts and the 14-day comparison are computed from daily totals (daily positions rounded to 0.1), so their positions are approximate; the window tables are exact.</li>
+</ul>
+</section>
+<footer>Prepared by StackTome · 30 November 2026</footer>
+</main>
+
+<script>
+const DATA = {"we": {"name": "Wild Earth", "weekly": [{"week": "2026-08-24", "days": 1, "rv_day": 0.0, "rv_pos": null, "rv_clicks": 0, "hp_pos": 8.9, "site_day": 77943, "site_clicks_day": 878, "brand_day": 34.0}, {"week": "2026-08-31", "days": 7, "rv_day": 0.0, "rv_pos": null, "rv_clicks": 0, "hp_pos": 8.2, "site_day": 79612, "site_clicks_day": 769, "brand_day": 27.3}, {"week": "2026-09-07", "days": 7, "rv_day": 0.0, "rv_pos": null, "rv_clicks": 0, "hp_pos": 7.8, "site_day": 83358, "site_clicks_day": 783, "brand_day": 25.7}, {"week": "2026-09-14", "days": 7, "rv_day": 6.7, "rv_pos": 5.2, "rv_clicks": 0, "hp_pos": 8.1, "site_day": 69198, "site_clicks_day": 628, "brand_day": 24.3}, {"week": "2026-09-21", "days": 7, "rv_day": 0.0, "rv_pos": null, "rv_clicks": 0, "hp_pos": 8.4, "site_day": 69511, "site_clicks_day": 643, "brand_day": 17.6}, {"week": "2026-09-28", "days": 7, "rv_day": 0.0, "rv_pos": null, "rv_clicks": 0, "hp_pos": 8.4, "site_day": 71230, "site_clicks_day": 648, "brand_day": 13.0}, {"week": "2026-10-05", "days": 7, "rv_day": 0.0, "rv_pos": null, "rv_clicks": 0, "hp_pos": 8.8, "site_day": 71208, "site_clicks_day": 642, "brand_day": 13.9}, {"week": "2026-10-12", "days": 7, "rv_day": 7.4, "rv_pos": 6.4, "rv_clicks": 0, "hp_pos": 8.5, "site_day": 67731, "site_clicks_day": 613, "brand_day": 33.3}, {"week": "2026-10-19", "days": 7, "rv_day": 20.4, "rv_pos": 6.2, "rv_clicks": 0, "hp_pos": 9.6, "site_day": 72517, "site_clicks_day": 627, "brand_day": 52.1}, {"week": "2026-10-26", "days": 7, "rv_day": 21.1, "rv_pos": 5.2, "rv_clicks": 2.0, "hp_pos": 9.7, "site_day": 72101, "site_clicks_day": 662, "brand_day": 27.9}, {"week": "2026-11-02", "days": 7, "rv_day": 52.6, "rv_pos": 4.9, "rv_clicks": 1.0, "hp_pos": 11.0, "site_day": 78264, "site_clicks_day": 802, "brand_day": 72.4}, {"week": "2026-11-09", "days": 6, "rv_day": 45.7, "rv_pos": 5.0, "rv_clicks": 2.0, "hp_pos": 10.4, "site_day": 81593, "site_clicks_day": 803, "brand_day": 63.5}, {"week": "2026-11-16", "days": 7, "rv_day": 56.0, "rv_pos": 4.6, "rv_clicks": 1.0, "hp_pos": 9.3, "site_day": 90928, "site_clicks_day": 776, "brand_day": 78.6}, {"week": "2026-11-23", "days": 5, "rv_day": 63.0, "rv_pos": 5.5, "rv_clicks": 4.0, "hp_pos": 8.5, "site_day": 96905, "site_clicks_day": 886, "brand_day": 84.0}], "base": {"rv": 20.714285714285715, "site": 70663.0, "brand": 50.57142857142857}, "daily": [{"d": "2026-08-30", "rv": null, "c": null, "p": null, "s": 77943.0, "sc": 878.0, "sp": 10.85, "hp": 5073.0, "hc": 122.0, "hpp": 8.9, "b": 34.0}, {"d": "2026-08-31", "rv": null, "c": null, "p": null, "s": 77940.0, "sc": 827.0, "sp": 11.48, "hp": 4919.0, "hc": 110.0, "hpp": 9.0, "b": 30.0}, {"d": "2026-09-01", "rv": null, "c": null, "p": null, "s": 74185.0, "sc": 746.0, "sp": 10.74, "hp": 4813.0, "hc": 99.0, "hpp": 8.4, "b": 13.0}, {"d": "2026-09-02", "rv": null, "c": null, "p": null, "s": 76047.0, "sc": 767.0, "sp": 10.6, "hp": 4713.0, "hc": 106.0, "hpp": 8.1, "b": 12.0}, {"d": "2026-09-03", "rv": null, "c": null, "p": null, "s": 71987.0, "sc": 670.0, "sp": 11.29, "hp": 4320.0, "hc": 89.0, "hpp": 8.4, "b": 46.0}, {"d": "2026-09-04", "rv": null, "c": null, "p": null, "s": 82337.0, "sc": 749.0, "sp": 10.92, "hp": 5134.0, "hc": 90.0, "hpp": 7.7, "b": 15.0}, {"d": "2026-09-05", "rv": null, "c": null, "p": null, "s": 87511.0, "sc": 822.0, "sp": 10.21, "hp": 5322.0, "hc": 102.0, "hpp": 7.8, "b": 27.0}, {"d": "2026-09-06", "rv": null, "c": null, "p": null, "s": 87276.0, "sc": 803.0, "sp": 10.29, "hp": 5048.0, "hc": 98.0, "hpp": 7.9, "b": 48.0}, {"d": "2026-09-07", "rv": null, "c": null, "p": null, "s": 91180.0, "sc": 778.0, "sp": 12.62, "hp": 4783.0, "hc": 88.0, "hpp": 8.8, "b": 12.0}, {"d": "2026-09-08", "rv": null, "c": null, "p": null, "s": 93051.0, "sc": 695.0, "sp": 10.9, "hp": 3980.0, "hc": 79.0, "hpp": 7.9, "b": 17.0}, {"d": "2026-09-09", "rv": null, "c": null, "p": null, "s": 89901.0, "sc": 651.0, "sp": 11.51, "hp": 3615.0, "hc": 99.0, "hpp": 7.7, "b": 12.0}, {"d": "2026-09-10", "rv": null, "c": null, "p": null, "s": 76102.0, "sc": 668.0, "sp": 11.84, "hp": 3837.0, "hc": 89.0, "hpp": 8.2, "b": 13.0}, {"d": "2026-09-11", "rv": null, "c": null, "p": null, "s": 73768.0, "sc": 798.0, "sp": 10.05, "hp": 5350.0, "hc": 153.0, "hpp": 7.6, "b": 39.0}, {"d": "2026-09-12", "rv": null, "c": null, "p": null, "s": 77202.0, "sc": 893.0, "sp": 9.96, "hp": 6195.0, "hc": 112.0, "hpp": 7.4, "b": 46.0}, {"d": "2026-09-13", "rv": null, "c": null, "p": null, "s": 82304.0, "sc": 999.0, "sp": 10.19, "hp": 5712.0, "hc": 149.0, "hpp": 7.6, "b": 41.0}, {"d": "2026-09-14", "rv": null, "c": null, "p": null, "s": 78492.0, "sc": 809.0, "sp": 11.25, "hp": 4468.0, "hc": 126.0, "hpp": 8.2, "b": 33.0}, {"d": "2026-09-15", "rv": null, "c": null, "p": null, "s": 69571.0, "sc": 607.0, "sp": 10.53, "hp": 3472.0, "hc": 88.0, "hpp": 8.4, "b": 10.0}, {"d": "2026-09-16", "rv": 14.0, "c": 0.0, "p": 5.4, "s": 67637.0, "sc": 570.0, "sp": 10.15, "hp": 3500.0, "hc": 93.0, "hpp": 8.2, "b": 68.0}, {"d": "2026-09-17", "rv": 18.0, "c": 0.0, "p": 5.0, "s": 66136.0, "sc": 555.0, "sp": 9.65, "hp": 3437.0, "hc": 92.0, "hpp": 8.2, "b": 22.0}, {"d": "2026-09-18", "rv": 3.0, "c": 0.0, "p": 5.0, "s": 64958.0, "sc": 565.0, "sp": 10.33, "hp": 3821.0, "hc": 97.0, "hpp": 7.9, "b": 9.0}, {"d": "2026-09-19", "rv": 7.0, "c": 0.0, "p": 4.3, "s": 67820.0, "sc": 629.0, "sp": 9.96, "hp": 3866.0, "hc": 88.0, "hpp": 7.9, "b": 14.0}, {"d": "2026-09-20", "rv": 5.0, "c": 0.0, "p": 6.4, "s": 69770.0, "sc": 663.0, "sp": 9.62, "hp": 3721.0, "hc": 89.0, "hpp": 7.9, "b": 14.0}, {"d": "2026-09-21", "rv": null, "c": null, "p": null, "s": 70817.0, "sc": 627.0, "sp": 9.79, "hp": 3675.0, "hc": 74.0, "hpp": 7.9, "b": 8.0}, {"d": "2026-09-22", "rv": null, "c": null, "p": null, "s": 77598.0, "sc": 627.0, "sp": 10.31, "hp": 4005.0, "hc": 81.0, "hpp": 8.6, "b": 7.0}, {"d": "2026-09-23", "rv": null, "c": null, "p": null, "s": 63836.0, "sc": 579.0, "sp": 9.83, "hp": 3585.0, "hc": 94.0, "hpp": 8.4, "b": 51.0}, {"d": "2026-09-24", "rv": null, "c": null, "p": null, "s": 66292.0, "sc": 609.0, "sp": 10.3, "hp": 4487.0, "hc": 94.0, "hpp": 9.4, "b": 20.0}, {"d": "2026-09-25", "rv": null, "c": null, "p": null, "s": 67904.0, "sc": 621.0, "sp": 9.71, "hp": 4438.0, "hc": 72.0, "hpp": 8.5, "b": 7.0}, {"d": "2026-09-26", "rv": null, "c": null, "p": null, "s": 68596.0, "sc": 671.0, "sp": 9.49, "hp": 4827.0, "hc": 90.0, "hpp": 8.1, "b": 15.0}, {"d": "2026-09-27", "rv": null, "c": null, "p": null, "s": 71536.0, "sc": 766.0, "sp": 9.33, "hp": 4934.0, "hc": 113.0, "hpp": 7.9, "b": 15.0}, {"d": "2026-09-28", "rv": null, "c": null, "p": null, "s": 70851.0, "sc": 711.0, "sp": 9.81, "hp": 4779.0, "hc": 104.0, "hpp": 7.8, "b": 13.0}, {"d": "2026-09-29", "rv": null, "c": null, "p": null, "s": 71598.0, "sc": 620.0, "sp": 9.64, "hp": 4388.0, "hc": 88.0, "hpp": 8.3, "b": 12.0}, {"d": "2026-09-30", "rv": null, "c": null, "p": null, "s": 71657.0, "sc": 591.0, "sp": 9.69, "hp": 3773.0, "hc": 81.0, "hpp": 8.4, "b": 14.0}, {"d": "2026-10-01", "rv": null, "c": null, "p": null, "s": 68548.0, "sc": 598.0, "sp": 9.87, "hp": 3685.0, "hc": 84.0, "hpp": 8.3, "b": 9.0}, {"d": "2026-10-02", "rv": null, "c": null, "p": null, "s": 72051.0, "sc": 659.0, "sp": 9.94, "hp": 4249.0, "hc": 91.0, "hpp": 9.1, "b": 25.0}, {"d": "2026-10-03", "rv": null, "c": null, "p": null, "s": 68496.0, "sc": 643.0, "sp": 9.7, "hp": 4298.0, "hc": 79.0, "hpp": 9.0, "b": 12.0}, {"d": "2026-10-04", "rv": null, "c": null, "p": null, "s": 75411.0, "sc": 716.0, "sp": 9.3, "hp": 4433.0, "hc": 88.0, "hpp": 8.0, "b": 6.0}, {"d": "2026-10-05", "rv": null, "c": null, "p": null, "s": 83073.0, "sc": 691.0, "sp": 9.89, "hp": 4274.0, "hc": 88.0, "hpp": 8.6, "b": 16.0}, {"d": "2026-10-06", "rv": null, "c": null, "p": null, "s": 76381.0, "sc": 650.0, "sp": 9.97, "hp": 3984.0, "hc": 86.0, "hpp": 8.7, "b": 17.0}, {"d": "2026-10-07", "rv": null, "c": null, "p": null, "s": 70671.0, "sc": 644.0, "sp": 9.38, "hp": 4078.0, "hc": 92.0, "hpp": 9.1, "b": 4.0}, {"d": "2026-10-08", "rv": null, "c": null, "p": null, "s": 61799.0, "sc": 604.0, "sp": 9.76, "hp": 3481.0, "hc": 79.0, "hpp": 9.2, "b": 7.0}, {"d": "2026-10-09", "rv": null, "c": null, "p": null, "s": 64229.0, "sc": 563.0, "sp": 9.85, "hp": 4786.0, "hc": 87.0, "hpp": 8.8, "b": 24.0}, {"d": "2026-10-10", "rv": null, "c": null, "p": null, "s": 69446.0, "sc": 659.0, "sp": 10.34, "hp": 5052.0, "hc": 76.0, "hpp": 8.9, "b": 7.0}, {"d": "2026-10-11", "rv": null, "c": null, "p": null, "s": 72856.0, "sc": 682.0, "sp": 9.65, "hp": 5148.0, "hc": 111.0, "hpp": 8.7, "b": 22.0}, {"d": "2026-10-12", "rv": null, "c": null, "p": null, "s": 69405.0, "sc": 644.0, "sp": 10.08, "hp": 4893.0, "hc": 96.0, "hpp": 8.8, "b": 19.0}, {"d": "2026-10-13", "rv": null, "c": null, "p": null, "s": 69297.0, "sc": 548.0, "sp": 9.84, "hp": 4474.0, "hc": 101.0, "hpp": 8.4, "b": 25.0}, {"d": "2026-10-14", "rv": null, "c": null, "p": null, "s": 68317.0, "sc": 570.0, "sp": 9.86, "hp": 4691.0, "hc": 100.0, "hpp": 8.5, "b": 22.0}, {"d": "2026-10-15", "rv": null, "c": null, "p": null, "s": 65198.0, "sc": 540.0, "sp": 10.06, "hp": 4004.0, "hc": 81.0, "hpp": 8.6, "b": 8.0}, {"d": "2026-10-16", "rv": 9.0, "c": 0.0, "p": 5.2, "s": 65177.0, "sc": 614.0, "sp": 10.16, "hp": 4362.0, "hc": 103.0, "hpp": 8.3, "b": 26.0}, {"d": "2026-10-17", "rv": 23.0, "c": 0.0, "p": 5.8, "s": 68605.0, "sc": 664.0, "sp": 10.17, "hp": 4517.0, "hc": 108.0, "hpp": 8.2, "b": 75.0}, {"d": "2026-10-18", "rv": 20.0, "c": 0.0, "p": 7.5, "s": 68119.0, "sc": 714.0, "sp": 10.11, "hp": 4398.0, "hc": 109.0, "hpp": 8.6, "b": 58.0}, {"d": "2026-10-19", "rv": 26.0, "c": 0.0, "p": 6.1, "s": 74553.0, "sc": 586.0, "sp": 12.16, "hp": 4004.0, "hc": 98.0, "hpp": 9.3, "b": 31.0}, {"d": "2026-10-20", "rv": 22.0, "c": 0.0, "p": 7.8, "s": 79849.0, "sc": 576.0, "sp": 14.0, "hp": 3724.0, "hc": 111.0, "hpp": 13.3, "b": 102.0}, {"d": "2026-10-21", "rv": 15.0, "c": 0.0, "p": 5.1, "s": 68102.0, "sc": 582.0, "sp": 10.94, "hp": 3382.0, "hc": 109.0, "hpp": 9.4, "b": 24.0}, {"d": "2026-10-22", "rv": 23.0, "c": 0.0, "p": 6.2, "s": 66036.0, "sc": 593.0, "sp": 10.55, "hp": 3106.0, "hc": 78.0, "hpp": 9.5, "b": 35.0}, {"d": "2026-10-23", "rv": 16.0, "c": 0.0, "p": 6.7, "s": 69377.0, "sc": 595.0, "sp": 10.37, "hp": 3610.0, "hc": 100.0, "hpp": 9.2, "b": 29.0}, {"d": "2026-10-24", "rv": 23.0, "c": 0.0, "p": 5.7, "s": 76459.0, "sc": 772.0, "sp": 9.73, "hp": 4063.0, "hc": 109.0, "hpp": 8.1, "b": 117.0}, {"d": "2026-10-25", "rv": 18.0, "c": 0.0, "p": 5.7, "s": 73246.0, "sc": 687.0, "sp": 10.23, "hp": 3566.0, "hc": 130.0, "hpp": 8.4, "b": 27.0}, {"d": "2026-10-26", "rv": 16.0, "c": 1.0, "p": 6.1, "s": 71078.0, "sc": 619.0, "sp": 11.15, "hp": 3041.0, "hc": 85.0, "hpp": 8.2, "b": 24.0}, {"d": "2026-10-27", "rv": 14.0, "c": 0.0, "p": 4.9, "s": 70682.0, "sc": 609.0, "sp": 10.26, "hp": 2590.0, "hc": 114.0, "hpp": 8.8, "b": 30.0}, {"d": "2026-10-28", "rv": 23.0, "c": 0.0, "p": 5.9, "s": 70455.0, "sc": 550.0, "sp": 9.72, "hp": 3853.0, "hc": 82.0, "hpp": 8.5, "b": 45.0}, {"d": "2026-10-29", "rv": 14.0, "c": 0.0, "p": 4.2, "s": 67909.0, "sc": 558.0, "sp": 10.24, "hp": 3075.0, "hc": 93.0, "hpp": 11.8, "b": 18.0}, {"d": "2026-10-30", "rv": 19.0, "c": 0.0, "p": 6.0, "s": 72491.0, "sc": 592.0, "sp": 10.25, "hp": 3805.0, "hc": 90.0, "hpp": 10.0, "b": 31.0}, {"d": "2026-10-31", "rv": 25.0, "c": 0.0, "p": 4.8, "s": 71085.0, "sc": 777.0, "sp": 9.67, "hp": 3893.0, "hc": 124.0, "hpp": 10.4, "b": 25.0}, {"d": "2026-11-01", "rv": 37.0, "c": 1.0, "p": 4.8, "s": 81010.0, "sc": 927.0, "sp": 9.89, "hp": 3872.0, "hc": 115.0, "hpp": 10.3, "b": 22.0}, {"d": "2026-11-02", "rv": 44.0, "c": 0.0, "p": 5.9, "s": 74082.0, "sc": 723.0, "sp": 10.35, "hp": 3615.0, "hc": 96.0, "hpp": 11.2, "b": 40.0}, {"d": "2026-11-03", "rv": 37.0, "c": 0.0, "p": 5.8, "s": 78816.0, "sc": 799.0, "sp": 11.72, "hp": 3867.0, "hc": 91.0, "hpp": 13.8, "b": 26.0}, {"d": "2026-11-04", "rv": 62.0, "c": 1.0, "p": 4.7, "s": 75361.0, "sc": 842.0, "sp": 10.15, "hp": 4001.0, "hc": 167.0, "hpp": 10.9, "b": 112.0}, {"d": "2026-11-05", "rv": 50.0, "c": 0.0, "p": 4.3, "s": 68491.0, "sc": 660.0, "sp": 9.51, "hp": 3959.0, "hc": 104.0, "hpp": 9.3, "b": 54.0}, {"d": "2026-11-06", "rv": 65.0, "c": 0.0, "p": 4.4, "s": 82401.0, "sc": 842.0, "sp": 10.69, "hp": 4578.0, "hc": 132.0, "hpp": 10.3, "b": 125.0}, {"d": "2026-11-07", "rv": 56.0, "c": 0.0, "p": 4.7, "s": 87824.0, "sc": 899.0, "sp": 10.21, "hp": 4074.0, "hc": 139.0, "hpp": 10.1, "b": 77.0}, {"d": "2026-11-08", "rv": 54.0, "c": 0.0, "p": 5.2, "s": 80874.0, "sc": 851.0, "sp": 10.36, "hp": 3693.0, "hc": 156.0, "hpp": 11.8, "b": 73.0}, {"d": "2026-11-09", "rv": 40.0, "c": 0.0, "p": 4.9, "s": 78109.0, "sc": 775.0, "sp": 11.0, "hp": 3692.0, "hc": 110.0, "hpp": 12.7, "b": 39.0}, {"d": "2026-11-10", "rv": 59.0, "c": 1.0, "p": 4.7, "s": 76291.0, "sc": 754.0, "sp": 9.98, "hp": 3768.0, "hc": 140.0, "hpp": 10.4, "b": 84.0}, {"d": "2026-11-12", "rv": 40.0, "c": 1.0, "p": 4.9, "s": 78260.0, "sc": 708.0, "sp": 10.32, "hp": 4376.0, "hc": 117.0, "hpp": 9.6, "b": 55.0}, {"d": "2026-11-13", "rv": 49.0, "c": 0.0, "p": 5.5, "s": 83332.0, "sc": 833.0, "sp": 10.33, "hp": 5429.0, "hc": 156.0, "hpp": 11.0, "b": 89.0}, {"d": "2026-11-14", "rv": 39.0, "c": 0.0, "p": 5.6, "s": 86711.0, "sc": 902.0, "sp": 10.07, "hp": 5347.0, "hc": 152.0, "hpp": 9.6, "b": 52.0}, {"d": "2026-11-15", "rv": 47.0, "c": 0.0, "p": 4.6, "s": 86856.0, "sc": 845.0, "sp": 10.16, "hp": 4860.0, "hc": 138.0, "hpp": 9.7, "b": 62.0}, {"d": "2026-11-16", "rv": 44.0, "c": 1.0, "p": 5.0, "s": 85132.0, "sc": 801.0, "sp": 9.98, "hp": 4421.0, "hc": 135.0, "hpp": 9.6, "b": 69.0}, {"d": "2026-11-17", "rv": 42.0, "c": 0.0, "p": 4.9, "s": 86354.0, "sc": 701.0, "sp": 9.51, "hp": 4460.0, "hc": 137.0, "hpp": 10.9, "b": 64.0}, {"d": "2026-11-18", "rv": 44.0, "c": 0.0, "p": 4.5, "s": 88275.0, "sc": 640.0, "sp": 8.9, "hp": 4366.0, "hc": 130.0, "hpp": 8.5, "b": 53.0}, {"d": "2026-11-19", "rv": 63.0, "c": 0.0, "p": 5.8, "s": 93314.0, "sc": 736.0, "sp": 8.65, "hp": 5012.0, "hc": 125.0, "hpp": 8.6, "b": 68.0}, {"d": "2026-11-20", "rv": 84.0, "c": 0.0, "p": 3.9, "s": 95677.0, "sc": 848.0, "sp": 9.22, "hp": 5690.0, "hc": 135.0, "hpp": 10.2, "b": 105.0}, {"d": "2026-11-21", "rv": 58.0, "c": 0.0, "p": 3.7, "s": 96142.0, "sc": 854.0, "sp": 9.12, "hp": 5591.0, "hc": 135.0, "hpp": 8.4, "b": 84.0}, {"d": "2026-11-22", "rv": 57.0, "c": 0.0, "p": 5.0, "s": 91600.0, "sc": 854.0, "sp": 8.87, "hp": 5008.0, "hc": 141.0, "hpp": 9.2, "b": 107.0}, {"d": "2026-11-23", "rv": 43.0, "c": 2.0, "p": 5.0, "s": 90816.0, "sc": 806.0, "sp": 9.65, "hp": 4815.0, "hc": 116.0, "hpp": 9.9, "b": 45.0}, {"d": "2026-11-24", "rv": 59.0, "c": 1.0, "p": 5.6, "s": 85104.0, "sc": 812.0, "sp": 9.62, "hp": 4276.0, "hc": 129.0, "hpp": 9.1, "b": 71.0}, {"d": "2026-11-25", "rv": 38.0, "c": 1.0, "p": 5.8, "s": 86625.0, "sc": 762.0, "sp": 9.64, "hp": 4462.0, "hc": 129.0, "hpp": 8.5, "b": 106.0}, {"d": "2026-11-26", "rv": 91.0, "c": 0.0, "p": 4.4, "s": 106373.0, "sc": 983.0, "sp": 8.12, "hp": 7022.0, "hc": 166.0, "hpp": 7.8, "b": 88.0}, {"d": "2026-11-27", "rv": 84.0, "c": 0.0, "p": 6.8, "s": 115606.0, "sc": 1069.0, "sp": 8.25, "hp": 6807.0, "hc": 185.0, "hpp": 7.9, "b": 110.0}], "periods": [{"label": "Aug 30\u2013Sep 20", "a": null}, {"label": "Sep 21\u2013Oct 16", "a": null}, {"label": "Oct 17\u201323", "a": null}, {"label": "Oct 24\u2013Nov 6", "a": null}, {"label": "Nov 7\u201327", "a": null}], "bounds": [["2026-08-30", "2026-09-20", ""], ["2026-09-21", "2026-10-16", "0 impr. until Oct 16"], ["2026-10-17", "2026-10-23", "Back"], ["2026-10-24", "2026-11-06", ""], ["2026-11-07", "2026-11-27", ""]]}};
+const HIST = {
+  "Wild Earth": [["Oct 17–23",20.7,7],["Oct 24–Nov 6",31.9,14],["Nov 7–27",54.6,20]]
+};
+const NS = "http://www.w3.org/2000/svg";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function fmt(v, d){ return v == null ? "—" : Number(v).toLocaleString("en-GB", {maximumFractionDigits: d == null ? 1 : d, minimumFractionDigits: 0}); }
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dlabel(s){ const [y,m,d] = s.split("-"); return (+d) + " " + MON[+m-1]; }
+
+/* Generic line chart: x = category index, one y scale, crosshair tooltip listing every series. */
+function lineChart(host, cfg){
+  host.textContent = "";
+  const W = Math.max(320, host.clientWidth), H = cfg.h || 240, m = {t: 12, r: 64, b: 28, l: 44};
+  const lg = document.createElement("div"); lg.className = "legend"; host.appendChild(lg);
+  cfg.series.forEach(s => { const sp = document.createElement("span"); const i = document.createElement("i"); i.style.color = css(s.color); if (s.dash) i.style.borderTopStyle = "dashed"; sp.appendChild(i); sp.appendChild(document.createTextNode(s.label)); lg.appendChild(sp); });
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.aria}, host);
+  const n = cfg.x.length, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xs = i => m.l + (n <= 1 ? iw/2 : i * iw / (n - 1));
+  let vals = []; cfg.series.forEach(s => s.values.forEach(v => { if (v != null) vals.push(v); }));
+  let lo = cfg.min != null ? cfg.min : Math.min(0, ...vals), hi = Math.max(...vals);
+  if (cfg.invert) { lo = Math.max(0, Math.floor(Math.min(...vals)) - 1); hi = Math.ceil(hi) + 1; }
+  const step = niceStep((hi - lo) / (cfg.invert ? 5 : 4)); hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+  const ys = v => cfg.invert ? m.t + (v - lo) / (hi - lo) * ih : m.t + ih - (v - lo) / (hi - lo) * ih;
+  // bands
+  (cfg.bands || []).forEach((b, bi) => {
+    const a = cfg.x.indexOf(b[0]), z = cfg.x.indexOf(b[1]); if (a < 0 || z < 0) return;
+    const x0 = xs(a) - (n > 1 ? iw/(n-1)/2 : 0), x1 = xs(z) + (n > 1 ? iw/(n-1)/2 : 0);
+    el("rect", {x: Math.max(m.l, x0), y: m.t, width: Math.min(m.l+iw, x1) - Math.max(m.l, x0), height: ih, fill: bi % 2 ? css("--band-2") : css("--band")}, svg);
+    if (b[2]) { const t = el("text", {x: Math.max(m.l, x0) + 4, y: m.t + 12, "font-size": 10, fill: css("--ink-2")}, svg); t.textContent = b[2]; }
+  });
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    el("line", {x1: m.l, x2: m.l + iw, y1: ys(v), y2: ys(v), stroke: css("--grid"), "stroke-width": 1}, svg);
+    const t = el("text", {x: m.l - 6, y: ys(v) + 4, "text-anchor": "end", "font-size": 11, fill: css("--ink-2"), style: "font-variant-numeric:tabular-nums"}, svg); t.textContent = fmt(v, 0);
+  }
+  if (cfg.baseline != null) el("line", {x1: m.l, x2: m.l + iw, y1: ys(cfg.baseline), y2: ys(cfg.baseline), stroke: css("--axis"), "stroke-width": 1, "stroke-dasharray": "3 3"}, svg);
+  const ticks = cfg.tickEvery || Math.ceil(n / 8);
+  cfg.x.forEach((x, i) => { if (i % ticks) return; const t = el("text", {x: xs(i), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: css("--ink-2")}, svg); t.textContent = cfg.xfmt ? cfg.xfmt(x) : x; });
+  const ends = [];
+  cfg.series.forEach(s => {
+    let d = "", pen = false;
+    s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + xs(i).toFixed(1) + " " + ys(v).toFixed(1); pen = true; });
+    el("path", {d, fill: "none", stroke: css(s.color), "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "5 4" : "none"}, svg);
+    if (s.dots) s.values.forEach((v, i) => { if (v == null) return; const hollow = s.hollow && s.hollow(i); el("circle", {cx: xs(i), cy: ys(v), r: 4.5, fill: hollow ? css("--surface") : css(s.color), stroke: hollow ? css(s.color) : css("--surface"), "stroke-width": 2}, svg); });
+    if (s.endLabel) { let li = s.values.length - 1; while (li >= 0 && s.values[li] == null) li--; if (li >= 0) ends.push({x: xs(li) + 8, y: ys(s.values[li]) + 4, t: s.endLabel}); }
+  });
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 13) ends[i].y = ends[i-1].y + 13;
+  ends.forEach(e => { const t = el("text", {x: e.x, y: e.y, "font-size": 11, fill: css("--ink")}, svg); t.textContent = e.t; });
+  // crosshair + tooltip
+  const tip = document.createElement("div"); tip.className = "tip"; host.appendChild(tip);
+  const cross = el("line", {y1: m.t, y2: m.t + ih, stroke: css("--axis"), "stroke-width": 1, visibility: "hidden"}, svg);
+  const hit = el("rect", {x: m.l - 8, y: m.t, width: iw + 16, height: ih, fill: "transparent", tabindex: 0}, svg);
+  const show = i => {
+    const sx = host.clientWidth / W; cross.setAttribute("x1", xs(i)); cross.setAttribute("x2", xs(i)); cross.setAttribute("visibility", "visible");
+    tip.textContent = ""; const dd = document.createElement("div"); dd.className = "d"; dd.textContent = cfg.tipTitle ? cfg.tipTitle(i) : cfg.x[i]; tip.appendChild(dd);
+    cfg.series.forEach(s => { const r = document.createElement("div"); r.className = "r"; const k = document.createElement("span"); k.className = "k"; const ki = document.createElement("i"); ki.style.borderColor = css(s.color); k.appendChild(ki); k.appendChild(document.createTextNode(s.label)); const b = document.createElement("b"); b.textContent = fmt(s.values[i], s.dec); r.appendChild(b); r.appendChild(k); tip.appendChild(r); });
+    (cfg.tipExtra ? cfg.tipExtra(i) : []).forEach(line => { const r = document.createElement("div"); r.className = "d"; r.style.marginTop = "4px"; r.textContent = line; tip.appendChild(r); });
+    tip.style.display = "block"; const px = xs(i) * sx; tip.style.left = Math.min(host.clientWidth - tip.offsetWidth, Math.max(0, px + 12)) + "px"; tip.style.top = "36px";
+  };
+  let cur = n - 1;
+  hit.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) * W / r.width; cur = Math.max(0, Math.min(n - 1, Math.round((x - m.l) / (n <= 1 ? 1 : iw / (n - 1))))); show(cur); });
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  hit.addEventListener("focus", () => show(cur)); hit.addEventListener("blur", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  hit.addEventListener("keydown", e => { if (e.key === "ArrowRight") { cur = Math.min(n - 1, cur + 1); show(cur); } if (e.key === "ArrowLeft") { cur = Math.max(0, cur - 1); show(cur); } });
+}
+function niceStep(r){ const p = Math.pow(10, Math.floor(Math.log10(r || 1))); const f = r / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+function render(){
+  document.querySelectorAll(".chart").forEach(host => {
+    const kind = host.dataset.chart, A = DATA[host.dataset.acct];
+    if (kind === "daily") {
+      const x = A.daily.map(r => r.d), v = A.daily.map(r => r.rv);
+      const avg = v.map((_, i) => { const w = v.slice(Math.max(0, i - 6), i + 1); return w.length < 7 ? null : w.reduce((a, b) => a + (b || 0), 0) / 7; });
+      lineChart(host, {x, xfmt: dlabel, aria: A.name + " review page impressions per day", bands: A.bounds, min: 0,
+        series: [{label: "Daily impressions", color: "--s1-soft", values: v, width: 1.5, dec: 0}, {label: "7-day average", color: "--s1", values: avg, dec: 1, endLabel: fmt(avg[avg.length-1])}],
+        tipTitle: i => dlabel(x[i]) + (A.daily[i].c != null ? " · " + A.daily[i].c + " clicks" : ""), tipExtra: i => ["Site: " + fmt(A.daily[i].s, 0) + " impressions"]});
+    }
+    if (kind === "index") {
+      const W = A.weekly, x = W.map(w => w.week), B = A.base;
+      const s = (k, b) => W.map(w => w[k] == null || !b ? null : 100 * w[k] / b);
+      lineChart(host, {x, xfmt: dlabel, aria: A.name + " indexed weekly trend", baseline: 100, min: 0, tickEvery: Math.ceil(x.length / 7),
+        series: [{label: "Review page", color: "--s1", values: s("rv_day", B.rv), dots: true, dec: 0, endLabel: "Review page"},
+                 {label: "Brand review/legit searches (all pages)", color: "--s2", values: s("brand_day", B.brand), dots: true, dec: 0, endLabel: "Brand searches"},
+                 {label: "Whole site", color: "--s3", values: s("site_day", B.site), dots: true, dec: 0, endLabel: "Site"}],
+        tipTitle: i => "Week of " + dlabel(x[i]) + (W[i].days < 7 ? " (partial: " + W[i].days + " days)" : ""),
+        tipExtra: i => ["Review page " + fmt(W[i].rv_day) + "/day · site " + fmt(W[i].site_day, 0) + "/day"]});
+    }
+    if (kind === "pos") {
+      const W = A.weekly.filter(w => w.rv_pos != null), x = W.map(w => w.week);
+      lineChart(host, {x, xfmt: dlabel, aria: A.name + " weekly average position", invert: true, tickEvery: Math.ceil(x.length / 7),
+        series: [{label: "Review page", color: "--s1", values: W.map(w => w.rv_pos), dots: true, endLabel: "Review page"},
+                 {label: "Homepage (all queries)", color: "--s2", values: W.map(w => w.hp_pos), dots: true, endLabel: "Homepage"}],
+        tipTitle: i => "Week of " + dlabel(x[i]) + (W[i].days < 7 ? " (partial: " + W[i].days + " days)" : "")});
+    }
+    if (kind === "history") {
+      const we = HIST["Wild Earth"], labels = we.map(w => w[0]);
+      lineChart(host, {x: labels, aria: "History of Wild Earth review page impressions per day", min: 0, tickEvery: 1,
+        series: [{label: "Wild Earth review page", color: "--s1", values: we.map(w => w[1]), dots: true, endLabel: "Wild Earth"}],
+        tipTitle: i => labels[i], tipExtra: i => [we[i][2] + " observed days"]});
+    }
+  });
+}
+render();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+</script>
+</body>
+</html>
