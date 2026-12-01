@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Den Sidste Flaske — November 2026 Group Report</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 1040px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 28px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #6c5ce7; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #4a4a4a; margin: 20px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+  p.note { font-size: 12px; color: #888; margin-top: 8px; }
+
+  nav.toc { background: #fff; border-radius: 10px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 28px; font-size: 13px; }
+  nav.toc .toc-label { font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: .6px; font-size: 10px; margin-bottom: 10px; }
+  nav.toc ol { margin: 0; padding-left: 18px; line-height: 2; }
+  nav.toc a { color: #6c5ce7; text-decoration: none; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 16px 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 5px; }
+  .kpi .value { font-size: 22px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 10px; color: #aaa; margin-top: 3px; }
+  .kpi.warn .value { color: #e17055; }
+  .kpi.danger .value { color: #d63031; }
+  .kpi.good .value { color: #00b894; }
+
+  .market-badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #fff; margin-right: 8px; }
+  .mb-dk { background: #6c5ce7; }
+  .mb-de { background: #0984e3; }
+  .mb-se { background: #e17055; }
+
+  .market-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .market-card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .market-card .mc-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #888; margin-bottom: 10px; }
+  .market-card .mc-avg { font-size: 28px; font-weight: 700; color: #1a1a2e; }
+  .market-card .mc-sub { font-size: 11px; color: #888; margin-top: 2px; margin-bottom: 10px; }
+  .mc-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-top: 1px solid #f0f0f0; color: #636e72; }
+  .mc-row strong { color: #2d3436; }
+
+  .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .split-box { border-radius: 8px; padding: 10px 14px; }
+  .split-attr { background: #f0eeff; border-left: 3px solid #6c5ce7; }
+  .split-organic { background: #f5f6fa; border-left: 3px solid #b2bec3; }
+  .split-box .sb-label { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: #888; margin-bottom: 4px; }
+  .split-box .sb-count { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+  .split-box .sb-avg { font-size: 12px; color: #636e72; margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 14px; }
+  th { background: #f8f9ff; text-align: left; padding: 10px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #636e72; border-bottom: 1px solid #eee; white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr.total-row td { font-weight: 600; background: #f8f9ff; border-top: 2px solid #eee; }
+  td.warn { color: #e17055; font-weight: 600; }
+  td.danger { color: #d63031; font-weight: 600; }
+  td.good { color: #00b894; font-weight: 600; }
+
+  .insight { background: #fff; border-left: 4px solid #6c5ce7; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .warn-box { background: #fff8f0; border-left: 4px solid #e17055; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+  .danger-box { background: #fff0f0; border-left: 4px solid #d63031; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+  .good-box { background: #f0fff8; border-left: 4px solid #00b894; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
+  .theme-card { background: #fff; border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .theme-card .th-label { font-size: 12px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+  .theme-card .th-count { font-size: 22px; font-weight: 700; }
+  .theme-card .th-note { font-size: 11px; color: #888; margin-top: 3px; line-height: 1.5; }
+  .tc-delivery .th-count { color: #e17055; }
+  .tc-stock .th-count { color: #d63031; }
+  .tc-quality .th-count { color: #fdcb6e; }
+  .tc-misc .th-count { color: #6c5ce7; }
+
+  .review-card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 12px; }
+  .rc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .rating-badge { font-weight: 700; font-size: 13px; }
+  .r1 { color: #d63031; }
+  .r2 { color: #e17055; }
+  .r3 { color: #fdcb6e; }
+  .rc-market { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 500; }
+  .rc-dk { background: #f0eeff; color: #6c5ce7; }
+  .rc-de { background: #e8f4fd; color: #0984e3; }
+  .rc-se { background: #fff0ec; color: #e17055; }
+  .sp-attr { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; background: #f0eeff; color: #6c5ce7; }
+  .sp-organic { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; background: #f0f0f0; color: #636e72; }
+  .rc-meta { font-size: 11px; color: #aaa; }
+  .rc-text { font-size: 13px; color: #4a4a4a; line-height: 1.55; }
+  .rc-gloss { font-size: 12px; color: #888; font-style: italic; margin-top: 6px; }
+
+  .action-list { list-style: none; padding: 0; }
+  .action-list li { display: flex; gap: 14px; background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 12px; }
+  .anum { width: 28px; height: 28px; border-radius: 50%; background: #6c5ce7; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .prev-compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+  .pc-card { background: #fff; border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .pc-card .pc-market { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #888; margin-bottom: 8px; }
+  .pc-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
+  .pc-row .pc-label { color: #888; }
+  .arrow-up { color: #d63031; } .arrow-dn { color: #00b894; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+<h1>Den Sidste Flaske — November 2026 Group Report</h1>
+<p class="subtitle">All markets (DK · DE · SE) &nbsp;·&nbsp; Campaign period: November 1–30, 2026 (UTC) &nbsp;·&nbsp; Generated: 1 Dec 2026 &nbsp;·&nbsp; Compared with the October 2026 report</p>
+<nav class="toc">
+  <div class="toc-label">Contents</div>
+  <ol>
+    <li><a href="#exec-summary">Executive Summary</a></li>
+    <li><a href="#nov-volume">November Volume — Invites &amp; Sends</a></li>
+    <li><a href="#email-performance">Email Performance</a></li>
+    <li><a href="#market-performance">Market Performance</a></li>
+    <li><a href="#attribution">Attribution Split</a></li>
+    <li><a href="#negative-reviews">Negative Reviews</a></li>
+    <li><a href="#mom-comparison">Month-on-Month Comparison</a></li>
+    <li><a href="#action-items">Action Items</a></li>
+  </ol>
+</nav>
+<!-- EXECUTIVE SUMMARY -->
+<h2 id="exec-summary">Executive Summary</h2>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Group Avg Rating</div><div class="value">4.54★</div><div class="sub">vs 4.58★ October (all markets)</div></div>
+  <div class="kpi"><div class="label">Total Reviews</div><div class="value">616</div><div class="sub">DK 378 · DE 130 · SE 108 &bull; Oct 673</div></div>
+  <div class="kpi warn"><div class="label">Negatives ≤3★</div><div class="value">71</div><div class="sub">11.5% of total — DK 45 · DE 6 · SE 20 &bull; Oct 10.0% (67)</div></div>
+  <div class="kpi"><div class="label">Total Invites Sent</div><div class="value">8,397</div><div class="sub">DK 6,000 · DE 1,313 · SE 1,084 &bull; Oct 8,919</div></div>
+  <div class="kpi"><div class="label">Campaign Avg (Attributed)</div><div class="value">4.65★</div><div class="sub">531 attributed reviews &bull; Oct 4.64★ (614)</div></div>
+  <div class="kpi"><div class="label">Review Rate (Total)</div><div class="value">7.34%</div><div class="sub">616 reviews / 8,397 invites &bull; attributed-only 6.32% &bull; Oct 7.55%</div></div>
+</div>
+<p class="note">Review Rate (Total) = all reviews (attributed + organic) / invites sent × 100. Attributed-only rate is shown as a secondary figure. Definitions are the same as in the October report.</p>
+<div class="good-box">
+  <p><strong>Review rate held close to October.</strong> The group rate was 7.34% (October 7.55%): invites fell 5.9% to 8,397 and reviews 8.5% to 616. Germany improved to 9.90% (from 8.24%) with reviews up from 115 to 130. Denmark was 6.30% (6.77%) and Sweden 9.96% (10.43%).</p>
+  <p>The group average was 4.54★ (October 4.58★) and 79.4% of reviews were 5★. Attributed reviews averaged 4.65★ (4.64★).</p>
+</div>
+<div class="warn-box">
+  <p><strong>The share of negative reviews rose to 11.5% from 10.0%</strong> (71 reviews, from 67). Sweden rose to 20 of 108 (18.5%, from 14.5%) and Denmark to 45 of 378 (11.9%, from 9.5%); Germany eased to 6 of 130 (4.6%, from 6.1%). Delivery was raised in 42 of the 71 (59%; October 48%), and refunds, credit or customer contact in 21 (30%; October 18%).</p>
+  <p><strong>Email engagement weakened:</strong> the click rate fell to 1.7% from 3.0%, and unsubscribes were 369 (2.31% of tracked sends; October 339, 2.19%).</p>
+  <p><strong>Sweden had fewer invites and reviews:</strong> invites fell 18.1% and reviews 21.7%. Swedish invitations were lower on several late-November days, with none on Nov 21–22.</p>
+</div>
+<!-- NOVEMBER VOLUME -->
+<h2 id="nov-volume">November Volume — Invites &amp; Sends</h2>
+<table>
+  <tr><th>Market</th><th>Campaign</th><th>Campaign ID</th><th>Invites</th><th>Reminders</th><th>Total Sends</th><th>Oct Invites</th><th>Oct Total Sends</th></tr>
+  <tr><td><span class="market-badge mb-dk">DK</span></td><td>invite-tp</td><td>391</td><td>6,000</td><td>6,000</td><td>12,000</td><td>6,200</td><td>12,400</td></tr>
+  <tr><td><span class="market-badge mb-de">DE</span></td><td>invite-recent</td><td>585</td><td>1,309</td><td>1,489</td><td>2,798</td><td>1,393</td><td>2,866</td></tr>
+  <tr><td><span class="market-badge mb-de">DE</span></td><td>invite-tp <span class="note" style="font-size:10px;">(pilot volume)</span></td><td>518</td><td>4</td><td>2</td><td>6</td><td>3</td><td>6</td></tr>
+  <tr><td><span class="market-badge mb-se">SE</span></td><td>invite-recent</td><td>576</td><td>1,082</td><td>1,479</td><td>2,561</td><td>1,322</td><td>2,854</td></tr>
+  <tr><td><span class="market-badge mb-se">SE</span></td><td>invite-tp <span class="note" style="font-size:10px;">(pilot volume)</span></td><td>519</td><td>2</td><td>3</td><td>5</td><td>1</td><td>3</td></tr>
+  <tr class="total-row"><td colspan="3">Group Total</td><td>8,397</td><td>8,973</td><td>17,370</td><td>8,919</td><td>18,129</td></tr>
+</table>
+<p class="note">Month on month: invites −5.9% (8,919 → 8,397), reminders −2.6% (9,210 → 8,973), total sends −4.2% (18,129 → 17,370). By market, invites: DK −3.2% (6,200 → 6,000), DE −5.9% (1,396 → 1,313), SE −18.1% (1,323 → 1,084). DK sent 200 invites and 200 reminders on every day of November, as in October, so its change reflects the 30-day month.</p>
+<p class="note">Campaigns are unchanged from October: DK's invite-tp (391), DE's invite-recent (585) plus the invite-tp pilot (518), and SE's invite-recent (576) plus the invite-tp pilot (519). The pilots stayed at trivial volume (518: 4 invites and 2 reminders; 519: 2 invites and 3 reminders). The inactive DK campaigns (invite-tp-old 414, response-dk 392, closed-tickets 419 and the test campaign) had no November sends.</p>
+<!-- EMAIL PERFORMANCE -->
+<h2 id="email-performance">Email Performance</h2>
+<p>November engagement metrics use 15,962 tracked sends and cover Nov 2–30; the volume table above shows all 17,370 emails sent. October engagement data covers Oct 3–31, so both periods span 29 days. Reminder rows combine both reminder steps.</p>
+<table>
+  <tr><th>Market</th><th>Campaign step</th><th>Tracked sends</th><th>Unique Opens</th><th>Open Rate</th><th>Unique Clicks</th><th>Click Rate</th><th>Unsubs</th></tr>
+  <tr><td rowspan="3"><span class="market-badge mb-dk">DK</span></td><td>Invite</td><td>5,521</td><td>3,267</td><td>59.2%</td><td>75</td><td>1.4%</td><td>215</td></tr>
+  <tr><td>Reminder</td><td>5,417</td><td>3,708</td><td>68.5%</td><td>53</td><td>1.0%</td><td>75</td></tr>
+  <tr class="total-row"><td>Total (391)</td><td>10,938</td><td>6,975</td><td>63.8%</td><td>128</td><td>1.2%</td><td>290</td></tr>
+  <tr><td rowspan="3"><span class="market-badge mb-de">DE</span></td><td>Invite</td><td>1,255</td><td>637</td><td>50.8%</td><td>25</td><td>2.0%</td><td>36</td></tr>
+  <tr><td>Reminder</td><td>1,367</td><td>765</td><td>56.0%</td><td>22</td><td>1.6%</td><td>15</td></tr>
+  <tr class="total-row"><td>Total (585 + 518)</td><td>2,622</td><td>1,402</td><td>53.5%</td><td>47</td><td>1.8%</td><td>51</td></tr>
+  <tr><td rowspan="3"><span class="market-badge mb-se">SE</span></td><td>Invite</td><td>1,024</td><td>606</td><td>59.2%</td><td>33</td><td>3.2%</td><td>14</td></tr>
+  <tr><td>Reminder</td><td>1,378</td><td>836</td><td>60.7%</td><td>56</td><td>4.1%</td><td>14</td></tr>
+  <tr class="total-row"><td>Total (576 + 519)</td><td>2,402</td><td>1,442</td><td>60.0%</td><td>89</td><td>3.7%</td><td>28</td></tr>
+  <tr class="total-row"><td colspan="2">Group Total (DK + DE + SE)</td><td>15,962</td><td>9,819</td><td>61.5%</td><td>264</td><td>1.7%</td><td>369</td></tr>
+</table>
+<p>October comparison (published): group 15,501 tracked sends, 60.7% open, 3.0% click, 339 unsubs. November: open rate 61.5%, click rate 1.7%, unsubscribes 369 (2.31% of tracked sends, from 2.19%). By step: DK invites 59.2% open / 1.4% click (Oct 59.2% / 3.4%) and reminders 68.5% open / 1.0% click (Oct 68.0% / 2.7%); DE invites 50.8% open / 2.0% click (Oct 46.9% / 2.1%) and reminders 56.0% open / 1.6% click (Oct 49.9% / 2.3%); SE invites 59.2% open / 3.2% click (Oct 59.6% / 4.3%) and reminders 60.7% open / 4.1% click (Oct 62.6% / 3.4%). Unsubscribe rates: DK 2.65% (Oct 2.48%), DE 1.95% (Oct 1.84%), SE 1.17% (Oct 1.27%).</p>
+<!-- MARKET PERFORMANCE -->
+<h2 id="market-performance">Market Performance</h2>
+<div class="market-grid">
+<div class="market-card">
+    <div class="mc-name"><span class="market-badge mb-dk">DK</span> den_sidste_flaske</div>
+    <div class="mc-avg" style="color:#00b894;">4.53★</div>
+    <div class="mc-sub">378 reviews — Nov 2026</div>
+    <div class="mc-row"><span>5★</span><strong>306 (81.0%)</strong></div>
+    <div class="mc-row"><span>4★</span><strong>27 (7.1%)</strong></div>
+    <div class="mc-row" style="color:#fdcb6e;"><span>3★</span><strong>11 (2.9%)</strong></div>
+    <div class="mc-row"><span style="color:#e17055;">2★</span><strong>9 (2.4%)</strong></div>
+    <div class="mc-row"><span style="color:#d63031;">1★</span><strong>25 (6.6%)</strong></div>
+    <div class="mc-row" style="margin-top:6px;border-top:2px solid #eee;"><span>Attributed avg</span><strong style="color:#00b894;">4.71★</strong></div>
+    <div class="mc-row"><span>Organic avg</span><strong>3.84★</strong></div>
+    <div class="mc-row" style="margin-top:6px;border-top:2px solid #eee;"><span><strong>Review rate (total)</strong></span><strong style="color:#6c5ce7;">6.30% (378/6,000)</strong></div>
+    <div class="mc-row"><span style="font-size:11px;color:#aaa;">Review rate (attributed)</span><strong style="font-size:11px;color:#aaa;">5.02% (301/6,000)</strong></div>
+  </div>
+<div class="market-card">
+    <div class="mc-name"><span class="market-badge mb-de">DE</span> den_sidste_flaske_de</div>
+    <div class="mc-avg" style="color:#00b894;">4.75★</div>
+    <div class="mc-sub">130 reviews — Nov 2026</div>
+    <div class="mc-row"><span>5★</span><strong>110 (84.6%)</strong></div>
+    <div class="mc-row"><span>4★</span><strong>14 (10.8%)</strong></div>
+    <div class="mc-row" style="color:#fdcb6e;"><span>3★</span><strong>2 (1.5%)</strong></div>
+    <div class="mc-row"><span style="color:#e17055;">2★</span><strong>1 (0.8%)</strong></div>
+    <div class="mc-row"><span style="color:#d63031;">1★</span><strong>3 (2.3%)</strong></div>
+    <div class="mc-row" style="margin-top:6px;border-top:2px solid #eee;"><span>Attributed avg</span><strong style="color:#00b894;">4.77★</strong></div>
+    <div class="mc-row"><span>Organic avg</span><strong>4.20★ <span style="font-size:10px;color:#aaa;">(5)</span></strong></div>
+    <div class="mc-row" style="margin-top:6px;border-top:2px solid #eee;"><span><strong>Review rate (total)</strong></span><strong style="color:#6c5ce7;">9.90% (130/1,313)</strong></div>
+    <div class="mc-row"><span style="font-size:11px;color:#aaa;">Review rate (attributed)</span><strong style="font-size:11px;color:#aaa;">9.52% (125/1,313)</strong></div>
+  </div>
+<div class="market-card">
+    <div class="mc-name"><span class="market-badge mb-se">SE</span> den_sidste_flaske_se</div>
+    <div class="mc-avg" style="color:#00b894;">4.30★</div>
+    <div class="mc-sub">108 reviews — Nov 2026</div>
+    <div class="mc-row"><span>5★</span><strong>73 (67.6%)</strong></div>
+    <div class="mc-row"><span>4★</span><strong>15 (13.9%)</strong></div>
+    <div class="mc-row" style="color:#fdcb6e;"><span>3★</span><strong>7 (6.5%)</strong></div>
+    <div class="mc-row"><span style="color:#e17055;">2★</span><strong>5 (4.6%)</strong></div>
+    <div class="mc-row"><span style="color:#d63031;">1★</span><strong>8 (7.4%)</strong></div>
+    <div class="mc-row" style="margin-top:6px;border-top:2px solid #eee;"><span>Attributed avg</span><strong style="color:#00b894;">4.35★</strong></div>
+    <div class="mc-row"><span>Organic avg</span><strong>2.33★ <span style="font-size:10px;color:#aaa;">(3)</span></strong></div>
+    <div class="mc-row" style="margin-top:6px;border-top:2px solid #eee;"><span><strong>Review rate (total)</strong></span><strong style="color:#6c5ce7;">9.96% (108/1,084)</strong></div>
+    <div class="mc-row"><span style="font-size:11px;color:#aaa;">Review rate (attributed)</span><strong style="font-size:11px;color:#aaa;">9.69% (105/1,084)</strong></div>
+  </div>
+</div>
+<!-- ATTRIBUTION SPLIT -->
+<h2 id="attribution">Attribution Split</h2>
+<table>
+  <tr><th>Market</th><th>Total Reviews</th><th>Attributed</th><th>Organic</th><th>Att %</th><th>Avg (Attributed)</th><th>Avg (Organic)</th><th>Review Rate (Total)</th><th>Review Rate (Attr.)</th></tr>
+  <tr><td><span class="market-badge mb-dk">DK</span></td><td>378</td><td>301</td><td>77</td><td>79.6%</td><td class="good">4.71★</td><td>3.84★</td><td><strong>6.30%</strong></td><td style="color:#aaa;">5.02%</td></tr>
+  <tr><td><span class="market-badge mb-de">DE</span></td><td>130</td><td>125</td><td>5</td><td>96.2%</td><td class="good">4.77★</td><td>4.20★</td><td><strong>9.90%</strong></td><td style="color:#aaa;">9.52%</td></tr>
+  <tr><td><span class="market-badge mb-se">SE</span></td><td>108</td><td>105</td><td>3</td><td>97.2%</td><td class="good">4.35★</td><td>2.33★</td><td><strong>9.96%</strong></td><td style="color:#aaa;">9.69%</td></tr>
+  <tr class="total-row"><td>Group</td><td>616</td><td>531</td><td>85</td><td>86.2%</td><td class="good">4.65★</td><td>3.81★</td><td><strong>7.34%</strong></td><td style="color:#aaa;">6.32%</td></tr>
+</table>
+<p class="note"><strong>Review Rate (Total)</strong> = all reviews (attributed + organic) / invites sent × 100. <strong>Review Rate (Attr.)</strong> = attributed reviews / invites sent, kept as a secondary reference figure.</p>
+<p><strong>Attribution rule (same as the October report):</strong> a review is attributed only when the order it reviews itself received a review invite from one of the DSF campaigns (full invite history, same market), and that invite was sent before the review was written. A customer who was invited about a different order is not counted. “Organic” means no invite was found for the reviewed order; it can include customers who were invited about another order. The group attribution rate was 86.2% (October 91.2%): DK 79.6% (86.4%), DE 96.2% (98.3%), SE 97.2% (100.0%). DE and SE organic counts (5 and 3) are very small, so organic averages for those markets are not meaningful.</p>
+<!-- NEGATIVE REVIEWS -->
+<h2 id="negative-reviews">Negative Reviews (≤3★) — 71 Total</h2>
+<p class="note">Negative = rated 3★ or below. 71 of 616 reviews (11.5%): DK 45, DE 6, SE 20. October: 67 of 673 (10.0%). Rated 1–2★: 51 (8.3%; October 46, 6.8%). Themes were assigned by reading every negative review; a review can belong to more than one theme. They describe what customers reported.</p>
+<h3>Complaint Themes</h3>
+<div class="theme-grid">
+  <div class="theme-card tc-delivery">
+    <div class="th-label">🚚 Delivery Failure — still the largest theme</div>
+    <div class="th-count">42 reviews (59%)</div>
+    <div class="th-note">DK 26 · DE 2 · SE 14. Late deliveries against next-day or quoted times (DK, SE, including waits of nearly two weeks to nearly a month in SE), deliveries to the wrong address or place (DK), orders arriving in parts or over several evenings (DK), wet or damaged cases (DK), and having to collect parcels at the post office (DE). Airmee is named in three SE reviews. October: 32 of 67 (48%).</div>
+  </div>
+  <div class="theme-card tc-stock">
+    <div class="th-label">📦 Stock &amp; Fulfilment Errors</div>
+    <div class="th-count">10 reviews (14%)</div>
+    <div class="th-note">DK 6 · DE 2 · SE 2. Missing bottles or cases (including one of two cases, 6 of 12 bottles, 2 of 3 cases and a paid-for red wine that had not arrived), a mixed case with four bottles different from those pictured, and wrong bottles in a half delivery. October: 6 (9%).</div>
+  </div>
+  <div class="theme-card tc-quality">
+    <div class="th-label">🍷 Wine Quality</div>
+    <div class="th-count">14 reviews (20%)</div>
+    <div class="th-note">DK 8 · DE 3 · SE 3. Taste below expectation or the description, corked bottles, a case of sparkling wine in which the bottles reportedly exploded (DK), screw caps that would not open (DK), and missing labels with loose corks (SE). October: 17 of 67 (25%).</div>
+  </div>
+  <div class="theme-card tc-misc">
+    <div class="th-label">⚙️ Other</div>
+    <div class="th-count">30 reviews (42%)</div>
+    <div class="th-note">Refunds, credit and customer contact (21; October 12): unanswered or inconclusive contact, an awaited refund, and return terms. Volume of marketing emails or SMS (6, all DK). Order and website information (3). No specific issue stated (3). Categories overlap with each other and the themes above, so counts add to more than the total. October Other: 25 (37%).</div>
+  </div>
+</div>
+<h3>Selected Reviews — DK</h3>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r1">1★</span>
+    <span class="rc-market rc-dk">DK</span>
+    <span class="sp-organic">organic</span>
+    <span class="rc-meta">Nov 6</span>
+  </div>
+  <div class="rc-text">"Jeg bestilte 36 flasker vin onsdag aften, hvor der meget tydeligst står at de leveres fredag... så nu står jeg med 20 mand i et sommerhus og ingen vin"</div>
+  <div class="rc-gloss">(36 bottles ordered for a Friday delivery did not arrive for a weekend gathering; the customer reports further address confusion and then cancelled.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r1">1★</span>
+    <span class="rc-market rc-dk">DK</span>
+    <span class="sp-organic">organic</span>
+    <span class="rc-meta">Nov 19</span>
+  </div>
+  <div class="rc-text">"Da kasserne med to gange 6 flasker ankommer er der 2x2 flasker (altså 4 flasker), der IKKE er som det jeg er blevet lovet og vist på billeder af."</div>
+  <div class="rc-gloss">(Four bottles in a mixed white-wine case differed from those pictured; the customer was told they were out of stock and offered a 100 DKK credit.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r3">3★</span>
+    <span class="rc-market rc-dk">DK</span>
+    <span class="sp-organic">organic</span>
+    <span class="rc-meta">Nov 23</span>
+  </div>
+  <div class="rc-text">"Har klaget over levering af 48 flasker i ødelagte våde kasser med flaskerne liggende løst"</div>
+  <div class="rc-gloss">(48 bottles arrived in broken, wet cases with bottles loose; the customer finds the complaint process cumbersome.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r1">1★</span>
+    <span class="rc-market rc-dk">DK</span>
+    <span class="sp-attr">attributed</span>
+    <span class="rc-meta">Nov 29</span>
+  </div>
+  <div class="rc-text">"Har skrevet til dem for 1 mrd siden uden så meget som et svar tilbage."</div>
+  <div class="rc-gloss">(The customer wanted to use a money-back offer on a wine and reports no reply for a month.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r1">1★</span>
+    <span class="rc-market rc-dk">DK</span>
+    <span class="sp-organic">organic</span>
+    <span class="rc-meta">Nov 24</span>
+  </div>
+  <div class="rc-text">"Siden da har jeg modtaget 8 eller 9 nyhedsbreve, selv om jeg også efterfølgende har været inde og (forsøge at) melde mig fra."</div>
+  <div class="rc-gloss">(One customer reports receiving further newsletters after asking to be unsubscribed.)</div>
+</div>
+<h3>Selected Reviews — DE &amp; SE</h3>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r1">1★</span>
+    <span class="rc-market rc-de">DE</span>
+    <span class="sp-organic">organic</span>
+    <span class="rc-meta">Nov 18</span>
+  </div>
+  <div class="rc-text">"Der ebenfalls bestellte Rotwein... fehlt jedoch bis heute, obwohl er bereits vollständig über PayPal bezahlt wurde."</div>
+  <div class="rc-gloss">(A paid-for red wine had not arrived, and the customer reports no answer to repeated enquiries.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r3">3★</span>
+    <span class="rc-market rc-de">DE</span>
+    <span class="sp-attr">attributed</span>
+    <span class="rc-meta">Nov 16</span>
+  </div>
+  <div class="rc-text">"Allein der Wein an sich war zu süßlich... Auch das fand ich irreführend"</div>
+  <div class="rc-gloss">(The wine was sweeter than its scale position suggested, and the customer found the taste guarantee narrower than expected.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r1">1★</span>
+    <span class="rc-market rc-se">SE</span>
+    <span class="sp-organic">organic</span>
+    <span class="rc-meta">Nov 15</span>
+  </div>
+  <div class="rc-text">"La min beställning den 24 oktober, på vin som fanns på lager. Men fortfarande ingen leverans."</div>
+  <div class="rc-gloss">(An in-stock order placed on Oct 24 had not arrived after three weeks, with repeated postponed delivery notices via Airmee.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r1">1★</span>
+    <span class="rc-market rc-se">SE</span>
+    <span class="sp-attr">attributed</span>
+    <span class="rc-meta">Nov 18</span>
+  </div>
+  <div class="rc-text">"Inga rätt, 25 dagar innan leverans och bara halva leveransen samt fel flaskor"</div>
+  <div class="rc-gloss">(Delivery took 25 days, only half arrived and the bottles were wrong.)</div>
+</div>
+<div class="review-card">
+  <div class="rc-header">
+    <span class="rating-badge r2">2★</span>
+    <span class="rc-market rc-se">SE</span>
+    <span class="sp-attr">attributed</span>
+    <span class="rc-meta">Nov 29</span>
+  </div>
+  <div class="rc-text">"Inga etiketter och lösa korkar"</div>
+  <div class="rc-gloss">(No labels and loose corks.)</div>
+</div>
+<!-- MOM COMPARISON -->
+<h2 id="mom-comparison">Month-on-Month Comparison (October → November)</h2>
+<div class="prev-compare">
+  <div class="pc-card">
+    <div class="pc-market"><span class="market-badge mb-dk">DK</span> den_sidste_flaske</div>
+    <div class="pc-row"><span class="pc-label">Avg rating</span><span>4.60 → <strong>4.53★</strong></span></div>
+    <div class="pc-row"><span class="pc-label">Total reviews</span><span>420 → 378</span></div>
+    <div class="pc-row"><span class="pc-label">Invites sent</span><span>6,200 → 6,000</span></div>
+    <div class="pc-row"><span class="pc-label">Attributed</span><span>363 → 301 (86.4% → 79.6%)</span></div>
+    <div class="pc-row"><span class="pc-label">Neg rate</span><span>9.5% → <strong>11.9%</strong> (40 → 45)</span></div>
+    <div class="pc-row"><span class="pc-label">Attributed avg</span><span>4.71 → <strong>4.71★</strong></span></div>
+    <div class="pc-row" style="border-top:1px solid #f0f0f0;padding-top:6px;margin-top:2px;"><span class="pc-label"><strong>Review rate (Oct → Nov)</strong></span><span><strong>6.77% → 6.30%</strong></span></div>
+  </div>
+  <div class="pc-card">
+    <div class="pc-market"><span class="market-badge mb-de">DE</span> den_sidste_flaske_de</div>
+    <div class="pc-row"><span class="pc-label">Avg rating</span><span>4.74 → <strong>4.75★</strong></span></div>
+    <div class="pc-row"><span class="pc-label">Total reviews</span><span>115 → 130</span></div>
+    <div class="pc-row"><span class="pc-label">Invites sent</span><span>1,396 → 1,313</span></div>
+    <div class="pc-row"><span class="pc-label">Attributed</span><span>113 → 125 (98.3% → 96.2%)</span></div>
+    <div class="pc-row"><span class="pc-label">Neg rate</span><span>6.1% → <strong>4.6%</strong> (7 → 6)</span></div>
+    <div class="pc-row"><span class="pc-label">Attributed avg</span><span>4.74 → <strong>4.77★</strong></span></div>
+    <div class="pc-row" style="border-top:1px solid #f0f0f0;padding-top:6px;margin-top:2px;"><span class="pc-label"><strong>Review rate (Oct → Nov)</strong></span><span><strong>8.24% → 9.90%</strong></span></div>
+  </div>
+  <div class="pc-card">
+    <div class="pc-market"><span class="market-badge mb-se">SE</span> den_sidste_flaske_se</div>
+    <div class="pc-row"><span class="pc-label">Avg rating</span><span>4.38 → <strong>4.30★</strong></span></div>
+    <div class="pc-row"><span class="pc-label">Total reviews</span><span>138 → 108</span></div>
+    <div class="pc-row"><span class="pc-label">Invites sent</span><span>1,323 → 1,084</span></div>
+    <div class="pc-row"><span class="pc-label">Attributed</span><span>138 → 105 (100.0% → 97.2%)</span></div>
+    <div class="pc-row"><span class="pc-label">Neg rate</span><span>14.5% → <strong>18.5%</strong> (20 → 20)</span></div>
+    <div class="pc-row"><span class="pc-label">Attributed avg</span><span>4.38 → <strong>4.35★</strong></span></div>
+    <div class="pc-row" style="border-top:1px solid #f0f0f0;padding-top:6px;margin-top:2px;"><span class="pc-label"><strong>Review rate (Oct → Nov)</strong></span><span><strong>10.43% → 9.96%</strong></span></div>
+  </div>
+</div>
+<p>Denmark’s rating eased from 4.60★ to 4.53★ and its negative share rose to 11.9%. Germany held its rating (4.75★) on more reviews, with fewer negatives and a higher review rate. Sweden’s rating slipped from 4.38★ to 4.30★ and its negative share rose to 18.5%, mostly delivery, while the number of negative reviews was unchanged at 20 on a smaller total. DE and SE bases are small (130 and 108 reviews), so treat their changes as indicative.</p>
+<p class="note"><strong>Review rate row is October → November.</strong> Same definition in both months (all reviews / invites sent). Group: 7.55% → 7.34%. October values are as published. November has one day fewer than October.</p>
+<!-- ACTION ITEMS -->
+<h2 id="action-items">Action Items</h2>
+<ul class="action-list">
+  <li>
+    <div class="anum">1</div>
+    <div><strong>Delivery remains the main complaint driver (42 of 71, 59%).</strong> Compare promised with actual delivery times, especially the next-day promise in DK and the long waits reported in SE, and review address handling and carrier performance, including Airmee in SE.</div>
+  </li>
+  <li>
+    <div class="anum">2</div>
+    <div><strong>Check open refund, credit and contact cases (21 reviews).</strong> Examples: a refund awaited for a shipment reportedly returned on Oct 5 (DK profile, Nov 3), a paid-for red wine not received (DE, Nov 18), a third case outstanding for three weeks (DE, Nov 24) and a money-back request with no reply (DK, Nov 29). Confirm which are still open and reply.</div>
+  </li>
+  <li>
+    <div class="anum">3</div>
+    <div><strong>Tighten picking and case contents (10 reviews).</strong> Check split shipments are complete, tell customers before substituting bottles, and make sure mixed-case pictures and descriptions match what is sent.</div>
+  </li>
+  <li>
+    <div class="anum">4</div>
+    <div><strong>Check the reported product and packaging faults.</strong> Prioritise the DK report of sparkling bottles exploding in one case, then the screw caps that would not open (DK) and the missing labels and loose corks (SE).</div>
+  </li>
+  <li>
+    <div class="anum">5</div>
+    <div><strong>Review how often marketing emails and SMS are sent in DK.</strong> Six negative DK reviews mention the volume of marketing messages.</div>
+  </li>
+  <li>
+    <div class="anum">6</div>
+    <div><strong>Keep watching email engagement.</strong> Click rate was 1.7% (October 3.0%) and unsubscribes 369 (October 339). The review rate held at 7.34%, with Germany up.</div>
+  </li>
+</ul>
+</div>
+</body>
+</html>
