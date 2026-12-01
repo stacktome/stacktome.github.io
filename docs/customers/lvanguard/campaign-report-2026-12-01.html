@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lvanguard Group — November 2026 Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 980px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 36px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #00b894; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #4a4a4a; margin: 18px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 18px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 26px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+  .kpi.highlight { border-top: 3px solid #f0932b; }
+  .kpi.good { border-top: 3px solid #00b894; }
+  .kpi.warn { border-top: 3px solid #e17055; }
+
+  .acct-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 8px; }
+  .acct-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); overflow: hidden; }
+  .acct-card-header { padding: 10px 16px; font-weight: 700; font-size: 13px; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .acct-carethy { background: #00b894; }
+  .acct-bulevip { background: #00cec9; }
+  .acct-card-body { padding: 14px 16px; }
+
+  .mini-kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .mini-kpi { text-align: center; }
+  .mini-kpi .mv { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+  .mini-kpi .ml { font-size: 10px; text-transform: uppercase; color: #888; letter-spacing: .5px; }
+
+  .attr-bar-wrap { margin: 8px 0 12px; }
+  .attr-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: #636e72; margin-bottom: 4px; }
+  .attr-bar { height: 10px; border-radius: 5px; background: #dfe6e9; overflow: hidden; display: flex; }
+  .attr-fill { height: 100%; background: #00b894; }
+  .organic-fill { height: 100%; background: #b2bec3; }
+
+  .split-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .split-box { border-radius: 8px; padding: 10px 14px; }
+  .split-attr { background: #eafff6; border-left: 3px solid #00b894; }
+  .split-organic { background: #f5f6fa; border-left: 3px solid #b2bec3; }
+  .split-box .sb-label { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: #888; margin-bottom: 4px; }
+  .split-box .sb-count { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+  .split-box .sb-avg { font-size: 12px; color: #636e72; margin-top: 2px; }
+  .split-box .sb-note { font-size: 11px; color: #888; margin-top: 3px; }
+
+  .star-dist { display: flex; gap: 4px; margin: 10px 0; align-items: flex-end; height: 60px; }
+  .star-col { display: flex; flex-direction: column; align-items: center; flex: 1; justify-content: flex-end; }
+  .star-bar { width: 100%; border-radius: 3px 3px 0 0; }
+  .s5 { background: #00b894; } .s4 { background: #55efc4; } .s3 { background: #fdcb6e; }
+  .s2 { background: #e17055; } .s1 { background: #d63031; }
+  .star-label { font-size: 9px; color: #999; margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 20px; }
+  th { background: #f4fffb; text-align: left; padding: 10px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #636e72; border-bottom: 1px solid #eee; }
+  td { padding: 9px 14px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafffd; }
+  .row-total td { background: #f4fffb; font-weight: 600; }
+
+  .brand-pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; color: #fff; }
+  .bp-carethy { background: #00b894; }
+  .bp-bulevip { background: #00cec9; }
+
+  .r2 { color: #e17055; font-weight: 600; }
+  .r5 { color: #00b894; font-weight: 600; }
+  .review-text { font-size: 12px; color: #636e72; line-height: 1.5; max-width: 460px; }
+
+  .insight-box { background: #fff; border-left: 4px solid #00b894; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .insight-box p { margin-bottom: 6px; }
+  .insight-box p:last-child { margin-bottom: 0; }
+  .warn-box { background: #fff8f0; border-left: 4px solid #e17055; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .warn-box p { margin-bottom: 6px; }
+  .warn-box p:last-child { margin-bottom: 0; }
+  .good-box { background: #f0fff8; border-left: 4px solid #00b894; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .good-box p { margin-bottom: 6px; }
+  .good-box p:last-child { margin-bottom: 0; }
+  .info-box { background: #f5f6fa; border-left: 4px solid #b2bec3; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .info-box p { margin-bottom: 6px; }
+  .info-box p:last-child { margin-bottom: 0; }
+  .good { color: #00b894; font-weight: 600; }
+  .warn { color: #e17055; font-weight: 600; }
+  .neutral { color: #636e72; }
+
+  .review-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 14px; overflow: hidden; }
+  .review-card-header { padding: 10px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f0f0f0; }
+  .review-card-body { padding: 12px 16px; }
+  .rating-badge { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; font-size: 13px; font-weight: 700; color: #fff; }
+  .r1b { background: #d63031; }
+  .r2b { background: #e17055; }
+  .r3b { background: #fdcb6e; color: #333; }
+  .r4b { background: #55efc4; color: #333; }
+  .r5b { background: #00b894; }
+  .source-pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 500; }
+  .sp-attr { background: #e6fbf6; color: #00997a; }
+  .sp-organic { background: #f0f0f0; color: #636e72; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #fdecec; color: #d63031; }
+  .tag-ok { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #eafff6; color: #00997a; }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+  .theme-card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .theme-card .icon { font-size: 24px; margin-bottom: 8px; }
+  .theme-card .theme-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  .theme-card .count { font-size: 11px; color: #888; margin-bottom: 8px; }
+  .theme-card p { font-size: 12px; color: #555; margin: 0; line-height: 1.5; }
+
+  .action-list { list-style: none; margin: 0; padding: 0; }
+  .action-list li { display: flex; gap: 12px; padding: 12px 16px; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 10px; }
+  .al-icon { font-size: 16px; flex-shrink: 0; }
+  .al-text { font-size: 13px; color: #4a4a4a; line-height: 1.5; }
+
+  nav a:hover { text-decoration: underline; }
+  .delta-up { color:#00b894; font-weight:600; } .delta-down { color:#e17055; font-weight:600; } .muted { color:#aaa; font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <h1>Lvanguard Group — November 2026 Report</h1>
+  <p class="subtitle">Carethy &amp; Bulevip &bull; Nov 1 – 30, 2026 &bull; Generated Dec 1, 2026 &bull; Compared with the October 2026 report (published Nov 2)</p>
+  <nav style="margin:24px 0 32px;padding:16px 20px;background:#f8f9fa;border-radius:8px;border-left:3px solid #00b894;font-size:14px;line-height:2;">
+    <strong style="display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#888;">Contents</strong>
+    <a href="#s1" style="color:#444;text-decoration:none;margin-right:20px;">1. Group Overview</a>
+    <a href="#s2" style="color:#444;text-decoration:none;margin-right:20px;">2. Campaign Performance</a>
+    <a href="#s3" style="color:#444;text-decoration:none;margin-right:20px;">3. Email Performance</a>
+    <a href="#s4" style="color:#444;text-decoration:none;margin-right:20px;">4. Per-Brand Breakdown</a>
+    <a href="#s5" style="color:#444;text-decoration:none;margin-right:20px;">5. Reviews &amp; Rating Distribution</a>
+    <a href="#s6" style="color:#444;text-decoration:none;margin-right:20px;">6. Negative Review Themes</a>
+    <a href="#s7" style="color:#444;text-decoration:none;">7. Action Items</a>
+  </nav>
+  <div class="info-box">
+    <p><strong>Scope and baseline.</strong> Carethy and Bulevip review-invitation campaigns. October figures are taken as published in the October report. November covers Nov 1&ndash;30 (UTC); reviews that arrive later can change the November figures.</p>
+    <p><strong>Review rate = all reviews &divide; invites sent &times; 100</strong> (reminders excluded), shown at brand and group level. <strong>Attribution rate = reviews attributed to a review-invitation campaign &divide; all reviews received in the month &times; 100.</strong> A review is attributed when its order reference matches an order that an invitation campaign has emailed, including invitations sent before November. These are different measures: the review rate is about volume against invites sent, the attribution rate is about how many of the reviews received can be traced back to a campaign.</p>
+  </div>
+  <!-- GROUP OVERVIEW -->
+  <h2 id="s1">Group Overview</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Total Reviews</div><div class="value">88</div><div class="sub">Carethy 50 &middot; Bulevip 38 &middot; Oct 103</div></div>
+    <div class="kpi highlight"><div class="label">Group Avg Rating</div><div class="value">4.34★</div><div class="sub">Carethy 4.34★ &middot; Bulevip 4.34★ &middot; Oct 4.45★</div></div>
+    <div class="kpi"><div class="label">Review Rate</div><div class="value">2.30%</div><div class="sub">88 reviews / 3,825 invites &middot; Oct 2.15%</div></div>
+    <div class="kpi"><div class="label">Total Emails Sent</div><div class="value">11,684</div><div class="sub">3,825 invites &middot; 7,859 reminders &middot; Oct 12,170</div></div>
+    <div class="kpi"><div class="label">Total Invites Sent</div><div class="value">3,825</div><div class="sub">Carethy 2,054 &middot; Bulevip 1,771 &middot; Oct 4,782</div></div>
+  </div>
+  <h3>November vs October</h3>
+  <table>
+    <thead><tr><th>Metric</th><th style="text-align:right">Carethy Oct</th><th style="text-align:right">Carethy Nov</th><th style="text-align:right">Bulevip Oct</th><th style="text-align:right">Bulevip Nov</th><th style="text-align:right">Group Oct</th><th style="text-align:right">Group Nov</th></tr></thead>
+    <tbody>
+      <tr><td>Invites sent</td><td style="text-align:right">1,934</td><td style="text-align:right">2,054</td><td style="text-align:right">2,848</td><td style="text-align:right">1,771</td><td style="text-align:right">4,782</td><td style="text-align:right">3,825</td></tr>
+      <tr><td>Reminders sent</td><td style="text-align:right">3,348</td><td style="text-align:right">4,220</td><td style="text-align:right">4,040</td><td style="text-align:right">3,639</td><td style="text-align:right">7,388</td><td style="text-align:right">7,859</td></tr>
+      <tr><td>Total sends</td><td style="text-align:right">5,282</td><td style="text-align:right">6,274</td><td style="text-align:right">6,888</td><td style="text-align:right">5,410</td><td style="text-align:right">12,170</td><td style="text-align:right">11,684</td></tr>
+      <tr><td>Reviews</td><td style="text-align:right">54</td><td style="text-align:right">50</td><td style="text-align:right">49</td><td style="text-align:right">38</td><td style="text-align:right">103</td><td style="text-align:right">88</td></tr>
+      <tr><td>Avg rating</td><td style="text-align:right">4.30★</td><td style="text-align:right">4.34★</td><td style="text-align:right">4.61★</td><td style="text-align:right">4.34★</td><td style="text-align:right">4.45★</td><td style="text-align:right">4.34★</td></tr>
+      <tr><td>Negative (&le;2★)</td><td style="text-align:right">8 (14.8%)</td><td style="text-align:right">7 (14.0%)</td><td style="text-align:right">3 (6.1%)</td><td style="text-align:right">6 (15.8%)</td><td style="text-align:right">11 (10.7%)</td><td style="text-align:right">13 (14.8%)</td></tr>
+      <tr class="row-total"><td><strong>Review rate</strong></td><td style="text-align:right">2.79%</td><td style="text-align:right">2.43%</td><td style="text-align:right">1.72%</td><td style="text-align:right">2.15%</td><td style="text-align:right">2.15%</td><td style="text-align:right">2.30%</td></tr>
+      <tr class="row-total"><td><strong>Attribution rate</strong></td><td style="text-align:right">7.4%</td><td style="text-align:right">32.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">39.5%</td><td style="text-align:right">3.9%</td><td style="text-align:right">35.2%</td></tr>
+    </tbody>
+  </table>
+  <div class="good-box">
+    <p><strong>More reviews can be traced to a campaign: 31 of 88 (35.2%), against 4 of 103 (3.9%) in October.</strong> Bulevip went from 0 to 15 attributed reviews and Carethy from 4 to 16. The review rate rose to 2.30% from 2.15%, because invites fell faster (&minus;20.0%) than reviews (&minus;14.6%).</p>
+  </div>
+  <div class="warn-box">
+    <p><strong>Ratings slipped, mainly on Bulevip.</strong> The group average fell to 4.34★ from 4.45★ and negative reviews rose from 11 (10.7%) to 13 (14.8%). Bulevip fell from 4.61★ to 4.34★ with negatives up from 3 to 6; Carethy was broadly stable (4.30★ to 4.34★). 68 of 88 reviews (77.3%) were 5★.</p>
+    <p><strong>Bulevip sent far fewer invites:</strong> 1,771 against 2,848 (&minus;37.8%). Carethy invites rose 6.2% to 2,054.</p>
+    <p><strong>Delivery remains the largest complaint theme</strong>, in 8 of 16 reviews rated &le;3★ (50%; October 9 of 14, 64%).</p>
+  </div>
+  <h3>Review attribution — October vs November</h3>
+  <p style="margin-bottom:12px;">Attribution rate = reviews attributed to a review-invitation campaign &divide; total reviews received in the month &times; 100. Reviews with no matching invitation are shown as &ldquo;no match&rdquo;. A no-match review is not proof that the customer was not invited: it includes reviews whose order reference is missing, in a different format or otherwise cannot be linked to an invitation. October figures are as published (standard method: exact order ID).</p>
+  <table>
+    <thead><tr><th>Brand</th><th style="text-align:right">Oct Reviews</th><th style="text-align:right">Oct Attributed</th><th style="text-align:right">Oct No Match</th><th style="text-align:right">Oct Attribution Rate</th><th style="text-align:right">Nov Reviews</th><th style="text-align:right">Nov Attributed</th><th style="text-align:right">Nov No Match</th><th style="text-align:right">Nov Attribution Rate</th><th style="text-align:right">Change</th><th style="text-align:right">Nov No-Match Share</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Carethy</strong></td><td style="text-align:right">54</td><td style="text-align:right">4</td><td style="text-align:right">50</td><td style="text-align:right">7.4%</td><td style="text-align:right">50</td><td style="text-align:right">16</td><td style="text-align:right">34</td><td style="text-align:right">32.0%</td><td style="text-align:right"><span class="delta-up">+24.6 pp</span></td><td style="text-align:right">68.0%</td></tr>
+      <tr><td><strong>Bulevip</strong></td><td style="text-align:right">49</td><td style="text-align:right">0</td><td style="text-align:right">49</td><td style="text-align:right">0.0%</td><td style="text-align:right">38</td><td style="text-align:right">15</td><td style="text-align:right">23</td><td style="text-align:right">39.5%</td><td style="text-align:right"><span class="delta-up">+39.5 pp</span></td><td style="text-align:right">60.5%</td></tr>
+      <tr class="row-total"><td><strong>Combined group</strong></td><td style="text-align:right">103</td><td style="text-align:right">4</td><td style="text-align:right">99</td><td style="text-align:right">3.9%</td><td style="text-align:right">88</td><td style="text-align:right">31</td><td style="text-align:right">57</td><td style="text-align:right">35.2%</td><td style="text-align:right"><span class="delta-up">+31.3 pp</span></td><td style="text-align:right">64.8%</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="margin:-2px 0 14px;">October no-match share: Carethy 92.6%, Bulevip 100.0%, group 96.1%.</p>
+  <div class="kpi-grid">
+    <div class="kpi good"><div class="label">Carethy Attribution</div><div class="value">32.0%</div><div class="sub">16 of 50 reviews &middot; Oct 7.4% (4 of 54) &middot; +24.6 pp</div></div>
+    <div class="kpi good"><div class="label">Bulevip Attribution</div><div class="value">39.5%</div><div class="sub">15 of 38 reviews &middot; Oct 0.0% (0 of 49) &middot; +39.5 pp</div></div>
+    <div class="kpi good"><div class="label">Group Attribution</div><div class="value">35.2%</div><div class="sub">31 of 88 reviews &middot; Oct 3.9% (4 of 103) &middot; +31.3 pp</div></div>
+  </div>
+  <div class="insight-box">
+    <p><strong>Attribution recovered on both brands.</strong> 41 of 88 November reviews (46.6%) carried an order reference, up from 19.4% in October, and 31 of them matched an invited order. Attributed reviews per 1,000 invites rose from 0.8 to 8.1.</p>
+    <p><strong>Which campaigns contributed.</strong> Carethy invite-tp-EU and Bulevip invite-tp-ES supplied 13 each, 26 of the 31. The other five came from Carethy DE, ES and IT and Bulevip PT and DE, one each. The remaining 57 reviews (64.8%) have no match, so the attribution rate still shows only the traceable part of campaign influence.</p>
+  </div>
+  <div class="info-box">
+    <p>The headline figure is <strong>31 of 88 reviews linked to a campaign</strong>, using the same method as October. A broader check using additional order references links 33 of 88.</p>
+  </div>
+  <h3>Attribution trend by month (standard method)</h3>
+  <table>
+    <thead><tr><th>Brand</th><th>Metric</th><th style="text-align:right">Apr</th><th style="text-align:right">May</th><th style="text-align:right">Jun</th><th style="text-align:right">Jul</th><th style="text-align:right">Aug</th><th style="text-align:right">Sep</th><th style="text-align:right">Oct</th><th style="text-align:right">Nov</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2"><span class="brand-pill bp-carethy">carethy</span></td><td>Attribution rate</td><td style="text-align:right">83.2%</td><td style="text-align:right">89.8%</td><td style="text-align:right">32.8%</td><td style="text-align:right">19.5%</td><td style="text-align:right">20.5%</td><td style="text-align:right">24.5%</td><td style="text-align:right">7.4%</td><td style="text-align:right">32.0%</td></tr>
+      <tr><td>Reviews with order reference</td><td style="text-align:right">87.9%</td><td style="text-align:right">91.8%</td><td style="text-align:right">47.8%</td><td style="text-align:right">41.5%</td><td style="text-align:right">40.9%</td><td style="text-align:right">42.9%</td><td style="text-align:right">25.9%</td><td style="text-align:right">38.0%</td></tr>
+      <tr><td rowspan="2"><span class="brand-pill bp-bulevip">bulevip</span></td><td>Attribution rate</td><td style="text-align:right">92.9%</td><td style="text-align:right">88.6%</td><td style="text-align:right">23.7%</td><td style="text-align:right">29.4%</td><td style="text-align:right">36.4%</td><td style="text-align:right">37.3%</td><td style="text-align:right">0.0%</td><td style="text-align:right">39.5%</td></tr>
+      <tr><td>Reviews with order reference</td><td style="text-align:right">94.3%</td><td style="text-align:right">97.5%</td><td style="text-align:right">39.0%</td><td style="text-align:right">45.1%</td><td style="text-align:right">42.4%</td><td style="text-align:right">50.8%</td><td style="text-align:right">12.2%</td><td style="text-align:right">57.9%</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="margin:-2px 0 14px;">April&ndash;October are as published in the October report. November attribution is well above October but still below the April&ndash;May level.</p>
+  <!-- CAMPAIGN PERFORMANCE -->
+  <h2 id="s2">Campaign Performance — November 2026</h2>
+  <p style="margin-bottom:14px;">Full email volume (invites + reminders) per campaign, Nov 1–30, 2026, with October invites and attributed reviews from the published report for comparison. Attributed reviews may follow an invitation sent before November. Review rate is reported at brand and group level (all reviews &divide; invites) in the table above.</p>
+  <table>
+    <thead><tr><th>Brand</th><th>Campaign</th><th style="text-align:right">Invites</th><th style="text-align:right">Oct Invites</th><th style="text-align:right">Change</th><th style="text-align:right">Reminders</th><th style="text-align:right">Total Sends</th><th style="text-align:right">Oct Attributed</th><th style="text-align:right">Attributed Reviews</th><th style="text-align:right">Avg Rating</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="6"><span class="brand-pill bp-carethy">carethy</span></td><td>invite-tp-EU</td><td style="text-align:right">680</td><td style="text-align:right">960</td><td style="text-align:right"><span class="delta-down">&minus;29.2%</span></td><td style="text-align:right">1,621</td><td style="text-align:right">2,301</td><td style="text-align:right">4</td><td style="text-align:right">13</td><td style="text-align:right">4.62</td></tr>
+      <tr><td>invite-tp-DE</td><td style="text-align:right">990</td><td style="text-align:right">614</td><td style="text-align:right"><span class="delta-up">+61.2%</span></td><td style="text-align:right">1,828</td><td style="text-align:right">2,818</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">5.00</td></tr>
+      <tr><td>invite-tp-ES</td><td style="text-align:right">108</td><td style="text-align:right">137</td><td style="text-align:right"><span class="delta-down">&minus;21.2%</span></td><td style="text-align:right">245</td><td style="text-align:right">353</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">5.00</td></tr>
+      <tr><td>invite-tp-NL</td><td style="text-align:right">128</td><td style="text-align:right">107</td><td style="text-align:right"><span class="delta-up">+19.6%</span></td><td style="text-align:right">255</td><td style="text-align:right">383</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">—</td></tr>
+      <tr><td>invite-tp-FR</td><td style="text-align:right">91</td><td style="text-align:right">73</td><td style="text-align:right"><span class="delta-up">+24.7%</span></td><td style="text-align:right">166</td><td style="text-align:right">257</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">—</td></tr>
+      <tr><td>invite-tp-IT</td><td style="text-align:right">57</td><td style="text-align:right">43</td><td style="text-align:right"><span class="delta-up">+32.6%</span></td><td style="text-align:right">105</td><td style="text-align:right">162</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">5.00</td></tr>
+      <tr><td rowspan="6"><span class="brand-pill bp-bulevip">bulevip</span></td><td>invite-tp-ES</td><td style="text-align:right">1,542</td><td style="text-align:right">2,314</td><td style="text-align:right"><span class="delta-down">&minus;33.4%</span></td><td style="text-align:right">3,000</td><td style="text-align:right">4,542</td><td style="text-align:right">0</td><td style="text-align:right">13</td><td style="text-align:right">4.38</td></tr>
+      <tr><td>invite-tp-PT</td><td style="text-align:right">24</td><td style="text-align:right">102</td><td style="text-align:right"><span class="delta-down">&minus;76.5%</span></td><td style="text-align:right">91</td><td style="text-align:right">115</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">5.00</td></tr>
+      <tr><td>invite-tp-NL</td><td style="text-align:right">88</td><td style="text-align:right">107</td><td style="text-align:right"><span class="delta-down">&minus;17.8%</span></td><td style="text-align:right">182</td><td style="text-align:right">270</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">—</td></tr>
+      <tr><td>invite-tp-DE</td><td style="text-align:right">64</td><td style="text-align:right">105</td><td style="text-align:right"><span class="delta-down">&minus;39.0%</span></td><td style="text-align:right">170</td><td style="text-align:right">234</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">1.00</td></tr>
+      <tr><td>invite-tp-FR</td><td style="text-align:right">48</td><td style="text-align:right">144</td><td style="text-align:right"><span class="delta-down">&minus;66.7%</span></td><td style="text-align:right">153</td><td style="text-align:right">201</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">—</td></tr>
+      <tr><td>invite-tp-IT</td><td style="text-align:right">5</td><td style="text-align:right">76</td><td style="text-align:right"><span class="delta-down">&minus;93.4%</span></td><td style="text-align:right">43</td><td style="text-align:right">48</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">—</td></tr>
+      <tr class="row-total"><td colspan="2">TOTAL — November 2026</td><td style="text-align:right">3,825</td><td style="text-align:right">4,782</td><td style="text-align:right"><span class="delta-down">&minus;20.0%</span></td><td style="text-align:right">7,859</td><td style="text-align:right">11,684</td><td style="text-align:right">4</td><td style="text-align:right">31</td><td style="text-align:right">—</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-box">
+    <p><strong>31 of 88 November reviews (35.2%) are attributed to a specific campaign</strong> (October: 4 of 103, 3.9%); the other 57 (Carethy 34 of 50, Bulevip 23 of 38) have no matched invite (they may include customers who were invited but whose reviews cannot be linked).</p>
+    <p>Carethy invites rose 6% on October, led by invite-tp-DE (+61%), while EU fell 29%. Bulevip invites fell 38%, with all six campaigns down; ES, the largest, fell 33% to 1,542, and IT sent 5 against 76.</p>
+  </div>
+  <!-- EMAIL PERFORMANCE -->
+  <h2 id="s3">Email Performance</h2>
+  <p style="margin-bottom:14px;">Open, click and unsubscribe statistics, Nov 1–30. November engagement metrics use 10,469 tracked sends, while Campaign Performance shows all 11,684 emails sent. October figures are as published; October engagement data covers Oct 4–31.</p>
+  <table>
+    <thead><tr><th>Brand</th><th>Campaign</th><th style="text-align:right">Tracked sends</th><th style="text-align:right">Unique Opens</th><th style="text-align:right">Open%</th><th style="text-align:right">Oct Open%</th><th style="text-align:right">Unique Clicks</th><th style="text-align:right">Click%</th><th style="text-align:right">Oct Click%</th><th style="text-align:right">Unsubs</th><th style="text-align:right">Oct Unsubs</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="6"><span class="brand-pill bp-carethy">carethy</span></td><td>invite-tp-EU</td><td style="text-align:right">2,030</td><td style="text-align:right">1,114</td><td style="text-align:right">54.9%</td><td style="text-align:right">53.4%</td><td style="text-align:right">8</td><td style="text-align:right">0.4%</td><td style="text-align:right">1.6%</td><td style="text-align:right">41</td><td style="text-align:right">53</td></tr>
+      <tr><td>invite-tp-DE</td><td style="text-align:right">2,520</td><td style="text-align:right">1,432</td><td style="text-align:right">56.8%</td><td style="text-align:right">56.8%</td><td style="text-align:right">26</td><td style="text-align:right">1.0%</td><td style="text-align:right">1.6%</td><td style="text-align:right">76</td><td style="text-align:right">44</td></tr>
+      <tr><td>invite-tp-ES</td><td style="text-align:right">308</td><td style="text-align:right">130</td><td style="text-align:right">42.2%</td><td style="text-align:right">40.0%</td><td style="text-align:right">3</td><td style="text-align:right">1.0%</td><td style="text-align:right">1.2%</td><td style="text-align:right">6</td><td style="text-align:right">4</td></tr>
+      <tr><td>invite-tp-NL</td><td style="text-align:right">333</td><td style="text-align:right">194</td><td style="text-align:right">58.3%</td><td style="text-align:right">57.4%</td><td style="text-align:right">2</td><td style="text-align:right">0.6%</td><td style="text-align:right">0.0%</td><td style="text-align:right">9</td><td style="text-align:right">6</td></tr>
+      <tr><td>invite-tp-FR</td><td style="text-align:right">230</td><td style="text-align:right">130</td><td style="text-align:right">56.5%</td><td style="text-align:right">55.4%</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0.6%</td><td style="text-align:right">5</td><td style="text-align:right">1</td></tr>
+      <tr><td>invite-tp-IT</td><td style="text-align:right">142</td><td style="text-align:right">72</td><td style="text-align:right">50.7%</td><td style="text-align:right">53.6%</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">3.6%</td><td style="text-align:right">2</td><td style="text-align:right">3</td></tr>
+      <tr><td rowspan="6"><span class="brand-pill bp-bulevip">bulevip</span></td><td>invite-tp-ES</td><td style="text-align:right">4,189</td><td style="text-align:right">1,741</td><td style="text-align:right">41.6%</td><td style="text-align:right">39.0%</td><td style="text-align:right">31</td><td style="text-align:right">0.7%</td><td style="text-align:right">1.4%</td><td style="text-align:right">43</td><td style="text-align:right">54</td></tr>
+      <tr><td>invite-tp-PT</td><td style="text-align:right">91</td><td style="text-align:right">47</td><td style="text-align:right">51.6%</td><td style="text-align:right">50.7%</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">2.2%</td><td style="text-align:right">2</td><td style="text-align:right">6</td></tr>
+      <tr><td>invite-tp-NL</td><td style="text-align:right">243</td><td style="text-align:right">123</td><td style="text-align:right">50.6%</td><td style="text-align:right">48.6%</td><td style="text-align:right">5</td><td style="text-align:right">2.1%</td><td style="text-align:right">1.6%</td><td style="text-align:right">3</td><td style="text-align:right">6</td></tr>
+      <tr><td>invite-tp-DE</td><td style="text-align:right">198</td><td style="text-align:right">119</td><td style="text-align:right">60.1%</td><td style="text-align:right">56.3%</td><td style="text-align:right">3</td><td style="text-align:right">1.5%</td><td style="text-align:right">2.5%</td><td style="text-align:right">1</td><td style="text-align:right">6</td></tr>
+      <tr><td>invite-tp-FR</td><td style="text-align:right">150</td><td style="text-align:right">95</td><td style="text-align:right">63.3%</td><td style="text-align:right">64.5%</td><td style="text-align:right">3</td><td style="text-align:right">2.0%</td><td style="text-align:right">2.4%</td><td style="text-align:right">6</td><td style="text-align:right">4</td></tr>
+      <tr><td>invite-tp-IT</td><td style="text-align:right">35</td><td style="text-align:right">22</td><td style="text-align:right">62.9%</td><td style="text-align:right">61.7%</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">3.1%</td><td style="text-align:right">0</td><td style="text-align:right">4</td></tr>
+      <tr class="row-total"><td colspan="2">TOTAL — November</td><td style="text-align:right">10,469</td><td style="text-align:right">5,219</td><td style="text-align:right">49.9%</td><td style="text-align:right">47.6%</td><td style="text-align:right">81</td><td style="text-align:right">0.8%</td><td style="text-align:right">1.6%</td><td style="text-align:right">194</td><td style="text-align:right">191</td></tr>
+    </tbody>
+  </table>
+  <div class="warn-box">
+    <p><strong>Click rate fell again, to 0.8% from 1.6%, while open rate rose to 49.9% from 47.6%.</strong> Click rate was lower than October on 10 of 12 campaigns. Carethy: 5,563 tracked sends, 55.2% open, 0.7% CTR, 139 unsubs (2.50% of tracked sends; Oct 2.45%). Bulevip: 4,906 tracked sends, 43.8% open, 0.9% CTR, 55 unsubs (1.12%; Oct 1.36%). Group unsubscribes were 194 against 191 (1.85% of tracked sends; Oct 1.84%).</p>
+  </div>
+  <!-- PER-BRAND BREAKDOWN -->
+  <h2 id="s4">Per-Brand Breakdown</h2>
+  <div class="acct-grid">
+    <div class="acct-card">
+      <div class="acct-card-header acct-carethy">
+        <span>Carethy</span>
+        <span style="margin-left:auto;font-size:11px;opacity:0.85;">50 reviews · 4.34★ (Oct 4.30★)</span>
+      </div>
+      <div class="acct-card-body">
+        <div class="mini-kpi-row"><div class="mini-kpi"><div class="mv">2,054</div><div class="ml">Invites (Nov)</div></div><div class="mini-kpi"><div class="mv">50</div><div class="ml">Reviews (Nov)</div></div><div class="mini-kpi"><div class="mv">2.43%</div><div class="ml">Review rate</div></div><div class="mini-kpi"><div class="mv">32.0%</div><div class="ml">Attribution rate</div></div><div class="mini-kpi"><div class="mv">7</div><div class="ml">Negative &le;2★</div></div></div>
+        <div class="star-dist">
+          <div class="star-col"><div class="star-bar s5" style="height:60px;background:#00b894;"></div><div class="star-label">5★ ×38</div></div>
+          <div class="star-col"><div class="star-bar s4" style="height:5px;background:#55efc4;"></div><div class="star-label">4★ ×3</div></div>
+          <div class="star-col"><div class="star-bar s3" style="height:3px;background:#fdcb6e;"></div><div class="star-label">3★ ×2</div></div>
+          <div class="star-col"><div class="star-bar s2" style="height:3px;background:#e17055;"></div><div class="star-label">2★ ×2</div></div>
+          <div class="star-col"><div class="star-bar s1" style="height:8px;background:#d63031;"></div><div class="star-label">1★ ×5</div></div>
+        </div>
+        <div style="font-size:11px;color:#888;margin-top:6px;">Largest campaign by invites: invite-tp-DE (990 invites, 2,818 total sends, 1 attributed review); invite-tp-EU had the most attributed reviews (13). Review rate 2.43% (Oct 2.79%) on 6% more invites. Weekly rating fell from 4.73★ (Nov 1–7) to 4.08★ (Nov 22–30).</div>
+      </div>
+    </div>
+    <div class="acct-card">
+      <div class="acct-card-header acct-bulevip">
+        <span>Bulevip</span>
+        <span style="margin-left:auto;font-size:11px;opacity:0.85;">38 reviews · 4.34★ (Oct 4.61★)</span>
+      </div>
+      <div class="acct-card-body">
+        <div class="mini-kpi-row"><div class="mini-kpi"><div class="mv">1,771</div><div class="ml">Invites (Nov)</div></div><div class="mini-kpi"><div class="mv">38</div><div class="ml">Reviews (Nov)</div></div><div class="mini-kpi"><div class="mv">2.15%</div><div class="ml">Review rate</div></div><div class="mini-kpi"><div class="mv">39.5%</div><div class="ml">Attribution rate</div></div><div class="mini-kpi"><div class="mv">6</div><div class="ml">Negative &le;2★</div></div></div>
+        <div class="star-dist">
+          <div class="star-col"><div class="star-bar s5" style="height:60px;background:#00b894;"></div><div class="star-label">5★ ×30</div></div>
+          <div class="star-col"><div class="star-bar s4" style="height:2px;background:#55efc4;"></div><div class="star-label">4★ ×1</div></div>
+          <div class="star-col"><div class="star-bar s3" style="height:2px;background:#fdcb6e;"></div><div class="star-label">3★ ×1</div></div>
+          <div class="star-col"><div class="star-bar s2" style="height:4px;background:#e17055;"></div><div class="star-label">2★ ×2</div></div>
+          <div class="star-col"><div class="star-bar s1" style="height:8px;background:#d63031;"></div><div class="star-label">1★ ×4</div></div>
+        </div>
+        <div style="font-size:11px;color:#888;margin-top:6px;">Largest campaign: invite-tp-ES (1,542 invites, 4,542 total sends, 13 attributed reviews; October 0). Review rate 2.15% (Oct 1.72%) on 38% fewer invites, with 38 reviews against 49. The weekly rating was lowest on Nov 15–21 (3.78★).</div>
+      </div>
+    </div>
+  </div>
+  <!-- REVIEWS & RATING DISTRIBUTION -->
+  <h2 id="s5">Reviews &amp; Rating Distribution (November 2026)</h2>
+  <p style="margin-bottom:16px;">88 total reviews: Carethy 50 (avg 4.34★), Bulevip 38 (avg 4.34★). The two brands are level at two decimals; in October Bulevip was 0.31★ higher.</p>
+  <h3>Rating Distribution — Group</h3>
+  <table>
+    <thead><tr><th>Rating</th><th style="text-align:right">Oct</th><th style="text-align:right">Oct %</th><th style="text-align:right">Nov</th><th style="text-align:right">Nov %</th><th style="text-align:right">Carethy Nov</th><th style="text-align:right">Bulevip Nov</th></tr></thead>
+    <tbody>
+      <tr><td>5★</td><td style="text-align:right">80</td><td style="text-align:right">77.7%</td><td style="text-align:right">68</td><td style="text-align:right">77.3%</td><td style="text-align:right">38</td><td style="text-align:right">30</td></tr>
+      <tr><td>4★</td><td style="text-align:right">9</td><td style="text-align:right">8.7%</td><td style="text-align:right">4</td><td style="text-align:right">4.5%</td><td style="text-align:right">3</td><td style="text-align:right">1</td></tr>
+      <tr><td>3★</td><td style="text-align:right">3</td><td style="text-align:right">2.9%</td><td style="text-align:right">3</td><td style="text-align:right">3.4%</td><td style="text-align:right">2</td><td style="text-align:right">1</td></tr>
+      <tr><td>2★</td><td style="text-align:right">2</td><td style="text-align:right">1.9%</td><td style="text-align:right">4</td><td style="text-align:right">4.5%</td><td style="text-align:right">2</td><td style="text-align:right">2</td></tr>
+      <tr><td>1★</td><td style="text-align:right">9</td><td style="text-align:right">8.7%</td><td style="text-align:right">9</td><td style="text-align:right">10.2%</td><td style="text-align:right">5</td><td style="text-align:right">4</td></tr>
+      <tr class="row-total"><td>Total</td><td style="text-align:right">103</td><td style="text-align:right">100%</td><td style="text-align:right">88</td><td style="text-align:right">100%</td><td style="text-align:right">50</td><td style="text-align:right">38</td></tr>
+    </tbody>
+  </table>
+  <h3>Avg Rating &amp; Review Rate by Week, Per Brand</h3>
+  <p style="margin-bottom:12px;">Review rate = reviews landing that week &divide; invites sent that week. The last period is nine days.</p>
+  <table>
+    <thead><tr><th>Brand</th><th>Metric</th><th>Nov 1–7</th><th>Nov 8–14</th><th>Nov 15–21</th><th>Nov 22–30</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2"><span class="brand-pill bp-carethy">carethy</span></td><td>Avg rating</td><td>4.73★ <span style="color:#aaa;font-size:11px;">(15)</span></td><td>4.23★ <span style="color:#aaa;font-size:11px;">(13)</span></td><td>4.20★ <span style="color:#aaa;font-size:11px;">(10)</span></td><td>4.08★ <span style="color:#aaa;font-size:11px;">(12)</span></td></tr>
+      <tr><td>Review rate</td><td>3.05%</td><td>2.50%</td><td>2.16%</td><td>2.07%</td></tr>
+      <tr><td rowspan="2"><span class="brand-pill bp-bulevip">bulevip</span></td><td>Avg rating</td><td>4.90★ <span style="color:#aaa;font-size:11px;">(10)</span></td><td>4.17★ <span style="color:#aaa;font-size:11px;">(12)</span></td><td>3.78★ <span style="color:#aaa;font-size:11px;">(9)</span></td><td>4.57★ <span style="color:#aaa;font-size:11px;">(7)</span></td></tr>
+      <tr><td>Review rate</td><td>1.97%</td><td>2.62%</td><td>2.02%</td><td>1.94%</td></tr>
+    </tbody>
+  </table>
+  <div class="info-box" style="margin-top:-8px;">
+    <p><strong>Carethy&rsquo;s rating eased through the month</strong>, from 4.73★ to 4.08★, with 1 negative review in the first week and 2 in each later period.</p>
+    <p><strong>Bulevip dipped in the third week</strong> (3.78★ on Nov 15&ndash;21), which holds 3 of its 6 negative reviews, then recovered to 4.57★. Weekly groups are small.</p>
+  </div>
+  <h3>Recent Positive Highlights (5★, late November)</h3>
+  <table>
+    <thead><tr><th>Brand</th><th>Heading / Snippet</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-carethy">carethy</span></td><td>"The purchaising experience was amazing, right in time Thanks very much"</td><td>Nov 29</td></tr>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-carethy">carethy</span></td><td>"I have always had very good service from this company"</td><td>Nov 27</td></tr>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-carethy">carethy</span></td><td>"Always available, always reliable."</td><td>Nov 25</td></tr>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-carethy">carethy</span></td><td>"Easy to order, fast delivery. Good product."</td><td>Nov 24</td></tr>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-bulevip">bulevip</span></td><td>"Ganz prima Schokoladenchips!! Ich benutze sie schon lange und der Preis ist sehr günstig!!"</td><td>Nov 30</td></tr>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-bulevip">bulevip</span></td><td>"Todo correcto. Envío rápido"</td><td>Nov 29</td></tr>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-bulevip">bulevip</span></td><td>"Todo correcto. Un precio muy competitivo y rapidez en el envío."</td><td>Nov 27</td></tr>
+      <tr><td><span class="r5">5★</span> <span class="brand-pill bp-bulevip">bulevip</span></td><td>"Quick &amp; fast &amp; reliable. Thanks!"</td><td>Nov 21</td></tr>
+    </tbody>
+  </table>
+  <!-- NEGATIVE REVIEWS -->
+  <h2 id="s6">Negative Review Themes</h2>
+  <p style="margin-bottom:16px;">16 reviews rated &le;3★ in November (Carethy 9, Bulevip 7; October 14) were each read and assigned to themes. A review can sit in more than one theme; one (a password-reset email that did not arrive) fits none of these. Pools of this size are small: read the shares as direction, not precision.</p>
+  <table>
+    <thead><tr><th>Theme</th><th style="text-align:right">Oct (of 14)</th><th style="text-align:right">Nov (of 16)</th><th style="text-align:right">Carethy Nov</th><th style="text-align:right">Bulevip Nov</th></tr></thead>
+    <tbody>
+      <tr><td>Delivery &amp; carrier failures</td><td style="text-align:right">9 (64%)</td><td style="text-align:right">8 (50%)</td><td style="text-align:right">4</td><td style="text-align:right">4</td></tr>
+      <tr><td>Damaged / wrong / missing / poor-quality items</td><td style="text-align:right">6 (43%)</td><td style="text-align:right">5 (31%)</td><td style="text-align:right">3</td><td style="text-align:right">2</td></tr>
+      <tr><td>Refund delays &amp; unresponsive support</td><td style="text-align:right">2 (14%)</td><td style="text-align:right">2 (13%)</td><td style="text-align:right">1</td><td style="text-align:right">1</td></tr>
+      <tr><td>Import duty / customs charges on delivery</td><td style="text-align:right">1 (7%)</td><td style="text-align:right">3 (19%)</td><td style="text-align:right">3</td><td style="text-align:right">0</td></tr>
+      <tr><td>Missing order confirmation</td><td style="text-align:right">0 (0%)</td><td style="text-align:right">0 (0%)</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr>
+    </tbody>
+  </table>
+  <div class="theme-grid">
+    <div class="theme-card">
+      <div class="icon">📦</div>
+      <div class="theme-title">Delivery &amp; Carrier Failures</div>
+      <div class="count">8 of 16 reviews (50%) &middot; Carethy 4, Bulevip 4 &middot; Oct 64%</div>
+      <p>Carethy: a high-value order placed on Oct 29 still not received on Nov 17; a cream reported held in the Netherlands for nearly three weeks without notice of the delay; a Swiss delivery quoted at three weeks only after ordering; and a Swiss parcel that had to be collected from the post office. Bulevip: an item not received after a week; delivery to the home address instead of the chosen pickup point; delivery to a point 7 km away despite a delivery charge; and an order split by supplier with one product never arriving.</p>
+    </div>
+    <div class="theme-card">
+      <div class="icon">🔧</div>
+      <div class="theme-title">Damaged / Wrong / Missing Items</div>
+      <div class="count">5 of 16 reviews (31%) &middot; Carethy 3, Bulevip 2 &middot; Oct 43%</div>
+      <p>Carethy: leaking bottles, with a broken bottle also reported previously; a soap that the reviewer says differed from the one they normally use; and a customer who says the product photo was changed after ordering. Bulevip: a split order with one product that never arrived (refunded), and an incomplete order that the reviewer says was resolved after they complained.</p>
+    </div>
+    <div class="theme-card">
+      <div class="icon">💬</div>
+      <div class="theme-title">Refund Delays &amp; Unresponsive Support</div>
+      <div class="count">2 of 16 reviews (13%) &middot; Carethy 1, Bulevip 1 &middot; Oct 14%</div>
+      <p>One Carethy reviewer reports no communication about a delay and only bot contact. One Bulevip reviewer complains of having to claim and wait for money back without a solution.</p>
+    </div>
+    <div class="theme-card">
+      <div class="icon">🧾</div>
+      <div class="theme-title">Import Duty / Customs Charges</div>
+      <div class="count">3 of 16 reviews (19%) &middot; Carethy 3 &middot; Oct 7%</div>
+      <p>Three Carethy reviewers say import taxes or customs charges were not clear before buying; two refer to Switzerland or prices in Swiss francs, and one reports an extra CHF 25.10 invoice after delivery.</p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <p><strong>Support follow-up:</strong> 11 of 13 reviews rated &le;2★ could not be matched to a support ticket, so their support status is unconfirmed.</p>
+  </div>
+  <!-- ACTION ITEMS -->
+  <h2 id="s7">Action Items</h2>
+  <ul class="action-list">
+    <li>
+      <div class="al-icon">🔴</div>
+      <div class="al-text"><strong>Delivery is still the largest complaint theme (8 of 16 reviews rated &le;3★).</strong> Review pickup-point handling with the Bulevip carriers, tell customers about delays proactively, and check that delivery times shown before ordering are realistic, including for Switzerland.</div>
+    </li>
+    <li>
+      <div class="al-icon">🔴</div>
+      <div class="al-text"><strong>Follow up on the Nov 13 Bulevip 1★ review about an undelivered order.</strong> Check whether the order has since arrived or the case has been handled.</div>
+    </li>
+    <li>
+      <div class="al-icon">🟡</div>
+      <div class="al-text"><strong>Make import duties and customs charges clear before checkout</strong>, especially for Swiss customers. Three Carethy reviews raised this in November, against one in October.</div>
+    </li>
+    <li>
+      <div class="al-icon">🟡</div>
+      <div class="al-text"><strong>Bulevip&rsquo;s rating fell from 4.61★ to 4.34★</strong> and negative reviews doubled from 3 to 6. Delivery was raised in 4 of its 7 reviews rated &le;3★.</div>
+    </li>
+    <li>
+      <div class="al-icon">🟡</div>
+      <div class="al-text"><strong>Review email content and links.</strong> Click rate fell to 0.8% from 1.6% although open rate rose. Unsubscribes were 194 (October 191, over a shorter tracked period); Carethy invite-tp-DE had the most (76).</div>
+    </li>
+    <li>
+      <div class="al-icon">🟡</div>
+      <div class="al-text"><strong>Spot-check packing of liquids.</strong> One Carethy review reports leaking bottles and mentions an earlier broken one.</div>
+    </li>
+    <li>
+      <div class="al-icon">🟢</div>
+      <div class="al-text"><strong>Attribution and review rate improved:</strong> attribution 35.2% (October 3.9%) and review rate 2.30% (2.15%). November is one month of recovery; compare December before treating it as stable.</div>
+    </li>
+  </ul>
+</div>
+</body>
+</html>
