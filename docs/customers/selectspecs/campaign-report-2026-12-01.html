@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SelectSpecs — Monthly Report (Nov 1&ndash;30 vs Oct 1&ndash;31, 2026)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 860px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 32px; }
+  h2 { font-size: 16px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #6c5ce7; padding-left: 12px; }
+  h3 { font-size: 13px; font-weight: 600; color: #4a4a4a; margin: 16px 0 8px; }
+  p { line-height: 1.65; color: #4a4a4a; margin-bottom: 10px; font-size: 13px; }
+
+  /* ToC */
+  .toc { background: #fff; border-radius: 10px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 24px; }
+  .toc .box-label { margin-bottom: 8px; }
+  .toc ol { margin: 0 0 0 18px; font-size: 13px; line-height: 1.9; }
+  .toc a { color: #6c5ce7; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* KPI grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 16px 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-top: 3px solid #6c5ce7; }
+  .kpi.green { border-top-color: #00b894; }
+  .kpi.amber { border-top-color: #fdcb6e; }
+  .kpi.blue  { border-top-color: #0984e3; }
+  .kpi.red   { border-top-color: #d63031; }
+  .kpi .label { font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 26px; font-weight: 700; color: #1a1a2e; line-height: 1; }
+  .kpi .delta { font-size: 11px; margin-top: 5px; font-weight: 600; }
+  .kpi .delta.up { color: #00b894; }
+  .kpi .delta.down { color: #d63031; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 3px; }
+
+  /* Comparison table */
+  .cmp-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin: 14px 0 24px; }
+  .cmp-table th { background: #f8f9ff; text-align: left; padding: 10px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: #636e72; border-bottom: 2px solid #eee; }
+  .cmp-table td { padding: 11px 14px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+  .cmp-table tr:last-child td { border-bottom: none; }
+  .cmp-table .metric-col { color: #636e72; font-size: 12px; }
+  .period-a { color: #6c5ce7; font-weight: 700; }
+  .period-b { color: #b2bec3; font-weight: 600; }
+  .delta-col { font-weight: 700; }
+  .delta-up { color: #00b894; }
+  .delta-down { color: #d63031; }
+  .delta-neutral { color: #636e72; }
+
+  /* Star distribution */
+  .dist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0 28px; }
+  .dist-card { background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .dist-card .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #888; margin-bottom: 12px; }
+  .dist-card .card-title .period-tag { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 10px; margin-left: 6px; }
+  .tag-a { background: #f0ecff; color: #6c5ce7; }
+  .tag-b { background: #f0f0f0; color: #636e72; }
+  .star-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .star-label { font-size: 12px; color: #636e72; width: 22px; flex-shrink: 0; text-align: right; }
+  .bar-track { flex: 1; height: 10px; background: #f0f0f0; border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; }
+  .fill-5 { background: #00b894; }
+  .fill-4 { background: #55efc4; }
+  .fill-3 { background: #fdcb6e; }
+  .fill-2 { background: #e17055; }
+  .fill-1 { background: #d63031; }
+  .star-count { font-size: 11px; color: #888; width: 60px; text-align: right; flex-shrink: 0; }
+
+  /* Info / note boxes */
+  .info-box { background: #f0f8ff; border-left: 4px solid #0984e3; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0; }
+  .amber-box { background: #fffbf0; border-left: 4px solid #fdcb6e; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0; }
+  .good-box { background: #f0fff8; border-left: 4px solid #00b894; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0; }
+  .red-box { background: #fff5f5; border-left: 4px solid #d63031; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0; }
+  .box-label { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; color: #888; margin-bottom: 6px; }
+
+  /* Period label pills */
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .pill-a { background: #f0ecff; color: #6c5ce7; }
+  .pill-b { background: #f0f0f0; color: #636e72; }
+
+  /* Theme table */
+  .theme-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin: 14px 0 24px; }
+  .theme-table th { background: #f8f9ff; text-align: left; padding: 10px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: #636e72; border-bottom: 2px solid #eee; }
+  .theme-table td { padding: 11px 14px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: top; }
+  .theme-table tr:last-child td { border-bottom: none; }
+  .quote { font-style: italic; color: #636e72; font-size: 12px; }
+
+  /* Actions */
+  .action-list { list-style: none; padding: 0; }
+  .action-list li { display: flex; gap: 12px; padding: 12px 16px; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 10px; font-size: 13px; line-height: 1.6; align-items: flex-start; }
+  .action-num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: #6c5ce7; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+</style>
+<style>@media(max-width:700px){.kpi-grid{grid-template-columns:1fr 1fr}.dist-grid{grid-template-columns:1fr}.cmp-table,.theme-table{display:block;overflow-x:auto}}</style>
+</head>
+<body>
+<div class="wrapper">
+<h1>SelectSpecs &mdash; Monthly Report</h1>
+<p class="subtitle">Nov 1&ndash;30 vs Oct 1&ndash;31, 2026 &bull; Succeeds the Oct 1&ndash;31 vs Sep 1&ndash;30 report (Nov 2) &bull; October figures as published &bull; Generated Dec 1, 2026</p>
+<div class="toc"><div class="box-label">Contents</div><ol>
+<li><a href="#summary">What Changed from October</a></li>
+<li><a href="#comparison">Period Comparison</a></li>
+<li><a href="#stars">Star Distribution</a></li>
+<li><a href="#feedback">Positive and 3&#9733; Feedback</a></li>
+<li><a href="#negatives">Negative Review Themes (November)</a></li>
+<li><a href="#findings">Key Findings</a></li>
+<li><a href="#actions">Recommended Actions</a></li>
+</ol></div>
+<div class="kpi-grid">
+<div class="kpi green"><div class="label">Review Rate (Total)</div><div class="value">+18.8%</div><div class="delta up">5.29% &rarr; 6.29%</div></div>
+<div class="kpi green"><div class="label">Reviews Collected</div><div class="value">+4.2%</div><div class="delta up">286 &rarr; 298</div></div>
+<div class="kpi green"><div class="label">Avg Rating</div><div class="value">+0.05&#9733;</div><div class="delta up">4.51 &rarr; 4.56</div></div>
+<div class="kpi amber"><div class="label">Attribution Rate</div><div class="value">&minus;1.8pp</div><div class="delta down">77.3% &rarr; 75.5%</div></div>
+</div>
+<h2 id="summary">What Changed from October</h2>
+<div class="info-box">
+<p><strong>Sends:</strong> invite emails fell 12.3% (5,404 &rarr; 4,741), while reminder emails rose 13.1% (4,842 &rarr; 5,478).<br>
+<strong>Review volume:</strong> reviews rose from 286 to 298 (+4.2%).<br>
+<strong>Ratings:</strong> the average rose from 4.51&#9733; to 4.56&#9733;. 5-star reviews rose to 80.2% (from 77.3%) and 1&ndash;2&#9733; reviews fell from 24 to 21.<br>
+<strong>Customer feedback:</strong> price, service, delivery and ease of ordering remain frequent subjects in 4&ndash;5&#9733; reviews. Among negative reviews, customer service is still the largest theme (12 of 21), delivery rose as a share (8 of 21, 38%, from 33%), and InPost is now named in several reviews.</p>
+</div>
+<h2 id="comparison">Period Comparison</h2>
+<table class="cmp-table"><thead><tr><th>Metric</th><th><span class="period-b">Oct 1&ndash;31</span></th><th><span class="period-a">Nov 1&ndash;30</span></th><th>Delta</th></tr></thead><tbody>
+<tr><td class="metric-col">Invite emails sent (initial invites)</td><td>5,404</td><td>4,741</td><td class="delta-col delta-neutral">&minus;663 (&minus;12.3%)</td></tr>
+<tr><td class="metric-col">Distinct orders invited (invite-only)</td><td>5,401</td><td>4,741</td><td class="delta-col delta-neutral">&minus;660 (&minus;12.2%)</td></tr>
+<tr><td class="metric-col">Reminder emails sent</td><td>4,842</td><td>5,478</td><td class="delta-col delta-neutral">+636 (+13.1%)</td></tr>
+<tr><td class="metric-col">Total review-invitation emails (invites + reminders)</td><td>10,246</td><td>10,219</td><td class="delta-col delta-neutral">&minus;27 (&minus;0.3%)</td></tr>
+<tr><td class="metric-col">Reviews received (all sources)</td><td>286</td><td>298</td><td class="delta-col delta-up">+12 (+4.2%)</td></tr>
+<tr><td class="metric-col"><strong>Review Rate (Total) &mdash; all reviews &divide; invites sent</strong></td><td><strong>5.29%</strong></td><td><strong>6.29%</strong></td><td class="delta-col delta-up">+1.00pp (+19%)</td></tr>
+<tr><td class="metric-col">Average rating</td><td>4.51&#9733;</td><td>4.56&#9733;</td><td class="delta-col delta-up">+0.05&#9733;</td></tr>
+<tr><td class="metric-col">% 5-star reviews</td><td>77.3% (221/286)</td><td>80.2% (239/298)</td><td class="delta-col delta-up">+2.9pp</td></tr>
+<tr><td class="metric-col">% 1-star reviews</td><td>5.6% (16/286)</td><td>5.4% (16/298)</td><td class="delta-col delta-up">&minus;0.2pp</td></tr>
+<tr><td class="metric-col">Negative reviews (1&ndash;2&#9733;)</td><td>24 (8.4%)</td><td>21 (7.0%)</td><td class="delta-col delta-up">&minus;3 (&minus;12.5%)</td></tr>
+</tbody></table>
+<p style="margin-top:-6px;font-size:12px;color:#888;"><strong>Review Rate</strong> = all reviews received in the month &divide; invite emails sent in the month (reminders excluded). It compares two monthly volumes and is not a conversion rate for November&rsquo;s invitations. Of November&rsquo;s 225 attributed reviews, 173 are linked to a November invite for the same order, with no email to that order before November. The other 52 followed an order first emailed earlier: 51 in October and 1 in July. The 173 equal 3.65% of November invites; this is still not a completed conversion rate, because late-November invitations can still produce reviews. The published October report does not give the same split, so how much of the change in Review Rate is due to timing is not established.</p>
+<h3>Campaign Breakdown (invites and reminders shown separately)</h3>
+<table class="cmp-table"><thead><tr><th>Campaign</th><th><span class="period-b">Oct 1&ndash;31</span></th><th><span class="period-a">Nov 1&ndash;30</span></th><th>Delta</th></tr></thead><tbody>
+<tr><td class="metric-col">invite-EN (210) &mdash; invites</td><td>5,309</td><td>4,698</td><td class="delta-col delta-neutral">&minus;611 (&minus;11.5%)</td></tr>
+<tr><td class="metric-col">invite-EN (210) &mdash; reminders</td><td>4,739</td><td>5,424</td><td class="delta-col delta-neutral">+685 (+14.5%)</td></tr>
+<tr><td class="metric-col">closed-tickets (235) &mdash; invites</td><td>94</td><td>42</td><td class="delta-col delta-neutral">&minus;52 (&minus;55.3%)</td></tr>
+<tr><td class="metric-col">closed-tickets (235) &mdash; reminders</td><td>103</td><td>53</td><td class="delta-col delta-neutral">&minus;50 (&minus;48.5%)</td></tr>
+<tr><td class="metric-col">invite-DE (211) &mdash; invites</td><td>0</td><td>1</td><td class="delta-col delta-neutral">+1</td></tr>
+<tr><td class="metric-col">invite-DE (211) &mdash; reminders</td><td>0</td><td>1</td><td class="delta-col delta-neutral">+1</td></tr>
+</tbody></table>
+<p style="margin-top:-6px;font-size:12px;color:#888;">Invite counts are distinct orders; reminder counts are emails sent. No order was invited by more than one campaign in November (two were in October, so October&rsquo;s campaign rows add to slightly more than its distinct-order total). 1,975 November reminders followed October invites, which explains why November had more reminders than new invites. closed-tickets volume roughly halved. invite-DE sent one invite and one reminder in November, up from zero sends in October. The other campaigns on the account sent nothing in November: invite-FR (212) and invite-ES (213) are listed as active but have no sends, and invite-EN-COPY (227), invite-positive-au (250), invite-positive (253), positive-reviews (622) and invite-test (696) are inactive. Statuses are as of Dec 1.</p>
+<h3>November Reconciliation &mdash; campaign totals to monthly totals</h3>
+<table class="cmp-table"><thead><tr><th>Campaign</th><th>Invite emails</th><th>Reminder emails</th><th>Total emails</th><th>Reviews</th></tr></thead><tbody>
+<tr><td class="metric-col">invite-EN</td><td>4,698</td><td>5,424</td><td>10,122</td><td>221</td></tr>
+<tr><td class="metric-col">closed-tickets</td><td>42</td><td>53</td><td>95</td><td>4</td></tr>
+<tr><td class="metric-col">invite-DE</td><td>1</td><td>1</td><td>2</td><td>0</td></tr>
+<tr><td class="metric-col"><strong>All campaigns</strong></td><td><strong>4,741</strong></td><td><strong>5,478</strong></td><td><strong>10,219</strong></td><td><strong>225</strong></td></tr>
+<tr><td class="metric-col">Unmatched reviews (source unknown)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>73</td></tr>
+<tr><td class="metric-col"><strong>All November reviews</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><strong>298</strong></td></tr>
+</tbody></table>
+<h3>Attribution Rate &mdash; reviews tied to an email about their own order</h3>
+<div class="amber-box"><p>SelectSpecs&rsquo; invitations use a <strong>custom review link</strong> to the public Trustpilot review page. The link is the same for every recipient and does not by itself identify the order, so a review can be matched only when it carries an order number. All reviews are included in this report, <strong>including organic reviews</strong>. Where the source cannot be established, the review is labelled <strong>Unmatched</strong>. That group may contain both organic reviews and reviews prompted by an email; the two cannot be separated.</p></div>
+<p><strong>Attribution Rate</strong> = reviews whose own order received an invite or reminder <em>before</em> the review was written &divide; all reviews received in the month. Earlier invitation history, including October and before, is used to match November reviews. A review is not attributed just because the same customer was emailed about a different order.</p>
+<table class="cmp-table"><thead><tr><th>Metric</th><th><span class="period-b">Oct 1&ndash;31</span></th><th><span class="period-a">Nov 1&ndash;30</span></th><th>Delta</th></tr></thead><tbody>
+<tr><td class="metric-col">Reviews received</td><td>286</td><td>298</td><td class="delta-col delta-neutral">+12</td></tr>
+<tr><td class="metric-col">Reviews carrying an order number</td><td>234 (81.8%)</td><td>235 (78.9%)</td><td class="delta-col delta-down">&minus;2.9pp</td></tr>
+<tr><td class="metric-col">Attributed (own order emailed before the review)</td><td>221</td><td>225</td><td class="delta-col delta-up">+4</td></tr>
+<tr><td class="metric-col"><strong>Attribution Rate (attributed &divide; all reviews)</strong></td><td><strong>77.3%</strong></td><td><strong>75.5%</strong></td><td class="delta-col delta-down">&minus;1.8pp</td></tr>
+<tr><td class="metric-col">Unmatched reviews (source unknown)</td><td>65 (22.7%)</td><td>73 (24.5%)</td><td class="delta-col delta-down">+1.8pp</td></tr>
+<tr><td class="metric-col">&nbsp;&nbsp;of which no order number</td><td>52 (18.2%)</td><td>63 (21.1%)</td><td class="delta-col delta-neutral">+11</td></tr>
+<tr><td class="metric-col">&nbsp;&nbsp;of which order number but no earlier email</td><td>13 (4.5%)</td><td>10 (3.4%)</td><td class="delta-col delta-neutral">&minus;3</td></tr>
+<tr><td class="metric-col">Average rating &mdash; attributed reviews</td><td>4.65&#9733;</td><td>4.69&#9733;</td><td class="delta-col delta-up">+0.04&#9733;</td></tr>
+<tr><td class="metric-col">Average rating &mdash; unmatched reviews</td><td>4.03&#9733;</td><td>4.18&#9733;</td><td class="delta-col delta-up">+0.15&#9733;</td></tr>
+<tr><td class="metric-col">Attributed to invite-EN / closed-tickets</td><td>215 / 7</td><td>221 / 4</td><td class="delta-col delta-neutral">+6 / &minus;3</td></tr>
+</tbody></table>
+<p style="margin-top:-6px;font-size:12px;color:#888;">More attributed reviews in absolute terms (225 against 221), but a slightly lower share because more reviews arrived without an order number. In October one review followed emails from both campaigns (counted once in the 221); none did in November. Of the 21 negative reviews, 8 are attributed and 13 unmatched.</p>
+<h3>Email Performance (November)</h3>
+<p style="margin-bottom:12px;">Open, click and unsubscribe figures cover Nov 2&ndash;30; Nov 1 is not available. The engagement metrics cover 9,824 tracked sends, while the full November send total is 10,219 (invites and reminders). October figures are as published (Oct 4&ndash;31).</p>
+<table class="cmp-table"><thead><tr><th>Campaign / step</th><th>Tracked sends</th><th>Unique Opens</th><th>Open%</th><th>Oct Open%</th><th>Unique Clicks</th><th>Click%</th><th>Oct Click%</th><th>Unsubs</th><th>Oct Unsubs</th></tr></thead><tbody>
+<tr><td class="metric-col">invite-EN (210) &mdash; invite</td><td>4,522</td><td>2,099</td><td>46.4%</td><td>42.0%</td><td>19</td><td>0.4%</td><td>0.4%</td><td>29</td><td>21</td></tr>
+<tr><td class="metric-col">invite-EN (210) &mdash; reminder</td><td>5,206</td><td>2,710</td><td>52.1%</td><td>48.1%</td><td>13</td><td>0.2%</td><td>0.4%</td><td>74</td><td>56</td></tr>
+<tr><td class="metric-col">closed-tickets (235) &mdash; invite</td><td>41</td><td>23</td><td>56.1%</td><td>49.4%</td><td>2</td><td>4.9%</td><td>0.0%</td><td>1</td><td>1</td></tr>
+<tr><td class="metric-col">closed-tickets (235) &mdash; reminder</td><td>53</td><td>29</td><td>54.7%</td><td>48.2%</td><td>0</td><td>0.0%</td><td>1.2%</td><td>0</td><td>0</td></tr>
+<tr><td class="metric-col">invite-DE (211) &mdash; invite + reminder</td><td>2</td><td>0</td><td>0.0%</td><td>&mdash;</td><td>0</td><td>0.0%</td><td>&mdash;</td><td>0</td><td>&mdash;</td></tr>
+<tr><td class="metric-col"><strong>Total</strong></td><td><strong>9,824</strong></td><td><strong>4,861</strong></td><td><strong>49.5%</strong></td><td><strong>44.8%</strong></td><td><strong>34</strong></td><td><strong>0.3%</strong></td><td><strong>0.4%</strong></td><td><strong>104</strong></td><td><strong>78</strong></td></tr>
+</tbody></table>
+<p style="margin-top:-6px;font-size:12px;color:#888;">Open rates rose on both invite-EN steps. Clicks remain very low (0.3%). Unsubscribes rose to 1.1% of tracked sends (October 0.9%). invite-EN reminders again unsubscribe at a higher rate than first invites (1.4% vs 0.6%; October 1.4% vs 0.4%). The closed-tickets and invite-DE volumes are too small to compare rates reliably.</p>
+<h2 id="stars">Star Distribution</h2>
+<div class="dist-grid">
+<div class="dist-card"><div class="card-title">Nov 1&ndash;30 <span class="period-tag tag-a">Current</span></div>
+<div class="star-row"><span class="star-label">5&#9733;</span><div class="bar-track"><div class="bar-fill fill-5" style="width:80.2%"></div></div><span class="star-count">239 (80.2%)</span></div>
+<div class="star-row"><span class="star-label">4&#9733;</span><div class="bar-track"><div class="bar-fill fill-4" style="width:8.4%"></div></div><span class="star-count">25 (8.4%)</span></div>
+<div class="star-row"><span class="star-label">3&#9733;</span><div class="bar-track"><div class="bar-fill fill-3" style="width:4.4%"></div></div><span class="star-count">13 (4.4%)</span></div>
+<div class="star-row"><span class="star-label">2&#9733;</span><div class="bar-track"><div class="bar-fill fill-2" style="width:1.7%"></div></div><span class="star-count">5 (1.7%)</span></div>
+<div class="star-row"><span class="star-label">1&#9733;</span><div class="bar-track"><div class="bar-fill fill-1" style="width:5.4%"></div></div><span class="star-count">16 (5.4%)</span></div>
+</div>
+<div class="dist-card"><div class="card-title">Oct 1&ndash;31 <span class="period-tag tag-b">Prior</span></div>
+<div class="star-row"><span class="star-label">5&#9733;</span><div class="bar-track"><div class="bar-fill fill-5" style="width:77.3%"></div></div><span class="star-count">221 (77.3%)</span></div>
+<div class="star-row"><span class="star-label">4&#9733;</span><div class="bar-track"><div class="bar-fill fill-4" style="width:10.1%"></div></div><span class="star-count">29 (10.1%)</span></div>
+<div class="star-row"><span class="star-label">3&#9733;</span><div class="bar-track"><div class="bar-fill fill-3" style="width:4.2%"></div></div><span class="star-count">12 (4.2%)</span></div>
+<div class="star-row"><span class="star-label">2&#9733;</span><div class="bar-track"><div class="bar-fill fill-2" style="width:2.8%"></div></div><span class="star-count">8 (2.8%)</span></div>
+<div class="star-row"><span class="star-label">1&#9733;</span><div class="bar-track"><div class="bar-fill fill-1" style="width:5.6%"></div></div><span class="star-count">16 (5.6%)</span></div>
+</div>
+</div>
+<p style="margin-top:-6px;font-size:12px;color:#888;">The shift is toward 5-star reviews (239, from 221). 4-star and 2-star reviews fell, and 1-star reviews held at 16.</p>
+<h2 id="feedback">Positive and 3&#9733; Feedback</h2>
+<p>Subjects mentioned in 4&ndash;5&#9733; reviews, counted by keyword in the same way for both months. A review can mention several subjects. Treat the figures as directional: a mention is not necessarily praise. The published October report did not include this table; the October column was counted for this report.</p>
+<table class="cmp-table"><thead><tr><th>Subject</th><th><span class="period-b">Oct 1&ndash;31</span></th><th><span class="period-a">Nov 1&ndash;30</span></th><th>Delta</th></tr></thead><tbody>
+<tr><td class="metric-col">Price / value</td><td>115 (46.0%)</td><td>116 (43.9%)</td><td class="delta-col delta-neutral">&minus;2.1pp</td></tr>
+<tr><td class="metric-col">Service / staff / helpfulness</td><td>84 (33.6%)</td><td>99 (37.5%)</td><td class="delta-col delta-neutral">+3.9pp</td></tr>
+<tr><td class="metric-col">Delivery / speed / arrival</td><td>88 (35.2%)</td><td>93 (35.2%)</td><td class="delta-col delta-neutral">0.0pp</td></tr>
+<tr><td class="metric-col">Ease of ordering</td><td>68 (27.2%)</td><td>77 (29.2%)</td><td class="delta-col delta-neutral">+2.0pp</td></tr>
+<tr><td class="metric-col">Quality</td><td>45 (18.0%)</td><td>57 (21.6%)</td><td class="delta-col delta-neutral">+3.6pp</td></tr>
+<tr><td class="metric-col">4&ndash;5&#9733; reviews (base)</td><td>250</td><td>264</td><td class="delta-col delta-neutral">+14</td></tr>
+</tbody></table>
+<div class="good-box"><div class="box-label">November examples</div>
+<p class="quote">&ldquo;Easy to order, super quality, and affordable pricing, some glasses cheaper than high street prices.&rdquo;<br>
+&ldquo;Excellent service. Glasses came one week earlier than stated.&rdquo;<br>
+&ldquo;Accidentally put the wrong email in so I couldn&rsquo;t track my order and the support got back to me within 24 hours and resolved the issue very quickly&rdquo;</p></div>
+<p>Some positive reviews still note frames that look or fit too large, delivery slower than hoped, or a final price well above the headline price.</p>
+<p><strong>3&#9733; reviews (13; October 12):</strong> 5 concern lens or vision problems (mostly blur, strength or varifocals), 3 flimsy or cheap-feeling frames, and 2 delivery or courier service (one review raises both frames and the courier). One says the volume of emails after purchase &ldquo;lets down the company&rdquo;.</p>
+<h2 id="negatives">Negative Review Themes (November)</h2>
+<p>All 21 negative reviews from November (16 one-star + 5 two-star) were read and grouped into the same four operational themes, plus &ldquo;Other&rdquo;. October&rsquo;s counts (24 negatives) are as published. Categories overlap, and a review counts under customer service whenever the customer cites unanswered contact, refusals, refund shortfalls, staff conduct or policy points, so treat month-on-month shares as directional.</p>
+<table class="theme-table"><thead><tr><th>Theme</th><th>Nov (of 21)</th><th>Oct (of 24)</th><th>Representative November quotes</th></tr></thead><tbody>
+<tr><td><strong>Customer service / refunds / policy</strong></td><td><strong>12 (57%)</strong></td><td><strong>13 (54%)</strong></td><td class="quote">&ldquo;I&rsquo;ve been passed between three different customer service agents, none of whom have been able to provide a timely response&rdquo; &bull; &ldquo;My frames got broken whilst with them. An apology was offered with an offer of 10% off a frame&rdquo; &bull; &ldquo;It took nine emails and letter to the founder director to finally receive a refund and a full apology&rdquo;</td></tr>
+<tr><td><strong>Delivery failure / never received</strong></td><td>8 (38%)</td><td>8 (33%)</td><td class="quote">&ldquo;Ordered glasses on 26 October, still not arrived&rdquo; &bull; &ldquo;Item was lost by inpost. Neither inpost or select specs provided any help at all&rdquo; &bull; &ldquo;Inpost delivered the parcel to a completely different collection point&rdquo;</td></tr>
+<tr><td><strong>Wrong / unusable lenses</strong></td><td>6 (29%)</td><td>8 (33%)</td><td class="quote">&ldquo;This was a genuine human error at the picking stage&rdquo; (company reply as quoted by the reviewer) &bull; &ldquo;the bifocal was off by quite a bit&rdquo; &bull; &ldquo;Left lens fell out on second day. Was not properly shaped to fit the frame&rdquo;</td></tr>
+<tr><td><strong>Frame build quality</strong></td><td>4 (19%)</td><td>6 (25%)</td><td class="quote">&ldquo;one of the screws will not tighten properly and continually falls out&rdquo; &bull; &ldquo;4 pairs fail in the last 3 years, mainly with arms and screws falling out&rdquo; &bull; &ldquo;Frames are very flimsy, and feel cheap&rdquo;</td></tr>
+<tr><td><strong>Other</strong> (fit, packaging, damage on arrival)</td><td>2 (10%)</td><td>3 (13%)</td><td class="quote">&ldquo;Too much packaging and they don&rsquo;t fit!&rdquo; &bull; &ldquo;Small scratch on one lens &hellip; Flimsy case hence the damage probably&rdquo;</td></tr>
+</tbody></table>
+<div class="amber-box"><div class="box-label">Theme shift, month over month</div>
+<p><strong>InPost is a new recurring subject.</strong> Seven November reviews name InPost: four negative (all among the 8 delivery complaints, citing a lost parcel, the wrong collection point or redirection), one 3&#9733; and two 4&ndash;5&#9733;. A search of October review text, run for this report, found no mention. This shows what customers report, not InPost&rsquo;s overall delivery performance. <strong>Lens complaints eased</strong> (6, from 8) and <strong>frame complaints fell</strong> (4, from 6), while delivery held at 8. Two of the delivery reviews appear to concern the same order and were written six days apart.</p>
+<p><strong>Email timing:</strong> one 1&#9733; reviewer says that while a fault was unresolved they received several automated feedback requests, including the request for a Trustpilot review. A review reminder for that order was sent on Nov 3, a few hours before the review.</p></div>
+<h3>Support-Ticket Matching for Negative Reviews</h3>
+<p style="margin-bottom:12px;">Tickets are matched to reviews by email, so only reviews that carry an email can be matched.</p>
+<table class="cmp-table"><thead><tr><th>Negative reviews (1&ndash;2&#9733;)</th><th>Oct</th><th>Nov</th></tr></thead><tbody>
+<tr><td class="metric-col">Total</td><td>24</td><td>21</td></tr>
+<tr><td class="metric-col">No email on the review (cannot be matched)</td><td>14 (58%)</td><td>11 (52%)</td></tr>
+<tr><td class="metric-col">With an email: ticket on file</td><td>3</td><td>3</td></tr>
+<tr><td class="metric-col">With an email: no ticket</td><td>7</td><td>7</td></tr>
+<tr><td class="metric-col">Ticket in the 30 days before the review</td><td>2</td><td>1</td></tr>
+</tbody></table>
+<p style="margin-top:-6px;font-size:12px;color:#888;">&ldquo;Ticket on file&rdquo; means any ticket for that email address at the time of the report. Among November reviewers with an email who did <em>not</em> leave a negative review, 21% (47 of 219) have a ticket on file (October, as published: 19%). Three of the 10 identifiable negative reviewers have one. The sample is too small to show a difference, and for the 11 reviews without an email, support status is unknown.</p>
+<div class="red-box"><div class="box-label">Escalation-worthy (as described when each review was written)</div>
+<p><strong>Not received:</strong> an order reviewed twice (Nov 4 and 10); an order placed on Oct 26 where the customer could not reach support (Nov 9); and a parcel reported lost a month after ordering, with no refund offered and a chargeback mentioned (Nov 27). <strong>Wrong collection point:</strong> two pairs delivered to a different collection point (Nov 29). <strong>Unresolved fault:</strong> a loose screw with no resolution after 13 days (Nov 3). <strong>Reglaze damage:</strong> the customer&rsquo;s own frames reported broken (Nov 9). Please check each against current case status.</p></div>
+<h2 id="findings">Key Findings</h2>
+<div class="good-box"><div class="box-label">More reviews and a higher rating, with fewer invites sent</div>
+<p>Reviews rose to 298 (from 286) and the average to 4.56&#9733; (from 4.51&#9733;) while invites fell 12.3%. Review Rate (Total) rose to 6.29% from 5.29%. It compares reviews and invites in the same month, and 52 attributed reviews followed orders first emailed before November, so it should not be read as a like-for-like conversion gain.</p></div>
+<div class="amber-box"><div class="box-label">Attribution broadly stable</div>
+<p>225 reviews followed an email about their own order (October 221). The Attribution Rate eased to 75.5% from 77.3% because 63 reviews had no order number (from 52). The 73 unmatched reviews average 4.18&#9733; against 4.69&#9733; for attributed ones; their source is unknown.</p></div>
+<div class="red-box"><div class="box-label">Service recovery and delivery are the main risks</div>
+<p>Customer service, refunds or policy appear in 12 of 21 negative reviews and delivery failure in 8, four of them naming InPost.</p></div>
+<h2 id="actions">Recommended Actions</h2>
+<ul class="action-list">
+<li><div class="action-num">1</div><div><strong>Follow up the escalation cases first.</strong> Confirm delivery, refund or repair status for each case listed under Escalation-worthy: the three non-receipt cases, the wrong collection point, the unresolved loose screw and the reglaze damage.</div></li>
+<li><div class="action-num">2</div><div><strong>Review InPost delivery cases.</strong> Check the lost, misrouted and redirected parcels with InPost, and agree when SelectSpecs offers a replacement or refund without waiting for the carrier to confirm a loss.</div></li>
+<li><div class="action-num">3</div><div><strong>Base review-request timing on confirmed delivery, and review email frequency.</strong> Where confirmed delivery data is available, time invitations from it and apply the same timing rule to all customers. Also review how many emails a customer receives after one order, including feedback requests and reminders, and how they are spaced.</div></li>
+<li><div class="action-num">4</div><div><strong>Tighten response times and aftercare.</strong> Set a clear owner and reply time for faults and warranty repairs, avoid hand-offs between agents, and make the terms for customer-supplied frames in reglazing clear before they are sent.</div></li>
+<li><div class="action-num">5</div><div><strong>Keep checking lens accuracy.</strong> Lens complaints eased but remain in 6 negative and 5 three-star reviews. One reviewer quotes a company reply acknowledging a lens-picking error; check the pick-and-verify step with the lab.</div></li>
+<li><div class="action-num">6</div><div><strong>Improve review traceability.</strong> 63 reviews have no order number, so they cannot be matched to an email. Separately, 11 of 21 negative reviews carry no email, which prevents ticket matching and makes follow-up harder.</div></li>
+</ul>
+<div style="margin-top:48px;padding-top:20px;border-top:1px solid #eee;font-size:11px;color:#aaa;text-align:center;">Generated Dec 1, 2026 &mdash; Stacktome Support &mdash; SelectSpecs monthly report</div>
+</div>
+</body>
+</html>
