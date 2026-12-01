@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holloways of Ludlow — November 2026 Report</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 980px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 36px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #0984e3; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #4a4a4a; margin: 18px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 18px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 26px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+  .kpi.highlight { border-top: 3px solid #0984e3; }
+  .kpi.good { border-top: 3px solid #00b894; }
+  .kpi.warn { border-top: 3px solid #e17055; }
+
+  .star-dist { display: flex; gap: 4px; margin: 10px 0; align-items: flex-end; height: 60px; }
+  .star-col { display: flex; flex-direction: column; align-items: center; flex: 1; justify-content: flex-end; }
+  .star-bar { width: 100%; border-radius: 3px 3px 0 0; }
+  .s5 { background: #0984e3; } .s4 { background: #74b9ff; } .s3 { background: #fdcb6e; }
+  .s2 { background: #e17055; } .s1 { background: #d63031; }
+  .star-label { font-size: 9px; color: #999; margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 20px; }
+  th { background: #f0f7ff; text-align: left; padding: 10px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #636e72; border-bottom: 1px solid #eee; }
+  td { padding: 9px 14px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafcff; }
+  .row-total td { background: #f0f7ff; font-weight: 600; }
+
+  .r2 { color: #e17055; font-weight: 600; }
+  .r5 { color: #00b894; font-weight: 600; }
+  .review-text { font-size: 12px; color: #636e72; line-height: 1.5; max-width: 460px; }
+
+  .insight-box { background: #fff; border-left: 4px solid #0984e3; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .insight-box p { margin-bottom: 6px; }
+  .insight-box p:last-child { margin-bottom: 0; }
+  .warn-box { background: #fff8f0; border-left: 4px solid #e17055; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .warn-box p { margin-bottom: 6px; }
+  .warn-box p:last-child { margin-bottom: 0; }
+  .good-box { background: #f0fff8; border-left: 4px solid #00b894; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .good-box p { margin-bottom: 6px; }
+  .good-box p:last-child { margin-bottom: 0; }
+  .info-box { background: #f5f6fa; border-left: 4px solid #b2bec3; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .info-box p { margin-bottom: 6px; }
+  .info-box p:last-child { margin-bottom: 0; }
+  .good { color: #00b894; font-weight: 600; }
+  .warn { color: #e17055; font-weight: 600; }
+  .neutral { color: #636e72; }
+
+  .review-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 14px; overflow: hidden; }
+  .review-card-header { padding: 10px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f0f0f0; }
+  .review-card-body { padding: 12px 16px; }
+  .rating-badge { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; font-size: 13px; font-weight: 700; color: #fff; }
+  .r1b { background: #d63031; }
+  .r2b { background: #e17055; }
+  .r3b { background: #fdcb6e; color: #333; }
+  .r4b { background: #74b9ff; color: #333; }
+  .r5b { background: #0984e3; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #fdecec; color: #d63031; }
+  .tag-ok { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #eafff6; color: #00997a; }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+  .theme-card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .theme-card .icon { font-size: 24px; margin-bottom: 8px; }
+  .theme-card .theme-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  .theme-card .count { font-size: 11px; color: #888; margin-bottom: 8px; }
+  .theme-card p { font-size: 12px; color: #555; margin: 0; line-height: 1.5; }
+
+  .action-list { list-style: none; margin: 0; padding: 0; }
+  .action-list li { display: flex; gap: 12px; padding: 12px 16px; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 10px; }
+  .al-icon { font-size: 16px; flex-shrink: 0; }
+  .al-text { font-size: 13px; color: #4a4a4a; line-height: 1.5; }
+
+  nav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <h1>Holloways of Ludlow &mdash; November 2026 Report</h1>
+  <p class="subtitle">Nov 1&ndash;30, 2026, vs. Oct 1&ndash;31, 2026 (as published) &bull; Generated Dec 1, 2026 &bull; Platform: Trustpilot</p>
+  <nav style="margin:24px 0 32px;padding:16px 20px;background:#f8f9fa;border-radius:8px;border-left:3px solid #0984e3;font-size:14px;line-height:2;">
+    <strong style="display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#888;">Contents</strong>
+    <a href="#s1" style="color:#444;text-decoration:none;margin-right:20px;">1. Overview</a>
+    <a href="#s2" style="color:#444;text-decoration:none;margin-right:20px;">2. Campaign Performance</a>
+    <a href="#s3" style="color:#444;text-decoration:none;margin-right:20px;">3. Email Performance</a>
+    <a href="#s4" style="color:#444;text-decoration:none;margin-right:20px;">4. Reviews &amp; Rating Distribution</a>
+    <a href="#s5" style="color:#444;text-decoration:none;margin-right:20px;">5. Product Reviews</a>
+    <a href="#s6" style="color:#444;text-decoration:none;margin-right:20px;">6. Negative Review Themes</a>
+    <a href="#s7" style="color:#444;text-decoration:none;">7. Action Items</a>
+  </nav>
+  <!-- OVERVIEW -->
+  <h2 id="s1">1. Overview</h2>
+  <div class="kpi-grid">
+    <div class="kpi warn"><div class="label">Order Reviews</div><div class="value">32</div><div class="sub">avg 4.38&#9733; &middot; Oct: 32 @ 4.59&#9733;</div></div>
+    <div class="kpi"><div class="label">Product Reviews</div><div class="value">22</div><div class="sub">avg 4.86&#9733; &middot; Oct: 33 @ 4.39&#9733;</div></div>
+    <div class="kpi"><div class="label">Review Rate</div><div class="value">1.38%</div><div class="sub">32 order reviews / 2,313 invites &middot; Oct: 1.31%</div></div>
+    <div class="kpi"><div class="label">Review-Invitation Emails Sent</div><div class="value">4,696</div><div class="sub">2,313 invites &middot; 2,383 reminders &middot; Oct: 4,854 &middot; excludes 14 recovery emails</div></div>
+    <div class="kpi"><div class="label">Total Invites Sent</div><div class="value">2,313</div><div class="sub">Oct: 2,442 &middot; across 3 invitation campaigns</div></div>
+    <div class="kpi"><div class="label">Rating &le;2&#9733;</div><div class="value">5</div><div class="sub">of 32 order reviews &middot; Oct: 3 of 32</div></div>
+  </div>
+  <p style="font-size:12px;color:#888;margin-bottom:12px;"><strong>Review Rate</strong> = all order reviews &divide; invites sent &times; 100 (reminders excluded). It is a raw ratio over all order reviews. <strong>Attribution Rate</strong> is a separate measure: the share of order reviews whose own order received an invitation or reminder before the review was written (Section 4). October figures are as published.</p>
+  <div class="insight-box">
+    <p><strong>Order ratings fell while product ratings recovered.</strong> Order reviews held at 32 but averaged 4.38&#9733; (October 4.59&#9733;), with 5 rated &le;2&#9733; (October 3). Four of the five are customer complaints about delays, unanswered contact or a faulty item; the fifth is not about a retail order (Section 6). Product reviews fell from 33 to 22, but their average rose to 4.86&#9733; from 4.39&#9733;, with none rated &le;3&#9733; (October 4).</p>
+    <p>Invites fell 5.3% to 2,313: invite-tp down 15.0% and invite-product up 4.7%. With the same number of order reviews on fewer invites, the review rate edged up to 1.38% (October 1.31%). The <strong>recovery</strong> campaign sent a further 14 emails, which are not included in the 4,696 review-invitation emails or in any rate.</p>
+  </div>
+  <!-- CAMPAIGN PERFORMANCE -->
+  <h2 id="s2">2. Campaign Performance &mdash; November vs. October 2026</h2>
+  <p style="margin-bottom:14px;">Full email volume (invites + reminders) per campaign, both months. The same three invitation campaigns are active as in October (invite-tp 461, positive-closed-tickets 510, invite-product 685). <strong>recovery (821)</strong> sends follow-up emails to customers after a review rather than review invitations, so it is shown separately and is not included in the invite, reminder or total-send figures below, or in the review rate. The 4,696 total covers the three review-invitation campaigns only.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Campaign</th>
+        <th style="text-align:right">Invites (Nov)</th>
+        <th style="text-align:right">Reminders (Nov)</th>
+        <th style="text-align:right">Total (Nov)</th>
+        <th style="text-align:right">Invites (Oct)</th>
+        <th style="text-align:right">Reminders (Oct)</th>
+        <th style="text-align:right">Total (Oct)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>invite-tp</td><td style="text-align:right">1,073</td><td style="text-align:right">1,096</td><td style="text-align:right">2,169</td><td style="text-align:right">1,262</td><td style="text-align:right">1,138</td><td style="text-align:right">2,400</td></tr>
+      <tr><td>positive-closed-tickets</td><td style="text-align:right">42</td><td style="text-align:right">24</td><td style="text-align:right">66</td><td style="text-align:right">36</td><td style="text-align:right">41</td><td style="text-align:right">77</td></tr>
+      <tr><td>invite-product</td><td style="text-align:right">1,198</td><td style="text-align:right">1,263</td><td style="text-align:right">2,461</td><td style="text-align:right">1,144</td><td style="text-align:right">1,233</td><td style="text-align:right">2,377</td></tr>
+      <tr class="row-total"><td>TOTAL &mdash; review-invitation campaigns</td><td style="text-align:right">2,313</td><td style="text-align:right">2,383</td><td style="text-align:right">4,696</td><td style="text-align:right">2,442</td><td style="text-align:right">2,412</td><td style="text-align:right">4,854</td></tr>
+      <tr><td>recovery <span style="color:#aaa;font-size:11px;">(not a review invitation)</span></td><td colspan="3" style="text-align:right">4 follow-up emails + 10 reminders = 14 sent</td><td colspan="3" style="text-align:right">5 sent (from Oct 23)</td></tr>
+    </tbody>
+  </table>
+  <div class="info-box">
+    <p><strong>invite-product was the largest campaign</strong> with 1,198 invites (52% of all invites, up 4.7% on October), while invite-tp fell 15.0% to 1,073 (46%). Total sends fell 3.3% (4,854 &rarr; 4,696) and reminders 1.2% (2,412 &rarr; 2,383).</p>
+    <p><strong>positive-closed-tickets</strong> sent 42 invites (October 36); its volume follows ticket-resolution volume.</p>
+    <p><strong>Overlap:</strong> 2,313 invites went to 1,947 unique orders in November, so 366 invites (16%) were to orders already invited by another campaign (October 17%).</p>
+  </div>
+  <!-- EMAIL PERFORMANCE -->
+  <h2 id="s3">3. Email Performance</h2>
+  <p style="margin-bottom:14px;">Open, click, and unsubscribe rates for each campaign, November vs. October. November engagement covers Nov 2&ndash;30, so tracked sends are lower than the full-month totals above (4,173 tracked against 4,696 sent for the three review campaigns). October figures are the published values (Oct 3/4&ndash;31).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Campaign</th>
+        <th style="text-align:right">Tracked sends</th>
+        <th style="text-align:right">Unique Opens</th>
+        <th style="text-align:right">Open%</th>
+        <th style="text-align:right">Unique Clicks</th>
+        <th style="text-align:right">Click%</th>
+        <th style="text-align:right">Unsubs</th>
+        <th>Coverage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>invite-tp &mdash; Nov</td><td style="text-align:right">1,931</td><td style="text-align:right">1,341</td><td style="text-align:right">69.4%</td><td style="text-align:right">71</td><td style="text-align:right">3.7%</td><td style="text-align:right">45</td><td>Nov 2&ndash;30</td></tr>
+      <tr><td>invite-tp &mdash; Oct <span style="color:#aaa;font-size:11px;">(published)</span></td><td style="text-align:right">2,025</td><td style="text-align:right">1,359</td><td style="text-align:right">67.1%</td><td style="text-align:right">87</td><td style="text-align:right">4.3%</td><td style="text-align:right">48</td><td>Oct 4&ndash;31</td></tr>
+      <tr><td>positive-closed-tickets &mdash; Nov</td><td style="text-align:right">66</td><td style="text-align:right">49</td><td style="text-align:right">74.2%</td><td style="text-align:right">7</td><td style="text-align:right">10.6%</td><td style="text-align:right">0</td><td>Nov 3&ndash;30</td></tr>
+      <tr><td>positive-closed-tickets &mdash; Oct <span style="color:#aaa;font-size:11px;">(published)</span></td><td style="text-align:right">62</td><td style="text-align:right">50</td><td style="text-align:right">80.6%</td><td style="text-align:right">8</td><td style="text-align:right" class="good">12.9%</td><td style="text-align:right">3</td><td>Oct 4&ndash;31</td></tr>
+      <tr><td>invite-product &mdash; Nov</td><td style="text-align:right">2,176</td><td style="text-align:right">1,401</td><td style="text-align:right">64.4%</td><td style="text-align:right">29</td><td style="text-align:right">1.3%</td><td style="text-align:right">49</td><td>Nov 2&ndash;30</td></tr>
+      <tr><td>invite-product &mdash; Oct <span style="color:#aaa;font-size:11px;">(published)</span></td><td style="text-align:right">2,057</td><td style="text-align:right">1,311</td><td style="text-align:right">63.7%</td><td style="text-align:right">58</td><td style="text-align:right">2.8%</td><td style="text-align:right">50</td><td>Oct 3&ndash;31</td></tr>
+      <tr class="row-total"><td>TOTAL &mdash; Nov</td><td style="text-align:right">4,173</td><td style="text-align:right">2,791</td><td style="text-align:right">66.9%</td><td style="text-align:right">107</td><td style="text-align:right">2.6%</td><td style="text-align:right">94</td><td>&mdash;</td></tr>
+      <tr class="row-total"><td>TOTAL &mdash; Oct <span style="color:#aaa;font-size:11px;">(published)</span></td><td style="text-align:right">4,144</td><td style="text-align:right">2,720</td><td style="text-align:right">65.6%</td><td style="text-align:right">153</td><td style="text-align:right">3.7%</td><td style="text-align:right">101</td><td>&mdash;</td></tr>
+      <tr><td>recovery &mdash; Nov <span style="color:#aaa;font-size:11px;">(not in totals)</span></td><td style="text-align:right">14</td><td style="text-align:right">6</td><td style="text-align:right">42.9%</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0</td><td>Nov 4&ndash;29</td></tr>
+      <tr><td>recovery &mdash; Oct <span style="color:#aaa;font-size:11px;">(published; not in totals)</span></td><td style="text-align:right">5</td><td style="text-align:right">4</td><td style="text-align:right">80.0%</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:right">0</td><td>Oct 23&ndash;31</td></tr>
+    </tbody>
+  </table>
+  <div class="info-box" style="margin-top:-8px;">
+    <p><strong>Clicks weakened:</strong> 66.9% open and 2.6% click across 4,173 tracked sends (October 65.6% / 3.7%). invite-tp opens rose to 69.4% (67.1%) while its click rate eased to 3.7% (4.3%). positive-closed-tickets again has the strongest engagement (74.2% open, 10.6% click), on only 66 sends.</p>
+    <p><strong>invite-product&rsquo;s click rate fell to 1.3%</strong> (October 2.8%). Unsubscribes were 94 (2.3% of tracked sends against 2.4% in October): invite-tp 2.3% and invite-product 2.3% (both 2.4% in October).</p>
+  </div>
+  <!-- REVIEWS & RATING DISTRIBUTION -->
+  <h2 id="s4">4. Reviews &amp; Rating Distribution</h2>
+  <p style="margin-bottom:16px;">32 order-level reviews in November (avg 4.38&#9733;) and 32 in October (avg 4.59&#9733;, as published).</p>
+  <h3>November</h3>
+  <div class="star-dist" style="max-width:420px;">
+    <div class="star-col"><div class="star-bar s5" style="height:60px;"></div><div class="star-label">5&#9733; &times;26</div></div>
+    <div class="star-col"><div class="star-bar s4" style="height:2px;"></div><div class="star-label">4&#9733; &times;1</div></div>
+    <div class="star-col"><div class="star-bar s3" style="height:1px;"></div><div class="star-label">3&#9733; &times;0</div></div>
+    <div class="star-col"><div class="star-bar s2" style="height:2px;"></div><div class="star-label">2&#9733; &times;1</div></div>
+    <div class="star-col"><div class="star-bar s1" style="height:9px;"></div><div class="star-label">1&#9733; &times;4</div></div>
+  </div>
+  <h3>October (as published)</h3>
+  <div class="star-dist" style="max-width:420px;">
+    <div class="star-col"><div class="star-bar s5" style="height:60px;"></div><div class="star-label">5&#9733; &times;28</div></div>
+    <div class="star-col"><div class="star-bar s4" style="height:2px;"></div><div class="star-label">4&#9733; &times;1</div></div>
+    <div class="star-col"><div class="star-bar s3" style="height:1px;"></div><div class="star-label">3&#9733; &times;0</div></div>
+    <div class="star-col"><div class="star-bar s2" style="height:1px;"></div><div class="star-label">2&#9733; &times;0</div></div>
+    <div class="star-col"><div class="star-bar s1" style="height:6px;"></div><div class="star-label">1&#9733; &times;3</div></div>
+  </div>
+  <p style="margin-top:-6px;font-size:12px;color:#888;">November: 26 &times; 5&#9733;, 1 &times; 4&#9733;, 1 &times; 2&#9733; and 4 &times; 1&#9733;, with no 3&#9733; reviews. 5 of 32 (15.6%) are rated &le;2&#9733;, vs 3 of 32 (9.4%) in October.</p>
+  <h3>Attribution Rate &mdash; order reviews</h3>
+  <p style="margin-bottom:12px;"><strong>Attribution Rate</strong> = order reviews whose own order received an invitation or reminder from one of the campaigns <em>before</em> the review was written &divide; all order reviews received in the month. A review is not attributed merely because the same customer was invited about another order. This is a different measure from the Review Rate above (all order reviews &divide; invites sent). Only reviews that carry an order number can be matched.</p>
+  <table>
+    <thead><tr><th>Metric</th><th style="text-align:right">Oct (published)</th><th style="text-align:right">Nov</th></tr></thead>
+    <tbody>
+      <tr><td>Order reviews received</td><td style="text-align:right">32</td><td style="text-align:right">32</td></tr>
+      <tr><td>&hellip; of which carry an order number</td><td style="text-align:right">13 (40.6%)</td><td style="text-align:right">16 (50.0%)</td></tr>
+      <tr><td>Attributed (own order emailed before the review)</td><td style="text-align:right">9</td><td style="text-align:right">13</td></tr>
+      <tr class="row-total"><td><strong>Attribution Rate</strong> (attributed &divide; all order reviews)</td><td style="text-align:right">28.1%</td><td style="text-align:right">40.6%</td></tr>
+      <tr><td>Not matched to an invitation</td><td style="text-align:right">23 (71.9%)</td><td style="text-align:right">19 (59.4%)</td></tr>
+      <tr><td>Attributed &mdash; invite-tp / positive-closed-tickets / invite-product</td><td style="text-align:right">9 / 0 / 0</td><td style="text-align:right">12 / 1 / 0</td></tr>
+      <tr><td>Average rating of attributed reviews</td><td style="text-align:right">5.00&#9733;</td><td style="text-align:right">5.00&#9733;</td></tr>
+      <tr><td>Review Rate (for comparison)</td><td style="text-align:right">1.31%</td><td style="text-align:right">1.38%</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:-10px;font-size:12px;color:#888;">Attribution rose from 28.1% to 40.6%: 13 of the 16 November reviews with an order number matched an invited order, 12 from invite-tp and 1 from positive-closed-tickets (all 5&#9733;). The 19 unmatched reviews are not necessarily unprompted &mdash; 16 carry no order number, so they cannot be linked to a campaign either way.</p>
+  <h3>Monthly Invites, Reviews &amp; Avg Rating (2026, extended through November)</h3>
+  <p style="margin-bottom:12px;"><strong>Review rate</strong> = all order reviews that month &divide; invites sent that month (raw invite rows across all campaigns). It is not a verified conversion rate. The &ldquo;unique orders invited&rdquo; row is the measure used in earlier reports (an order invited by two campaigns counts once); its reviews-to-invites ratio is kept below for continuity. Jan&ndash;Oct figures are as published.</p>
+  <table>
+    <thead>
+      <tr><th>Metric</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Invites sent (all campaigns)</td><td>1,321</td><td>1,211</td><td>972</td><td>1,261</td><td>899</td><td>1,286</td><td>2,259</td><td>2,162</td><td>2,928</td><td>2,442</td><td>2,313</td></tr>
+      <tr><td>Order reviews</td><td>89</td><td>76</td><td>44</td><td>58</td><td>48</td><td>33</td><td>43</td><td>43</td><td>37</td><td>32</td><td>32</td></tr>
+      <tr><td>Avg rating</td><td>4.78&#9733;</td><td>4.80&#9733;</td><td>4.82&#9733;</td><td>4.64&#9733;</td><td>4.46&#9733;</td><td class="warn">3.73&#9733;</td><td>4.19&#9733;</td><td class="good">4.51&#9733;</td><td>4.41&#9733;</td><td class="good">4.59&#9733;</td><td>4.38&#9733;</td></tr>
+      <tr class="row-total"><td>Review rate (reviews / invites)</td><td>6.74%</td><td>6.28%</td><td>4.53%</td><td>4.60%</td><td>5.34%</td><td>2.57%</td><td>1.90%</td><td>1.99%</td><td>1.26%</td><td>1.31%</td><td>1.38%</td></tr>
+      <tr><td>Unique orders invited</td><td>1,321</td><td>1,211</td><td>972</td><td>1,261</td><td>898</td><td>1,283</td><td>1,796</td><td>2,111</td><td>2,392</td><td>2,029</td><td>1,947</td></tr>
+      <tr><td>Reviews / unique orders (raw ratio)</td><td>6.74%</td><td>6.28%</td><td>4.53%</td><td>4.60%</td><td>5.35%</td><td>2.57%</td><td>2.39%</td><td>2.04%</td><td>1.55%</td><td>1.58%</td><td>1.64%</td></tr>
+    </tbody>
+  </table>
+  <div class="info-box" style="margin-top:-8px;">
+    <p><strong>Review-rate trend:</strong> 4.5&ndash;6.7% in January&ndash;May, 2.57% in June, and under 2% since (1.31% in October, <strong>1.38% in November</strong>). Order reviews have stayed at 32&ndash;43 a month since June.</p>
+  </div>
+  <h3>Recent Positive Highlights (5&#9733;, November)</h3>
+  <table>
+    <thead><tr><th>Heading / Snippet</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td><span class="r5">5&#9733;</span> "Excellent, very speedy service. Order was dispatched and arrived very quickly. Great communication and well packaged item. Would definitely order from this company again. Thank you!"</td><td>Nov 30</td></tr>
+      <tr><td><span class="r5">5&#9733;</span> "Great experience with customer service from my order to delivery the Holloways team were amazing"</td><td>Nov 29</td></tr>
+      <tr><td><span class="r5">5&#9733;</span> "Ease of finding product Fair pricing Fast delivery Excellent customer service"</td><td>Nov 28</td></tr>
+      <tr><td><span class="r5">5&#9733;</span> "A nice company to deal with. Item promptly despatched and packaged well. They stock a good range of quality products."</td><td>Nov 23</td></tr>
+      <tr><td><span class="r5">5&#9733;</span> "Excellent service. The light was exceptionally well packaged, and delivery very prompt. The light has been beautifully made, and I am extremely happy with my purchase."</td><td>Nov 23</td></tr>
+      <tr><td><span class="r5">5&#9733;</span> "Great selection. Prompt delivery. Very happy."</td><td>Nov 20</td></tr>
+    </tbody>
+  </table>
+  <!-- PRODUCT REVIEWS -->
+  <h2 id="s5">5. Product Reviews</h2>
+  <p style="margin-bottom:14px;">Product-level reviews (reviews of a specific item, separate from overall order reviews) all carry an order number, so each can be checked against the campaigns that emailed that order (22 of 22 matched in November).</p>
+  <div class="good-box">
+    <p><strong>22 product reviews in November at 4.86&#9733; with none rated &le;3&#9733;, compared with 33 in October at 4.39&#9733; (4 rated &le;3&#9733;).</strong> Distribution: 19 &times; 5&#9733; and 3 &times; 4&#9733;. All 22 are tied to a campaign, and every one followed an email about that order.</p>
+  </div>
+  <h3>Product Review Attribution by Campaign</h3>
+  <table>
+    <thead>
+      <tr><th>Campaign</th><th style="text-align:right">Attributed &mdash; Nov</th><th style="text-align:right">Avg / Min &mdash; Nov</th><th style="text-align:right">Attributed &mdash; Oct</th><th style="text-align:right">Avg / Min &mdash; Oct</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>invite-tp</td><td style="text-align:right">19</td><td style="text-align:right">4.84 / 4</td><td style="text-align:right">21</td><td style="text-align:right">4.29 / 1</td></tr>
+      <tr><td>invite-product</td><td style="text-align:right">22</td><td style="text-align:right">4.86 / 4</td><td style="text-align:right">33</td><td style="text-align:right">4.39 / 1</td></tr>
+      <tr class="row-total"><td>TOTAL (distinct reviews, all-campaign)</td><td style="text-align:right">22</td><td style="text-align:right">4.86</td><td style="text-align:right">33</td><td style="text-align:right">4.39</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:-10px;font-size:12px;color:#888;">Every product review matches an order invited by invite-product, and 19 of the 22 were also invited by invite-tp, so a review can count under both campaigns above but once in the TOTAL row. positive-closed-tickets had 0 attributed product reviews. As a secondary figure, invite-product&rsquo;s attributed product reviews per invite were 1.84% in November (22 / 1,198), vs 2.88% in October (33 / 1,144).</p>
+  <h3>Product-Level Validation of invite-product&rsquo;s Attributed Reviews</h3>
+  <p style="margin-bottom:12px;">Each of invite-product&rsquo;s attributed reviews was checked individually against the invited order, to confirm the review is for a product that campaign invited feedback on.</p>
+  <div class="good-box">
+    <p><strong>All 22 checks confirmed the reviewed product was on the invited order</strong> (October: 33 of 33). 4 matched on the exact product variant; the other 18 matched on the product&rsquo;s base code and product name.</p>
+  </div>
+  <h3>Product Reviews Rated &le;3&#9733; (November)</h3>
+  <p>None in November (October: 4).</p>
+  <!-- NEGATIVE REVIEWS -->
+  <h2 id="s6">6. Negative Review Themes</h2>
+  <p style="margin-bottom:16px;">5 order reviews rated &le;3&#9733; in November (four 1&#9733; and one 2&#9733;), 3 in October &mdash; very small samples, so treat percentages as indicative only. Categories overlap, so they add to more than 5. Themes were assigned by reading each review. One review is not about a retail order and is not assigned to a theme.</p>
+  <div class="theme-grid">
+    <div class="theme-card">
+      <div class="icon">&#128230;</div>
+      <div class="theme-title">Delivery &amp; Dispatch Delays</div>
+      <div class="count">Nov: 3 of 5 (60%) &middot; Oct: 3 of 3 (100%)</div>
+      <p>Garden furniture still outstanding after two months, a five-month wait for the last item of an outdoor furniture order, and a candlestick ordered in August not yet received.</p>
+    </div>
+    <div class="theme-card">
+      <div class="icon">&#128172;</div>
+      <div class="theme-title">Unresponsive Communication</div>
+      <div class="count">Nov: 4 of 5 (80%) &middot; Oct: 3 of 3 (100%)</div>
+      <p>Again the main theme: unanswered emails, calls not picked up, no follow-up on a faulty-item query, and customers having to chase for updates. Two reviewers also say staff were polite or friendly.</p>
+    </div>
+    <div class="theme-card">
+      <div class="icon">&#128230;</div>
+      <div class="theme-title">Wrong, Damaged, or Missing Items</div>
+      <div class="count">Nov: 1 of 5 (20%) &middot; Oct: 1 of 3 (33%)</div>
+      <p>A defective bedroom light.</p>
+    </div>
+    <div class="theme-card">
+      <div class="icon">&#128176;</div>
+      <div class="theme-title">Refunds &amp; Returns</div>
+      <div class="count">Nov: 1 of 5 (20%) &middot; Oct: 0 of 3</div>
+      <p>The same customer wanted a full refund but received a replacement parcel and was still waiting for a resolution.</p>
+    </div>
+    <div class="theme-card">
+      <div class="icon">&#128241;</div>
+      <div class="theme-title">Tracking App &amp; Review Requests</div>
+      <div class="count">Nov: 0 of 5 &middot; Oct: 0 of 3</div>
+      <p>Not seen this month.</p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <p><strong>4 of the 5 negative order reviews carry an email with a support ticket on file</strong> (October: 3 of 3). The other has no email, so its support status cannot be checked. Ticket matching is by email, so a ticket on file does not show that the complaint in the review has been resolved.</p>
+  </div>
+  <h3>Negative Reviews (November)</h3>
+  <div class="review-card">
+    <div class="review-card-header"><span class="rating-badge r2b">2&#9733;</span><strong>I ordered a bedroom light at the end of&hellip; (Nov 2)</strong></div>
+    <div class="review-card-body"><p class="review-text">A defective light ordered in late September. The customer asked for a full refund rather than an exchange and was told a collection was arranged, but a new parcel arrived instead; no reply since contacting the company on Oct 21. <em>(Support ticket on file.)</em></p></div>
+  </div>
+  <div class="review-card">
+    <div class="review-card-header"><span class="rating-badge r1b">1&#9733;</span><strong>I placed an order for &pound;3k of garden&hellip; (Nov 12)</strong></div>
+    <div class="review-card-body"><p class="review-text">Furniture not delivered after about two months despite weeks of chasing; on the day of the review the phone was not answered and emails had no response. <em>(Support ticket on file.)</em></p></div>
+  </div>
+  <div class="review-card">
+    <div class="review-card-header"><span class="rating-badge r1b">1&#9733;</span><strong>Five Months Wait For My Order To Be Delivered (Nov 17)</strong></div>
+    <div class="review-card-body"><p class="review-text">Outdoor furniture ordered in early July, with the last item received in the second week of November. Staff were polite but not proactive. <em>(Support ticket on file.)</em></p></div>
+  </div>
+  <div class="review-card">
+    <div class="review-card-header"><span class="rating-badge r1b">1&#9733;</span><strong>Individual account matter (Nov 24)</strong></div>
+    <div class="review-card-body"><p class="review-text">This review does not relate to a retail order. It is included in all review counts and ratings.</p></div>
+  </div>
+  <div class="review-card">
+    <div class="review-card-header"><span class="rating-badge r1b">1&#9733;</span><strong>I have ordered a candle stick in August&hellip; (Nov 26)</strong></div>
+    <div class="review-card-body"><p class="review-text">Not received, and four emails to customer service unanswered. A returning customer who says they will not order again. <em>(Support ticket on file.)</em></p></div>
+  </div>
+  <!-- ACTION ITEMS -->
+  <h2 id="s7">7. Action Items</h2>
+  <ul class="action-list">
+    <li>
+      <div class="al-icon">&#128308;</div>
+      <div class="al-text"><strong>Check the four customer complaints individually.</strong> The faulty light and refund request (Nov 2), the undelivered garden furniture (Nov 12), the five-month wait (Nov 17) and the candlestick with four unanswered emails (Nov 26). Each has a support ticket on file; confirm which are still open and reply.</div>
+    </li>
+    <li>
+      <div class="al-icon">&#128308;</div>
+      <div class="al-text"><strong>Keep customers updated on long or delayed orders.</strong> Unanswered contact appears in 4 of 5 negative reviews. Send proactive status updates for long lead times and check that email and phone enquiries get a response.</div>
+    </li>
+    <li>
+      <div class="al-icon">&#128993;</div>
+      <div class="al-text"><strong>Review the Individual account matter (Nov 24)</strong> with the appropriate team.</div>
+    </li>
+    <li>
+      <div class="al-icon">&#128993;</div>
+      <div class="al-text"><strong>Email clicks fell</strong> from 3.7% to 2.6%, with invite-product down from 2.8% to 1.3%. Review that email&rsquo;s content and call to action.</div>
+    </li>
+    <li>
+      <div class="al-icon">&#128993;</div>
+      <div class="al-text"><strong>Attribution Rate rose to 40.6% (13 of 32), but half of order reviews still carry no order number.</strong> Those cannot be linked to a campaign, and unmatched reviews are not necessarily unprompted.</div>
+    </li>
+    <li>
+      <div class="al-icon">&#128994;</div>
+      <div class="al-text"><strong>The recovery campaign sent 14 emails</strong> (4 follow-ups and 10 reminders; October 5). Volume is too small to judge; keep watching whether recovered customers update their reviews.</div>
+    </li>
+    <li>
+      <div class="al-icon">&#128994;</div>
+      <div class="al-text"><strong>Product ratings recovered to 4.86&#9733;</strong> with no review rated &le;3&#9733;, and 26 of 32 order reviews were 5&#9733;. Customers praise fast delivery, good packaging and helpful service.</div>
+    </li>
+  </ul>
+</div>
+</body>
+</html>
