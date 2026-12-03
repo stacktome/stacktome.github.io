@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SelectSpecs unsubscribe analysis, September–November 2026</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#e7e7e7;--axis:#c2c2c2;--bar:#257de0;--partial-bg:#fdf0d5;--partial-ink:#6b4700}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a6a6a6;--line:#303030;--axis:#474747;--bar:#338ced;--partial-bg:#3d2f12;--partial-ink:#f5d391}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 24px 72px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:56px 0 12px;text-wrap:balance}
+h3{font-size:16px;line-height:1.4;margin:32px 0 6px}
+p{margin:0 0 14px;max-width:70ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:70ch}
+li{margin-bottom:8px}
+a{color:inherit}
+code{font-size:.9em;overflow-wrap:anywhere}
+.sub,.small{color:var(--ink2);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.summary{padding:22px 24px 12px;margin:28px 0 0}
+.summary ul{max-width:none}
+.summary h2{margin:0 0 10px;font-size:18px}
+.scroll{overflow-x:auto;margin:14px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-weight:600;vertical-align:bottom}
+tbody th{font-weight:400}
+tbody tr:last-child>*{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total>*{font-weight:600}
+.group th{font-weight:600;padding-top:18px}
+.tag{display:inline-block;background:var(--partial-bg);color:var(--partial-ink);border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;white-space:nowrap}
+.chart{padding:20px 24px 14px;margin:18px 0 8px}
+.chart h3{margin:0}
+.chart .small{margin:2px 0 18px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center;padding:8px 0;border-radius:4px;outline-offset:2px}
+.row b{display:block;font-weight:600;font-size:14px;line-height:1.35}
+.row span.d{color:var(--ink2);font-size:13px;line-height:1.35;display:block}
+.plot{display:flex;align-items:center;gap:8px;border-left:1px solid var(--axis);height:36px;padding-right:56px}
+.fill{height:22px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}
+.row:hover .fill,.row:focus .fill{filter:brightness(1.12)}
+.val{font-weight:600;font-size:15px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:260px;z-index:5}
+#tip strong{display:block;font-size:15px}
+@media(max-width:600px){main{padding:32px 16px 56px}.row{grid-template-columns:1fr;gap:4px}h1{font-size:26px}.summary,.chart{padding-left:16px;padding-right:16px}th,td{padding:9px 7px}table{font-size:13px}.n{white-space:normal}.tag{white-space:normal;padding:1px 4px;font-size:11px;line-height:1.25}}
+@media print{body{background:#fff}.card,tr{break-inside:avoid}h2,h3{break-after:avoid}.fill{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<h1>Who unsubscribes from SelectSpecs review emails</h1>
+<p class="sub">1 September–30 November 2026. Prepared for Evaldas on 3 December 2026.</p>
+
+<section class="card summary">
+<h2>Summary</h2>
+<ul>
+<li><strong>At least 179 customers unsubscribed.</strong> The real number is higher, because the September and October data is incomplete.</li>
+<li><strong>First-time buyers leave about twice as often as repeat buyers:</strong> 2.2% against 1.1% of people emailed on 4–30 November.</li>
+<li><strong>Most unsubscribes come from the reminder.</strong> Of 103 customers who unsubscribed from emails sent 4–30 November, 75 (73%) left from the reminder. It goes out 7 days after the invitation.</li>
+<li><strong>Unsubscribers rarely leave a review.</strong> We found one review for the order they were emailed about.</li>
+<li><strong>We can’t tell who clicked the review link.</strong> Mandrill records almost no clicks, even for people who went on to leave a review.</li>
+</ul>
+</section>
+
+<h2>Who unsubscribed?</h2>
+<p>These are confirmed unsubscribes, with each customer counted once. November looks higher mainly because its data is better, so the months can’t be compared as a trend.</p>
+<div class="card scroll"><table>
+<thead><tr><th scope="col">Confirmed customers</th><th scope="col" class="n">September<br><span class="tag">Partial</span></th><th scope="col" class="n">October<br><span class="tag">Partial</span></th><th scope="col" class="n">November<br><span class="tag">Near complete</span></th><th scope="col" class="n">Total</th></tr></thead>
+<tbody>
+<tr class="total"><th scope="row">All</th><td class="n">40</td><td class="n">31</td><td class="n">108</td><td class="n">179</td></tr>
+<tr class="group"><th scope="rowgroup" colspan="5">By campaign</th></tr>
+<tr><th scope="row">Main review invitation (210)</th><td class="n">38</td><td class="n">29</td><td class="n">104</td><td class="n">171 (96%)</td></tr>
+<tr><th scope="row">Closed support tickets (235)</th><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n">4 (2%)</td></tr>
+<tr><th scope="row">No matching email found</th><td class="n">1</td><td class="n">0</td><td class="n">3</td><td class="n">4 (2%)</td></tr>
+<tr class="group"><th scope="rowgroup" colspan="5">By buyer type</th></tr>
+<tr><th scope="row">First-time buyers</th><td class="n">29</td><td class="n">22</td><td class="n">67</td><td class="n">118 (66%)</td></tr>
+<tr><th scope="row">Repeat buyers</th><td class="n">10</td><td class="n">9</td><td class="n">38</td><td class="n">57 (32%)</td></tr>
+<tr><th scope="row">Unknown</th><td class="n">1</td><td class="n">0</td><td class="n">3</td><td class="n">4 (2%)</td></tr>
+</tbody></table></div>
+<p class="small">September, October and 1–3 November include only customers who filled in the opt-out form. In November, about one in four unsubscribers did. Mandrill gives the date an email was sent, not the date of the unsubscribe, so a few November customers may have left on 1–3 December. Repeat buyers had an earlier order before the one they were emailed about. Cancelled orders can’t be excluded.</p>
+
+<div class="card chart" role="group" aria-labelledby="c1">
+<h3 id="c1">First-time buyers unsubscribe about twice as often</h3>
+<p class="small">Share of recipients emailed 4–30 November who unsubscribed</p>
+<div class="row" tabindex="0" data-v="2.2%" data-t="First-time buyers: 65 unsubscribed of 2,949 emailed"><div><b>First-time buyers</b><span class="d">65 of 2,949</span></div><div class="plot"><div class="fill" style="width:88.2%"></div><span class="val">2.2%</span></div></div>
+<div class="row" tabindex="0" data-v="1.1%" data-t="Repeat buyers: 38 unsubscribed of 3,314 emailed"><div><b>Repeat buyers</b><span class="d">38 of 3,314</span></div><div class="plot"><div class="fill" style="width:45.9%"></div><span class="val">1.1%</span></div></div>
+</div>
+<p class="small">Overall, 103 of 6,263 recipients (1.6%) unsubscribed. The gap between the two groups is unlikely to be chance (p = 0.001). Recipients include a small share whose email bounced.</p>
+
+<h3>How the 179 adds up</h3>
+<div class="card scroll"><table>
+<thead><tr><th scope="col">Source</th><th scope="col">What it covers</th><th scope="col" class="n">Customers</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mandrill unsubscribe status</th><td>Emails sent 4–30 November</td><td class="n">103</td></tr>
+<tr><th scope="row">StackTome opt-out form</th><td>All three months, but only customers who filled it in</td><td class="n">101</td></tr>
+<tr><th scope="row">In both sources</th><td>Counted once</td><td class="n">−25</td></tr>
+<tr class="total"><th scope="row">Confirmed</th><td></td><td class="n">179</td></tr>
+</tbody></table></div>
+
+<h3>45 more likely unsubscribes, not included above</h3>
+<p>These customers’ invitations didn’t bounce, but Mandrill refused to send the reminder a week later. That usually means they unsubscribed in between. In all 26 cases we could check, they had. If all 45 are right, the total is 224.</p>
+<div class="card scroll"><table>
+<thead><tr><th scope="col">When they unsubscribed</th><th scope="col" class="n">Inferred customers</th></tr></thead>
+<tbody>
+<tr><th scope="row">September <span class="tag">Partial</span></th><td class="n">15</td></tr>
+<tr><th scope="row">September or October <span class="tag">Partial</span></th><td class="n">14</td></tr>
+<tr><th scope="row">October <span class="tag">Partial</span></th><td class="n">10</td></tr>
+<tr><th scope="row">October or November <span class="tag">Partial</span></th><td class="n">6</td></tr>
+<tr class="total"><th scope="row">Total</th><td class="n">45</td></tr>
+</tbody></table></div>
+<p class="small">29 were first-time buyers and 16 were repeat buyers. 43 came from campaign 210 and 2 from campaign 235. This method only finds people who left after the invitation, so they are left out of the invitation and reminder comparison.</p>
+
+<h2>Did they open or click the first email?</h2>
+<p>About half had an open recorded on the first invitation. This covers the 103 customers in the Mandrill data.</p>
+<div class="card scroll"><table>
+<thead><tr><th scope="col">First invitation</th><th scope="col" class="n">Recorded</th><th scope="col" class="n">None recorded</th><th scope="col" class="n">Unknown</th><th scope="col" class="n">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Opened</th><td class="n">51 (50%)</td><td class="n">31 (30%)</td><td class="n">21 (20%)</td><td class="n">103</td></tr>
+<tr><th scope="row">Clicked any link</th><td class="n">1 (1%)</td><td class="n">81 (79%)</td><td class="n">21 (20%)</td><td class="n">103</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Unknown</strong> means the invitation was sent before 4 November, when the Mandrill data starts.</li>
+<li><strong>Opens have no time attached.</strong> The export gives a total per email, so it can’t show whether the open came before the opt-out.</li>
+<li><strong>No recorded open doesn’t prove the email went unread.</strong> 22 customers have no open recorded on the email they unsubscribed from.</li>
+<li><strong>Clicks don’t show which link was used.</strong> The one recorded click could be on the review link, the unsubscribe link or another link. Of 205 people who left a review after a November email, only 1 has any click recorded.</li>
+</ul>
+
+<h2>Did they leave a review?</h2>
+<p>Almost none did. We could match 175 of the 179 customers to an email and an order.</p>
+<div class="card scroll"><table>
+<thead><tr><th scope="col">Matched review</th><th scope="col" class="n">Customers</th><th scope="col">Before or after the opt-out?</th></tr></thead>
+<tbody>
+<tr><th scope="row">For the order they were emailed about</th><td class="n">1</td><td>Unknown. It is a 3-star review, attributed to campaign 210.</td></tr>
+<tr><th scope="row">For an earlier order</th><td class="n">3</td><td>Before. One followed a review invitation. The other two had none on record before the review.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Timing of the one review:</strong> it arrived about six hours after the reminder this customer unsubscribed from. Mandrill doesn’t give the time of the unsubscribe, so either could have come first.</li>
+<li><strong>Comparison:</strong> 666 of the 17,609 people emailed in the period (3.8%) reviewed the order they were emailed about.</li>
+<li><strong>Matching gap:</strong> 218 of the 926 reviews in the period (24%) have no email address or order number. Some unsubscribers may have left one of these.</li>
+</ul>
+
+<h2>What happened around the unsubscribe?</h2>
+<div class="card chart" role="group" aria-labelledby="c2">
+<h3 id="c2">The reminder loses more than twice as many people as the invitation</h3>
+<p class="small">Unsubscribes as a share of delivered emails, 4–30 November</p>
+<div class="row" tabindex="0" data-v="0.6%" data-t="Invitation: 28 unsubscribed of 4,636 delivered"><div><b>Invitation</b><span class="d">28 of 4,636</span></div><div class="plot"><div class="fill" style="width:24.2%"></div><span class="val">0.6%</span></div></div>
+<div class="row" tabindex="0" data-v="1.5%" data-t="Reminder: 75 unsubscribed of 4,905 delivered"><div><b>Reminder</b><span class="d">75 of 4,905</span></div><div class="plot"><div class="fill" style="width:61.2%"></div><span class="val">1.5%</span></div></div>
+</div>
+<p class="small"><strong>Four ambiguous matches:</strong> for these customers, Mandrill marks both the invitation and the reminder as unsubscribed. We count them under the reminder, because an earlier unsubscribe would have blocked it. Counting them under the invitation would change the split from 28 and 75 to 32 and 71, so the reminder would still account for 69%. The 179 total doesn’t change.</p>
+
+<h3>How many emails had they received?</h3>
+<p>Most left after two review emails. These counts cover the same 103 customers and include emails about earlier orders.</p>
+<div class="card scroll"><table>
+<thead><tr><th scope="col">Review emails received, including the one they left from</th><th scope="col" class="n">Customers</th><th scope="col" class="n">Share</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td class="n">22</td><td class="n">21%</td></tr>
+<tr><th scope="row">2</th><td class="n">59</td><td class="n">57%</td></tr>
+<tr><th scope="row">3 or more</th><td class="n">22</td><td class="n">21%</td></tr>
+</tbody></table></div>
+<p class="small">If the four ambiguous customers left from the invitation, the first two rows become 26 and 55.</p>
+
+<h3>How quickly did they leave?</h3>
+<p>Usually within a day of the last email. The median was 7 days after the first invitation, when the reminder goes out. Exact times exist only for the 97 customers who filled in the opt-out form and could be matched to an email.</p>
+<div class="card scroll"><table>
+<thead><tr><th scope="col">Last email before the opt-out</th><th scope="col" class="n">Within 1 hour</th><th scope="col" class="n">1–24 hours</th><th scope="col" class="n">1–7 days</th><th scope="col" class="n">Over 7 days</th><th scope="col" class="n">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Invitation</th><td class="n">4</td><td class="n">6</td><td class="n">3</td><td class="n">0</td><td class="n">13</td></tr>
+<tr><th scope="row">Reminder</th><td class="n">45</td><td class="n">27</td><td class="n">9</td><td class="n">3</td><td class="n">84</td></tr>
+</tbody></table></div>
+
+<h3>13 reminders were attempted after an opt-out</h3>
+<p>13 customers filled in the opt-out form after the invitation and before their reminder was due. StackTome still tried to send the reminder to all 13. Mandrill blocked every one, so none were delivered.</p>
+
+<h2>What to act on</h2>
+<ol>
+<li><strong>Cancel the reminder when someone opts out.</strong> At the moment only Mandrill’s block stops it, and Mandrill’s unsubscribe blocks <a href="https://mailchimp.com/developer/transactional/docs/reputation-rejections/">expire after a year</a>.</li>
+<li><strong>Test a different reminder, starting with first-time buyers.</strong> 47 of the 2,368 first-time buyers sent a reminder on 4–30 November left from it (2.0%), against 28 of 2,658 repeat buyers (1.1%). Softer wording or a longer delay are options. Measure reviews as well as unsubscribes, because reminders also bring in reviews.</li>
+<li><strong>Explain in the invitation why the customer is getting it.</strong> 15 of the 101 people who filled in the opt-out form chose “I never signed up for this mailing list”.</li>
+<li><strong>Check click tracking on the review link.</strong> Until it works, we can’t tell whether people who unsubscribe tried to leave a review first.</li>
+</ol>
+
+<h2>Mandrill export needed for September and October</h2>
+<p>Please export the <strong>Rejection Denylist</strong>. It lists everyone Mandrill has blocked, including people who unsubscribed, with dates. Unsubscribes stay active on it for a year, so it should still cover September and October.</p>
+<ol>
+<li>In Mandrill, open <a href="https://mandrillapp.com/settings/rejections">Settings → Rejection Denylist</a> and click <strong>Export Full Denylist</strong>.</li>
+<li>Download <code>rejects.csv</code> when the export is ready. The link expires after seven days.</li>
+<li>Keep these columns: <code>email</code>, <code>reason</code>, <code>created_at</code>, <code>last_event_at</code>, <code>expires_at</code> and <code>subaccount</code>.</li>
+<li>Keep rows where <code>reason</code> is <code>unsub</code> and <code>created_at</code> or <code>last_event_at</code> falls between 1 September and 30 November 2026.</li>
+<li>Don’t filter by subaccount. Mandrill records unsubscribes against the sender address, so that column may be blank. We’ll match the addresses to the SelectSpecs send logs.</li>
+</ol>
+<p>The file covers every client on the Mandrill account and contains customer email addresses, so share it privately. It will add missing unsubscribers and dates, but not opens, clicks or which email they left from.</p>
+</main>
+<div id="tip" role="status" hidden><strong></strong><span></span></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function show(row,x,y){
+    tip.firstElementChild.textContent=row.dataset.v;
+    tip.lastElementChild.textContent=row.dataset.t;
+    tip.hidden=false;
+    tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+'px';
+    tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px';
+  }
+  function hide(){tip.hidden=true}
+  document.querySelectorAll('.row').forEach(function(row){
+    row.addEventListener('pointermove',function(e){show(row,e.clientX,e.clientY)});
+    row.addEventListener('pointerleave',hide);
+    row.addEventListener('focus',function(){var b=row.getBoundingClientRect();show(row,b.left+170,b.top+8)});
+    row.addEventListener('blur',hide);
+  });
+})();
+</script>
+</body>
+</html>
