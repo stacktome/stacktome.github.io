@@ -26,8 +26,6 @@ html body #hockerty-reviews .st-chip{display:none}
 html body #hockerty-reviews .st-topicsec p,html body #hockerty-reviews .st-topicsec span,html body #hockerty-reviews .st-topicsec a,html body #hockerty-reviews .st-faq,html body #hockerty-reviews .st-faq *,html body #hockerty-reviews #st-review-browser *,html body #hockerty-reviews .st-platforms *{font-family:inherit}
 /* Automatic topic quotes are picked by date and not reviewed (one contained a swear word): show only approved citations, which carry a credit line. */
 html body #hockerty-reviews .st-topic blockquote:not(:has(+ .st-cite)){display:none}
-/* The fixed heading "Consistent over time" is not true here (topic ratings swing from month to month): hide the chart and its heading. */
-html body #hockerty-reviews .st-trendhead,html body #hockerty-reviews .st-trendhead ~ *{display:none}
 </style></head><body>
 <div class="pv-note">Preview, not the live site · StackTome widget 778 · data from 2026-12-03T12:05:33.997Z</div>
 <header class="pv-head">HOCKERTY<i></i></header>
@@ -1255,10 +1253,12 @@ Senior Experience Manager</div>
   }
 })();
 </script></div>
-</main><script>/* Host-page fix for the review page fragment #hockerty-reviews (widget 778). Plain ES5, no dependencies.
-   The renderer's language and country filters have a fixed list without Italian, and without several countries this
+</main><script>/* Host-page fixes for the review page fragment #hockerty-reviews (widget 778). Plain ES5, no dependencies.
+   1. The renderer's language and country filters have a fixed list without Italian, and without several countries this
    shop sells to. The fragment sends whatever value is selected, so adding options is enough. Remove once review-service
-   lists them. */
+   lists them.
+   2. The renderer draws the topic rating chart on a fixed 3-5 axis, so monthly averages below 3 fall off it. When a chart
+   has such a month, redraw it on a 1-5 axis; the values and tooltips do not change. Remove once review-service scales it. */
 (function () {
   var LANGS = [['it', 'Italian']];
   var COUNTRIES = [['at', 'Austria'], ['be', 'Belgium'], ['ca', 'Canada'], ['ch', 'Switzerland'], ['es', 'Spain'], ['ie', 'Ireland'], ['it', 'Italy'], ['mx', 'Mexico']];
@@ -1269,9 +1269,25 @@ Senior Experience Manager</div>
       var o = document.createElement('option'); o.value = list[i][0]; o.textContent = list[i][1]; sel.appendChild(o);
     }
   }
+  function rescale(svg) {
+    // Renderer geometry: the plot runs from y 14 (rating 5) to y 250 (rating 3).
+    var TOP = 14, H = 236, i, dots = svg.querySelectorAll('circle[data-val]'), low = 5;
+    for (i = 0; i < dots.length; i++) low = Math.min(low, parseFloat(dots[i].getAttribute('data-val')));
+    if (low >= 3 || svg.getAttribute('data-rescaled')) return;
+    svg.setAttribute('data-rescaled', '1');
+    function y(old) { return TOP + (parseFloat(old) - TOP) / 2; }           // 3-5 (2 stars) to 1-5 (4 stars)
+    for (i = 0; i < dots.length; i++) dots[i].setAttribute('cy', y(dots[i].getAttribute('cy')));
+    var lines = svg.querySelectorAll('polyline');
+    for (i = 0; i < lines.length; i++) lines[i].setAttribute('points', lines[i].getAttribute('points').split(' ').map(function (p) {
+      var c = p.split(','); return c[0] + ',' + y(c[1]);
+    }).join(' '));
+    var labels = svg.querySelectorAll('text[text-anchor="end"]');            // the five grid labels keep their place: 1, 2, 3, 4, 5
+    for (i = 0; i < labels.length; i++) labels[i].textContent = (5 - Math.round((parseFloat(labels[i].getAttribute('y')) - 4 - TOP) / H * 4)).toFixed(1);
+  }
   function run() {
     var root = document.getElementById('hockerty-reviews'); if (!root) return;
     add(root.querySelector('.st-lang-sel'), LANGS); add(root.querySelector('.st-country-sel'), COUNTRIES);
+    var charts = root.querySelectorAll('.st-trendchart'); for (var i = 0; i < charts.length; i++) rescale(charts[i]);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
