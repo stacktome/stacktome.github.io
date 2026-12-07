@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautycos Group Campaign Performance Report — Nov 30 – Dec 6, 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 1000px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 36px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #6c5ce7; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin: 18px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 8px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 20px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 28px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+  .delta-up { color: #00b894; font-size: 11px; }
+  .delta-flat { color: #888; font-size: 11px; }
+  .delta-down { color: #d63031; font-size: 11px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 8px; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding: 11px 14px; text-align: left; }
+  td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .best { color: #00b894; font-weight: 600; }
+  .worst { color: #d63031; font-weight: 600; }
+  .neutral { color: #636e72; }
+  .total-row td { background: #f0f0f0 !important; font-weight: 600; }
+  .inactive-row td { background: #fdf2f2 !important; color: #aaa; font-style: italic; }
+
+  .review-card { background: #fff; border-radius: 10px; padding: 18px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 10px; }
+  .rc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .rc-source { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: #888; }
+  .rc-meta { font-size: 12px; color: #aaa; margin-left: auto; }
+  .rc-text { font-size: 13px; color: #444; line-height: 1.6; }
+  .rc-heading { font-weight: 600; color: #1a1a2e; margin-bottom: 4px; font-size: 13px; }
+
+  .rating-badge { display: inline-block; border-radius: 5px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+  .r1 { background: #ffeaea; color: #d63031; }
+  .r2 { background: #fff3e0; color: #e17055; }
+  .r3 { background: #fffde0; color: #b8860b; }
+
+  .tag { display: inline-block; background: #f0f0f0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #555; }
+  .tag-ok { display: inline-block; background: #e8f8f5; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #00b894; }
+  .tag-warn { display: inline-block; background: #fff3e0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #e17055; font-weight: 600; }
+  .tag-legal { display: inline-block; background: #ffeaea; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #d63031; font-weight: 700; }
+  .note { font-size: 12px; color: #888; margin-top: 4px; }
+  .info-box { background: #f0f4ff; border: 1.5px solid #a0b4e8; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #2c3e6e; line-height: 1.6; }
+  .warn-box { background: #fff8e1; border: 1.5px solid #ffc107; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #5d4037; line-height: 1.6; }
+  .error-box { background: #fff5f5; border: 1.5px solid #d63031; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #4a0000; line-height: 1.6; }
+  .success-box { background: #f0fff4; border: 1.5px solid #00b894; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #004d30; line-height: 1.6; }
+
+  .footer { margin-top: 48px; font-size: 11px; color: #aaa; text-align: center; }
+  .r4 { background: #e8f5f0; color: #00b894; }
+  .r5 { background: #e8f8f5; color: #00b894; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+<h1>Beautycos Group — Weekly Campaign Performance Report</h1>
+<div class="subtitle">Review invite analysis &nbsp;•&nbsp; Nov 30 – Dec 6, 2026 &nbsp;•&nbsp; Generated 2026-12-07 &nbsp;•&nbsp; 26 markets (13 established + 11 launched Sep 21 + 2 inactive)</div>
+<nav style="margin:24px 0 32px;padding:16px 20px;background:#f8f9fa;border-radius:8px;border-left:3px solid #6c5ce7;font-size:14px;line-height:2;"><strong style="display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#888;">Contents</strong><a href="#s1" style="color:#444;text-decoration:none;margin-right:20px;">1. Executive Summary</a> <a href="#s2" style="color:#444;text-decoration:none;margin-right:20px;">2. Market Performance</a> <a href="#s3" style="color:#444;text-decoration:none;margin-right:20px;">3. Week-over-Week &amp; Trustpilot Scores</a> <a href="#s4" style="color:#444;text-decoration:none;margin-right:20px;">4. Reviews &amp; Feedback</a> <a href="#s5" style="color:#444;text-decoration:none;margin-right:20px;">5. Email Performance</a> <a href="#s6" style="color:#444;text-decoration:none;margin-right:20px;">6. Campaign Status</a> <a href="#s7" style="color:#444;text-decoration:none;margin-right:20px;">7. Action Items</a> </nav>
+<h2 id="s1">1. Executive Summary</h2>
+<div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);">
+<div class="kpi"><div class="label">Overall Average Rating</div><div class="value">4.54★</div><div class="sub">All 52 reviews &nbsp;<span class="delta-up">+0.04 vs 4.50★ last week (48 reviews)</span></div></div>
+<div class="kpi"><div class="label">Total Reviews</div><div class="value">52</div><div class="sub">4 attributed · 48 organic &nbsp;<span class="delta-up">+4 vs 48</span></div></div>
+<div class="kpi"><div class="label">Total Invites Sent</div><div class="value">5,548</div><div class="sub">13 established markets: 5,508 <span class="delta-up">+20.7% vs 4,565</span> · 11 new markets: 40 (44 last week)</div></div>
+<div class="kpi"><div class="label">Total Reminders Sent</div><div class="value">4,828</div><div class="sub">reminder emails to 4,828 customers &nbsp;<span class="delta-down">−19.8% vs 6,019 emails</span></div></div>
+<div class="kpi"><div class="label">Group Review Rate</div><div class="value">0.94%</div><div class="sub">all reviews / invites (52 / 5,548) &nbsp;<span class="delta-down">−0.10pp vs 1.04% (48 / 4,609)</span></div></div>
+</div>
+<p class="note">Sending figures and reviews cover Nov 30 – Dec 6 in full. Last week’s figures are as published in the Nov 23–29 report.</p>
+<div class="success-box">✔&nbsp; <strong>Denmark is holding its 4.5 Trustpilot TrustScore.</strong> Beautycos Denmark is at <strong>4.5</strong> (“Excellent”) on 24,909 reviews, unchanged for a fourth week (24,876 on Nov 30), with 90% of all reviews at 5★ and 2% at 1★. Denmark received 35 reviews this week averaging 4.57★, 31 of them at 4–5★. <strong>The Netherlands score is shown again</strong>: the page now displays 3.9 (“Good”) on 302 reviews, after two weeks without a score; it was 4.0 when last shown on Nov 16. Norway stays at 4.5, and Sweden and the UK at 4.3 (see Section 3).</div>
+<div class="info-box">ⓘ&nbsp; <strong>More reviews and more 5★ reviews, but more delivery complaints.</strong> The group received 52 reviews (48 last week) averaging 4.54★ (4.50★). 44 were 5★ (85%, from 73%) and only one was 4★. Negative reviews (≤2★) rose from 3 to 6: four are about late deliveries in the Black Friday period (three in Denmark, including a Christmas advent calendar, and one in the Netherlands), one about a price match refused in Denmark, and one in Norway about a dry mascara whose complaint has gone unanswered for over a week. Because invites rose faster than reviews, the review rate eased from 1.04% to 0.94%. Slovakia received its first review, and Portugal one. See Section 4.</div>
+<div class="info-box">ⓘ&nbsp; <strong>Denmark’s invite limit is binding again with Black Friday orders.</strong> Denmark sent 4,444 invites (3,566 last week): 4,401 from the main campaign (721) and 43 from the closed-ticket campaign (825). On Nov 30–Dec 3 the main campaign sent 499–649 invites a day, almost all to orders dispatched exactly seven days earlier. From Dec 4 the Black Friday orders fell due (945, 1,218 and 1,212 orders were dispatched on Nov 27–29), and the main campaign sent the full 700 a day on Dec 4–6, all to day-7 orders. About 1,260 orders dispatched on Nov 27–29 have not been invited yet. On normal days around 17% of dispatched orders are excluded by the campaign’s rules, so roughly 690 of them are waiting behind the limit. Reminders now follow invites from seven days earlier, so they fell below the limit from Dec 3 (30 on Dec 5, after only 30 invites on Nov 28) and will return to 700 a day from about Dec 11. Denmark sent 6,801 emails in December to Dec 6.</div>
+<h2 id="s2">2. Market Performance — Nov 30 – Dec 6, 2026</h2>
+<h3>Established markets</h3>
+<table><thead><tr><th>Market</th><th>Campaign</th><th>Invites</th><th>Customers Reminded</th><th>Reminder Emails</th><th>Attributed</th><th>Organic</th><th>Review Rate</th><th>Avg★ (all reviews)</th></tr></thead><tbody>
+<tr><td>Denmark</td><td>721, 825</td><td>4,444</td><td>3,712</td><td>3,712</td><td>2</td><td>33</td><td>0.79%</td><td>4.57</td></tr>
+<tr><td>Norway</td><td>725</td><td>329</td><td>329</td><td>329</td><td>2</td><td>2</td><td>1.22%</td><td>4.00</td></tr>
+<tr><td>Sweden</td><td>724</td><td>252</td><td>236</td><td>236</td><td>0</td><td>5</td><td>1.98%</td><td>5.00</td></tr>
+<tr><td>Netherlands</td><td>722</td><td>210</td><td>245</td><td>245</td><td>0</td><td>4</td><td>1.90%</td><td>4.25</td></tr>
+<tr><td>United Kingdom</td><td>729</td><td>84</td><td>84</td><td>84</td><td>0</td><td>1</td><td>1.19%</td><td>5.00</td></tr>
+<tr><td>France</td><td>731</td><td>40</td><td>42</td><td>42</td><td>0</td><td>0</td><td>0.00%</td><td>—</td></tr>
+<tr><td>Italy</td><td>733</td><td>32</td><td>35</td><td>35</td><td>0</td><td>0</td><td>0.00%</td><td>—</td></tr>
+<tr><td>Ireland</td><td>726</td><td>23</td><td>7</td><td>7</td><td>0</td><td>0</td><td>0.00%</td><td>—</td></tr>
+<tr><td>Finland</td><td>720</td><td>21</td><td>21</td><td>21</td><td>0</td><td>0</td><td>0.00%</td><td>—</td></tr>
+<tr><td>Spain</td><td>723</td><td>21</td><td>21</td><td>21</td><td>0</td><td>1</td><td>4.76%</td><td>3.00</td></tr>
+<tr><td>Poland</td><td>732</td><td>21</td><td>28</td><td>28</td><td>0</td><td>0</td><td>0.00%</td><td>—</td></tr>
+<tr><td>Czechia</td><td>728</td><td>18</td><td>15</td><td>15</td><td>0</td><td>0</td><td>0.00%</td><td>—</td></tr>
+<tr><td>Belgium</td><td>730</td><td>13</td><td>10</td><td>10</td><td>0</td><td>0</td><td>0.00%</td><td>—</td></tr>
+<tr><td>Austria</td><td>734</td><td>inactive</td><td>—</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr>
+<tr><td>Germany</td><td>727</td><td>inactive, sender not set up</td><td>—</td><td>—</td><td>0</td><td>0</td><td>—</td><td>—</td></tr>
+<tr class="total-row"><td><strong>Total (13 established markets)</strong></td><td></td><td><strong>5,508</strong></td><td><strong>4,785</strong></td><td><strong>4,785</strong></td><td><strong>4</strong></td><td><strong>46</strong></td><td><strong>0.91%</strong></td><td><strong>4.52</strong></td></tr>
+</tbody></table>
+<p class="note">ⓘ Review Rate = all reviews (attributed + organic) ÷ invites sent in the week; reminders are excluded from the denominator. Invites are one email per customer. “Customers Reminded” counts each customer once; “Reminder Emails” counts one email per customer per day. This week every reminded customer received exactly one reminder, in every market. Denmark’s 4,444 invites are 4,401 from the main campaign (721) and 43 from the closed-ticket campaign (825), and its reminders include 49 from 825. The four attributed reviews are two Danish 5★ reviews and two Norwegian reviews (a 5★ and the 1★ about the mascara); most invited customers review through Trustpilot’s own page, so their reviews appear as organic. Rates for markets with few invites rest on very small numbers.</p>
+<h3>Focus markets — Denmark, Netherlands, Sweden, Norway</h3>
+<table><thead><tr><th>Market</th><th>Invites (prev → now)</th><th>Reviews (prev → now)</th><th>Avg★ (prev → now)</th><th>Negatives ≤2★ (prev → now)</th><th>Unsubs (prev → now)</th></tr></thead><tbody>
+<tr><td>Denmark</td><td class="best">3,566 → 4,444</td><td class="best">33 → 35</td><td class="worst">4.70 → 4.57</td><td class="worst">1 → 4</td><td class="best">306 → 203</td></tr>
+<tr><td>Netherlands</td><td class="best">197 → 210</td><td class="best">2 → 4</td><td class="worst">4.50 → 4.25</td><td class="worst">0 → 1</td><td class="best">18 → 11</td></tr>
+<tr><td>Sweden</td><td class="best">214 → 252</td><td class="best">1 → 5</td><td>5.00 → 5.00</td><td>0 → 0</td><td class="worst">15 → 18</td></tr>
+<tr><td>Norway</td><td>329 → 329</td><td class="best">3 → 4</td><td class="best">3.67 → 4.00</td><td>1 → 1</td><td class="best">15 → 5</td></tr>
+</tbody></table>
+<p class="note">ⓘ Denmark received 35 reviews: 30 at 5★, 1 at 4★, 2 at 2★ and 2 at 1★, an average of 4.57★. Its four negatives are about delivery times, an express-delivery charge and a refused price match. Danish unsubscribes fell to 203 (2.64% of tracked sends) from 306 (3.25%). The Netherlands received four reviews: three 5★ praising packaging and price, and one 2★ about a parcel not received after two weeks. All five Swedish reviews were 5★. Norway’s four reviews were three 5★ and one 1★ (Section 4).</p>
+<h3>Denmark — daily sending, Nov 30 – Dec 6</h3>
+<table><thead><tr><th>Date</th><th>Invites (721)</th><th>Invites (825)</th><th>Reminders</th><th>Total emails</th><th>Orders dispatched 7 days earlier</th><th>Note</th></tr></thead><tbody>
+<tr><td>Nov 30</td><td>649</td><td>6</td><td>700</td><td>1,355</td><td>782</td><td></td></tr>
+<tr><td>Dec 1</td><td>560</td><td>6</td><td>729</td><td>1,295</td><td>668</td><td>reminders include 29 from 825</td></tr>
+<tr><td>Dec 2</td><td>593</td><td>7</td><td>709</td><td>1,309</td><td>686</td><td></td></tr>
+<tr><td>Dec 3</td><td>499</td><td>4</td><td>416</td><td>919</td><td>562</td><td>reminders now follow invites from 7 days earlier</td></tr>
+<tr><td>Dec 4</td><td>700</td><td>9</td><td>501</td><td>1,210</td><td>945</td><td>invite limit reached; Black Friday orders due</td></tr>
+<tr><td>Dec 5</td><td>700</td><td>10</td><td>30</td><td>740</td><td>1,218</td><td>limit reached; 30 reminders (30 invites on Nov 28)</td></tr>
+<tr><td>Dec 6</td><td>700</td><td>1</td><td>627</td><td>1,328</td><td>1,212</td><td>limit reached; December to date: 6,801</td></tr>
+<tr class="total-row"><td><strong>Week</strong></td><td><strong>4,401</strong></td><td><strong>43</strong></td><td><strong>3,712</strong></td><td><strong>8,156</strong></td><td></td><td></td></tr>
+</tbody></table>
+<p class="note">ⓘ Total emails include both campaigns. Every main-campaign invite on Dec 4–6 went to an order dispatched exactly seven days earlier; on Nov 30–Dec 3, 20–26 older orders a day were sent alongside the day-7 orders. Day-7 orders that were not invited are excluded by the campaign’s rules, for example customers invited in the last 90 days or with a support ticket; the estimate of about 690 waiting orders assumes the usual exclusion share (about 17%) also applies to the Black Friday orders. Because dispatches on Nov 30–Dec 6 were 547–866 a day, the waiting orders can only be worked through slowly while the 700 limit applies. December to date is 6,801 emails on Dec 6: if invites and reminders both run at 700 a day for the rest of the month from about Dec 11, December would reach roughly 41,500 emails against the 40,000 allowance.</p>
+<h3>New markets — eleventh week live</h3>
+<table><thead><tr><th>Market</th><th>Campaign</th><th>Invites (Nov 23–29)</th><th>Invites (Nov 30 – Dec 6)</th><th>Reminders (Nov 30 – Dec 6)</th><th>Reviews (Nov 30 – Dec 6)</th></tr></thead><tbody>
+<tr><td>Slovenia</td><td>757</td><td>3</td><td>8</td><td>3</td><td>0</td></tr>
+<tr><td>Portugal</td><td>754</td><td>6</td><td>7</td><td>6</td><td>1</td></tr>
+<tr><td>Lithuania</td><td>756</td><td>4</td><td>5</td><td>4</td><td>0</td></tr>
+<tr><td>Croatia</td><td>755</td><td>5</td><td>4</td><td>5</td><td>0</td></tr>
+<tr><td>Slovakia</td><td>753</td><td>4</td><td>4</td><td>4</td><td>1</td></tr>
+<tr><td>Latvia</td><td>760</td><td>4</td><td>3</td><td>4</td><td>0</td></tr>
+<tr><td>Bulgaria</td><td>762</td><td>3</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td>Hungary</td><td>752</td><td>5</td><td>3</td><td>5</td><td>0</td></tr>
+<tr><td>Romania</td><td>759</td><td>4</td><td>2</td><td>3</td><td>0</td></tr>
+<tr><td>Greece</td><td>758</td><td>5</td><td>1</td><td>5</td><td>0</td></tr>
+<tr><td>Estonia</td><td>761</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="total-row"><td><strong>Total (11 new markets)</strong></td><td></td><td><strong>44</strong></td><td><strong>40</strong></td><td><strong>43</strong></td><td><strong>2</strong></td></tr>
+</tbody></table>
+<p class="note">ⓘ Reminders here are one email per customer (43 customers). Invites in the new markets were 40 (44 last week); Estonia sent none. Slovakia received its first-ever review (5★, Dec 1) and Portugal a 5★ review about product quality.</p>
+<h2 id="s3">3. Week-over-Week Comparison — Nov 23–29 vs Nov 30 – Dec 6</h2>
+<table><thead><tr><th>Market</th><th>Invites (Nov 23–29)</th><th>Invites (Nov 30 – Dec 6)</th><th>Δ</th><th>Reviews (Nov 23–29)</th><th>Reviews (Nov 30 – Dec 6)</th><th>Δ</th></tr></thead><tbody>
+<tr><td>Denmark</td><td>3,566</td><td>4,444</td><td>+24.6%</td><td>33</td><td>35</td><td>+2</td></tr>
+<tr><td>Norway</td><td>329</td><td>329</td><td>0.0%</td><td>3</td><td>4</td><td>+1</td></tr>
+<tr><td>Sweden</td><td>214</td><td>252</td><td>+17.8%</td><td>1</td><td>5</td><td>+4</td></tr>
+<tr><td>Netherlands</td><td>197</td><td>210</td><td>+6.6%</td><td>2</td><td>4</td><td>+2</td></tr>
+<tr><td>United Kingdom</td><td>78</td><td>84</td><td>+7.7%</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>France</td><td>42</td><td>40</td><td>−4.8%</td><td>2</td><td>0</td><td>−2</td></tr>
+<tr><td>Italy</td><td>37</td><td>32</td><td>−13.5%</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Ireland</td><td>7</td><td>23</td><td>+228.6%</td><td>1</td><td>0</td><td>−1</td></tr>
+<tr><td>Finland</td><td>21</td><td>21</td><td>0.0%</td><td>2</td><td>0</td><td>−2</td></tr>
+<tr><td>Spain</td><td>21</td><td>21</td><td>0.0%</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Poland</td><td>28</td><td>21</td><td>−25.0%</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Czechia</td><td>15</td><td>18</td><td>+20.0%</td><td>1</td><td>0</td><td>−1</td></tr>
+<tr><td>Belgium</td><td>10</td><td>13</td><td>+30.0%</td><td>1</td><td>0</td><td>−1</td></tr>
+<tr class="total-row"><td><strong>Total (13 established markets)</strong></td><td><strong>4,565</strong></td><td><strong>5,508</strong></td><td><strong>+20.7%</strong></td><td><strong>48</strong></td><td><strong>50</strong></td><td><strong>+2</strong></td></tr>
+</tbody></table>
+<p class="note">ⓘ Nov 23–29 figures are as published. Austria and Germany had no reviews in either week. The 11 new markets are shown separately in Section 2.</p>
+<table><thead><tr><th>Rating metric</th><th>Nov 23–29</th><th>Nov 30 – Dec 6</th><th>Δ</th></tr></thead><tbody>
+<tr><td>Overall average — all reviews</td><td>4.50★ (N=48)</td><td>4.54★ (N=52)</td><td>+0.04</td></tr>
+<tr><td>Organic average</td><td>4.53★ (N=47)</td><td>4.58★ (N=48)</td><td>+0.05</td></tr>
+<tr><td>Attributed average</td><td>3.00★ (N=1)</td><td>4.00★ (N=4)</td><td>+1.00</td></tr>
+<tr><td>5★ share</td><td>73% (35)</td><td>85% (44)</td><td>+12pp</td></tr>
+<tr><td>4★</td><td>8</td><td>1</td><td>−7</td></tr>
+<tr><td>Negative (≤2★)</td><td>3</td><td>6</td><td>+3</td></tr>
+<tr><td>3★</td><td>2</td><td>1</td><td>−1</td></tr>
+<tr><td>Group review rate</td><td>1.04%</td><td>0.94%</td><td>−0.10pp</td></tr>
+</tbody></table>
+<p class="note">ⓘ The attributed average rests on four reviews, so it is not meaningful on its own. The rise in negatives is mostly about delivery times during the Black Friday peak; the share of 5★ reviews rose at the same time.</p>
+<h3>Trustpilot scores — Dec 7, 2026</h3>
+<table><thead><tr><th>Market</th><th>TrustScore (Nov 23 → Nov 30 → Dec 7)</th><th>Total reviews (Nov 30 → Dec 7)</th><th>5★</th><th>1★</th><th>vs 4.5 target</th><th>Replies to negative reviews</th><th>Average of this week’s reviews</th></tr></thead><tbody>
+<tr><td>Denmark</td><td class="best">4.5 → 4.5 → 4.5</td><td>24,876 → 24,909</td><td>90%</td><td>2%</td><td class="best">at target</td><td>36%</td><td>4.57★ (35)</td></tr>
+<tr><td>Norway</td><td>4.6 → 4.5 → 4.5</td><td>214 → 218</td><td>79%</td><td>11%</td><td class="best">at target</td><td>37%</td><td>4.00★ (4)</td></tr>
+<tr><td>Sweden</td><td>4.3 → 4.3 → 4.3</td><td>259 → 264</td><td>81%</td><td>8%</td><td class="worst">0.2 below</td><td>40%</td><td>5.00★ (5)</td></tr>
+<tr><td>United Kingdom</td><td>4.3 → 4.3 → 4.3</td><td>290 → 291</td><td>80%</td><td>11%</td><td class="worst">0.2 below</td><td>11%</td><td>5.00★ (1)</td></tr>
+<tr><td>Netherlands</td><td>not shown → not shown → 3.9</td><td>298 → 302</td><td>63%</td><td>18%</td><td class="worst">0.6 below</td><td>26%</td><td>4.25★ (4)</td></tr>
+</tbody></table>
+<p class="note">ⓘ TrustScores and distributions are as shown on each market’s public Trustpilot page on Dec 7 (Nov 23 and Nov 30 values are from earlier snapshots). Scores are shown to one decimal, so small movements can be invisible. Denmark has held 4.5 for four consecutive weeks; its total rose by 33 reviews. The only visible change is the Netherlands, whose page no longer shows the guideline-breach notice and again displays a score, 3.9 (4.0 when last shown on Nov 16). A TrustScore weights recent reviews more heavily and is not a simple average, so it cannot be recalculated from the weekly figures. The Norway, Sweden, UK and Netherlands pages note that the company has not invited customers recently, which Trustpilot says may make the reviews unrepresentative. The reply rates are Trustpilot’s own figures for each profile; Denmark’s fell from 39% to 36% and the UK’s from 20% to 11%.</p>
+<h2 id="s4">4. Reviews &amp; Feedback — Nov 30 – Dec 6, 2026</h2>
+<p>Six reviews were rated ≤2★ (three 1★, three 2★), against three last week: four in Denmark, one in Norway and one in the Netherlands. One further review was 3★ (Spain). Only the Norwegian 1★ is linked to an invite, so that customer can be contacted directly. Themes: delivery delays during the Black Friday peak (4, including an express delivery that took 10 days), complaint handling and price matching (2), and protective packaging for fragile items (1). Sweden, the UK and all other markets received no negative reviews.</p>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r1">1★</span><span class="rc-source">attributed · Norway</span><span class="rc-meta">2026-12-02 · Norwegian</span></div><div class="rc-heading">Jeg kjøpte flere produkter for totalt…</div><div class="rc-text">An order of about 1,600 kr was fine except a Max Factor Masterpiece mascara that arrived completely dry. The complaint was answered only after several days with a request for photos; the customer sent them, and more than a week later has heard nothing back. They stress it is about the principle and how customers are treated, not the 124 kr. <span class="tag-warn">Faulty product; slow complaint handling</span></div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r1">1★</span><span class="rc-source">organic · Denmark</span><span class="rc-meta">2026-12-06 · Danish</span></div><div class="rc-heading">Ekspress levering. Pengemaskine og bluff</div><div class="rc-text">Ordered with express delivery, which the customer says is selected by default and must be deselected, and still has no goods after 10 days; they were offered a 10 kr refund. <span class="tag-warn">Express delivery default; 10-day delay</span></div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r1">1★</span><span class="rc-source">organic · Denmark</span><span class="rc-meta">2026-12-01 · Danish</span></div><div class="rc-heading">Dårlig kundeservice og lang leveringstid</div><div class="rc-text">Customer service replied quickly but would not match a lower price found elsewhere because the order confirmation had already been sent. A previously happy customer, disappointed by the communication and the long delivery time. <span class="tag-warn">Price match refused; long delivery</span></div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r2">2★</span><span class="rc-source">organic · Denmark</span><span class="rc-meta">2026-11-30 · Danish</span></div><div class="rc-heading">Hvis varen nu var leveret eftersom det…</div><div class="rc-text">A Christmas advent calendar due on Nov 27 had not arrived; the customer would otherwise have given five stars. <span class="tag-warn">Late delivery (advent calendar)</span></div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r2">2★</span><span class="rc-source">organic · Denmark</span><span class="rc-meta">2026-12-03 · Danish</span></div><div class="rc-heading">Levering er noget langsom i fht…</div><div class="rc-text">Delivery is slower than before: they have waited ten working days. <span class="tag-warn">Slow delivery</span></div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r2">2★</span><span class="rc-source">organic · Netherlands</span><span class="rc-meta">2026-11-30 · Dutch</span></div><div class="rc-heading">Ik heb mijn pakket na ruim twee weken…</div><div class="rc-text">The parcel had still not arrived after more than two weeks, yet the customer is already receiving emails asking whether they are satisfied. <span class="tag-warn">Parcel not received; review request before delivery</span></div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r3">3★</span><span class="rc-source">organic · Spain</span><span class="rc-meta">2026-12-03 · Spanish</span></div><div class="rc-heading">Mejoro mi reseña por el servicio post…</div><div class="rc-text">Eyeshadows arrived broken, with powder over the rest of the order, because they were packed with no bubble wrap or protection. After a complaint the customer received a quick reply and a free replacement, and raised their rating for the after-sales service. <span class="tag-warn">Fragile items packed without protection</span></div></div>
+<h3>Notable positive feedback</h3>
+<p>45 of 52 reviews were 4–5★. Fast delivery, easy ordering and good prices again dominate the Danish reviews, alongside praise for the stores: an order automatically routed to the customer’s local store in Randers, and a wrong online order exchanged in store with the refund back within hours. A Norwegian customer had a second order ready at an Instabox locker two days after ordering, a Swedish customer found a perfume not sold elsewhere, and three Dutch customers praised the packaging and price. Slovakia and Portugal both received 5★ reviews.</p>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">organic · Denmark</span><span class="rc-meta">2026-12-02</span></div><div class="rc-heading">Jeg vidste ikke Beautycos havde en…</div><div class="rc-text">Did not know there was a Beautycos store in their town; the order was routed to the local store automatically, and staff at the Randers store were excellent on collection.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">organic · Denmark</span><span class="rc-meta">2026-12-05</span></div><div class="rc-heading">Fantastisk udvalg, god service</div><div class="rc-text">Ordered the wrong item online, bought the right one in the store, and staff handled the return; the money was back on their account a few hours later.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">attributed · Norway</span><span class="rc-meta">2026-11-30</span></div><div class="rc-heading">Dette er andre gang jeg bestiller…</div><div class="rc-text">A second order, ready for collection at an Instabox locker two days after ordering; the customer is impressed by how fast it was.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">organic · Sweden</span><span class="rc-meta">2026-11-30</span></div><div class="rc-heading">Fick tag i en parfym som inte funnits…</div><div class="rc-text">Found a perfume not available on other sites; everything worked, with delivery in about five working days.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">organic · Netherlands</span><span class="rc-meta">2026-12-02</span></div><div class="rc-heading">Netjes verpakt</div><div class="rc-text">Neatly packed and quickly delivered; two other Dutch reviewers also praise the packaging and price.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">attributed · Denmark</span><span class="rc-meta">2026-11-30</span></div><div class="rc-heading">Super fint sted med godt udvalg</div><div class="rc-text">A good range, a good price and delivery the next day.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">organic · Portugal</span><span class="rc-meta">2026-12-04</span></div><div class="rc-heading">Qualidade produtos</div><div class="rc-text">Product quality exactly as shown; it took a while to arrive, but everything was impeccable.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">organic · Slovakia</span><span class="rc-meta">2026-12-01</span></div><div class="rc-heading">I’m satisfied.</div><div class="rc-text">Satisfied with the delivery of their order.</div></div>
+<div class="review-card"><div class="rc-header"><span class="rating-badge r5">5★</span><span class="rc-source">organic · United Kingdom</span><span class="rc-meta">2026-12-05</span></div><div class="rc-heading">Great price on time delivery thank you</div><div class="rc-text">Great price and on-time delivery.</div></div>
+<h2 id="s5">5. Email Performance — Nov 30 – Dec 6, 2026</h2>
+<div class="info-box">ⓘ&nbsp; <strong>Email engagement for all 24 active markets.</strong> “Tracked Sends” are the emails covered by the email platform’s engagement reporting for Nov 30 – Dec 6. This week’s 9,814 tracked sends are below the 10,376 emails in the send log, mainly because the platform files part of each day’s sends under the following day, so some of Sunday Dec 6’s sends will appear under Dec 7. Open and click rates are based on tracked sends; opens, clicks and unsubscribes for the latest days are still accruing.</div>
+<table><thead><tr><th>Market</th><th>Tracked Sends</th><th>Unique Opens</th><th>Open%</th><th>Unique Clicks</th><th>Click%</th><th>Unsubs</th></tr></thead><tbody>
+<tr><td>Denmark</td><td>7,692</td><td>4,554</td><td>59.2%</td><td>168</td><td>2.18%</td><td>203</td></tr>
+<tr><td>Norway</td><td>633</td><td>319</td><td>50.4%</td><td>20</td><td>3.16%</td><td>5</td></tr>
+<tr><td>Sweden</td><td>457</td><td>280</td><td>61.3%</td><td>20</td><td>4.38%</td><td>18</td></tr>
+<tr><td>Netherlands</td><td>433</td><td>264</td><td>61.0%</td><td>18</td><td>4.16%</td><td>11</td></tr>
+<tr><td>United Kingdom</td><td>153</td><td>101</td><td>66.0%</td><td>5</td><td>3.27%</td><td>9</td></tr>
+<tr><td>France</td><td>82</td><td>39</td><td>47.6%</td><td>5</td><td>6.10%</td><td>0</td></tr>
+<tr><td>Italy</td><td>67</td><td>35</td><td>52.2%</td><td>2</td><td>2.99%</td><td>0</td></tr>
+<tr><td>Ireland</td><td>29</td><td>14</td><td>48.3%</td><td>1</td><td>3.45%</td><td>1</td></tr>
+<tr><td>Finland</td><td>40</td><td>25</td><td>62.5%</td><td>3</td><td>7.50%</td><td>1</td></tr>
+<tr><td>Spain</td><td>42</td><td>15</td><td>35.7%</td><td>2</td><td>4.76%</td><td>0</td></tr>
+<tr><td>Poland</td><td>48</td><td>26</td><td>54.2%</td><td>5</td><td>10.42%</td><td>1</td></tr>
+<tr><td>Czechia</td><td>33</td><td>19</td><td>57.6%</td><td>5</td><td>15.15%</td><td>0</td></tr>
+<tr><td>Belgium</td><td>23</td><td>14</td><td>60.9%</td><td>0</td><td>0.00%</td><td>0</td></tr>
+<tr class="total-row"><td><strong>Total (13 established markets)</strong></td><td>9,732</td><td>5,705</td><td>58.6%</td><td>254</td><td>2.61%</td><td>249</td></tr>
+<tr><td>11 new markets</td><td>82</td><td>47</td><td>57.3%</td><td>8</td><td>9.76%</td><td>1</td></tr>
+<tr class="total-row"><td><strong>All 24 active markets</strong></td><td>9,814</td><td>5,752</td><td>58.6%</td><td>262</td><td>2.67%</td><td>250</td></tr>
+</tbody></table>
+<p class="note">ⓘ Against the published Nov 23–29 report (established markets: 11,663 tracked sends, 60.9% open rate, 2.32% click rate, 366 unsubscribes), the established markets had a 58.6% open rate, a 2.61% click rate and 249 unsubscribes (2.56% of tracked sends, against 3.14%). Denmark accounted for 78% of tracked sends and 203 of the 250 unsubscribes; its unsubscribe rate fell from 3.25% to 2.64%. The UK’s unsubscribe rate was high on small numbers (9 of 153). The Danish closed-ticket campaign had 73 tracked sends, a 60.3% open rate and 4 clicks. Small markets swing widely on a handful of opens or clicks.</p>
+<h3>By email type — all active markets</h3>
+<table><thead><tr><th>Email type</th><th>Tracked Sends</th><th>Open%</th><th>Click%</th><th>Unsub%</th><th>Last week (published)</th></tr></thead><tbody>
+<tr><td>Invitation</td><td>5,312</td><td>51.6%</td><td>2.73%</td><td>2.94%</td><td>57.0% · 2.70% · 3.57%</td></tr>
+<tr><td>Reminders</td><td>4,502</td><td>66.9%</td><td>2.60%</td><td>2.09%</td><td>64.2% · 2.07% · 2.74%</td></tr>
+</tbody></table>
+<p class="note">ⓘ Reminders again opened better than invitations (66.9% against 51.6%), and their click rate rose from 2.07% to 2.60%. Invitations made up a larger share of sends this week (54%, against 45%) because Danish invites rose while Danish reminders fell below the daily limit. Every reminder sent this week was the 7-day reminder.</p>
+<h2 id="s6">6. Campaign Status</h2>
+<div class="info-box">ⓘ&nbsp; Campaign status checked this week: <table style="margin-top:10px;"><thead><tr><th>Market</th><th>Campaign</th><th>Status</th><th>Change vs last week</th></tr></thead><tbody>
+<tr><td>Denmark</td><td>721</td><td>active</td><td>Invites reached the 700-a-day limit again on Dec 4–6 as Black Friday orders fell due (4,401 this week); about 690 orders are estimated to be waiting. Reminders fell below the limit from Dec 3 and now follow invites from seven days earlier. December to date 6,801 emails on Dec 6.</td></tr>
+<tr><td>Denmark</td><td>825</td><td>active</td><td>Closed-ticket invite campaign, second week: 43 invites and 49 reminders; no review linked to it yet.</td></tr>
+<tr><td>Other 12 established markets</td><td>one each</td><td>active</td><td>No change</td></tr>
+<tr><td>11 new markets (BG, EE, GR, HR, HU, LT, LV, PT, RO, SI, SK)</td><td>752–762</td><td>active</td><td>No change</td></tr>
+<tr><td>Austria</td><td>734</td><td>inactive</td><td>none</td></tr>
+<tr><td>Germany</td><td>727</td><td>inactive (sender not set up)</td><td>none</td></tr>
+</tbody></table>
+Each active campaign currently sends an invitation and one reminder after seven days; the second reminder step (day 21) is switched off in every market. Invitations go only to website orders that have been dispatched, so store purchases are not invited. Germany’s sender address is still not set up, and Austria has not been launched.</div>
+<h2 id="s7">7. Action Items</h2>
+<table><thead><tr><th>Priority</th><th>Item</th><th>Detail</th></tr></thead><tbody>
+<tr><td>🔴 Urgent</td><td>Norway: unanswered mascara complaint (1★, Dec 2)</td><td>A customer sent photos of a dry Max Factor mascara as requested and has heard nothing for over a week. The reviewer is linked to an invite, so they can be contacted directly: a refund or replacement and a public reply would resolve it.</td></tr>
+<tr><td>🔴 Urgent</td><td>Denmark and the Netherlands: delayed Black Friday deliveries</td><td>Four negatives describe orders not received after 10 working days to two weeks, including a Christmas advent calendar due on Nov 27 and an express delivery offered a 10 kr refund. Reply publicly, check these orders with the carrier, and consider a proactive delay notice for orders still in transit.</td></tr>
+<tr><td>🟡 This week</td><td>Denmark: express delivery default and price matching</td><td>One reviewer says express delivery is pre-selected at checkout and must be deselected; another was refused a price match after the order confirmation. Check the default delivery option and how price-match requests are answered.</td></tr>
+<tr><td>🟡 This week</td><td>Review requests before delivery</td><td>A Dutch customer complains about being asked whether they are satisfied before their parcel arrived. Invitations are sent seven days after dispatch, so slow deliveries can receive one first; consider a longer delay during peak periods.</td></tr>
+<tr><td>🟡 This week</td><td>Spain: packaging for fragile items</td><td>Eyeshadows arrived broken without protective packaging. The replacement was handled well, but adding protection for powder products would prevent repeats.</td></tr>
+<tr><td>🟡 This week</td><td>Reply to more negative reviews</td><td>Trustpilot shows Beautycos replying to 36% of negative reviews in Denmark, 37% in Norway, 40% in Sweden, 26% in the Netherlands and 11% in the UK. Aim to reply to every ≤2★ review, especially this week’s delivery complaints.</td></tr>
+<tr><td>🟡 Monitor</td><td>Denmark: December volume and the invite queue</td><td>About 690 Black Friday orders are estimated to be waiting behind the 700-a-day invite limit, and reminders will return to 700 a day from about Dec 11. At both limits December would reach about 41,500 emails against the 40,000 allowance. Decide whether to raise the limit for the peak or accept the delay.</td></tr>
+<tr><td>🟢 Positive</td><td>Netherlands score restored; Denmark holds 4.5</td><td>The Dutch Trustpilot page shows a score again (3.9). Denmark has held 4.5 for four weeks on 24,909 reviews, 85% of this week’s reviews were 5★, and Slovakia received its first review.</td></tr>
+<tr><td>🔵 Setup</td><td>Germany sender / Austria launch</td><td>Germany remains inactive with the same sender-address issue since the Aug 10 report (now 17 weeks), and Austria remains unlaunched. Confirm whether either is planned.</td></tr>
+</tbody></table>
+<div class="footer">Beautycos Group Weekly Report • Nov 30 – Dec 6, 2026 • Generated 2026-12-07</div>
+</div></body></html>
