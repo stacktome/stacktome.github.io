@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SelectSpecs Review Page Performance</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --ring:rgba(11,11,11,.10); --band:rgba(11,11,11,.035); --band-2:rgba(11,11,11,.07);
+  --s1:#257de0; --s1-soft:#9dc8f7; --s2:#f47230; --s3:#00b894;
+  --good:#006c10; --bad:#b3261e; --warn-bg:#fff6e0; --warn-ink:#6b4b00; --warn-line:#f2c14e;
+  --chip:#eef3fb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+    --ring:rgba(255,255,255,.10); --band:rgba(255,255,255,.04); --band-2:rgba(255,255,255,.08);
+    --s1:#338ced; --s1-soft:#1b64be; --s2:#e76624; --s3:#00a888;
+    --good:#53c556; --bad:#ff8a80; --warn-bg:#2b2410; --warn-ink:#f5d77a; --warn-line:#8a6d1c;
+    --chip:#1f2733;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --ring:rgba(255,255,255,.10); --band:rgba(255,255,255,.04); --band-2:rgba(255,255,255,.08);
+  --s1:#338ced; --s1-soft:#1b64be; --s2:#e76624; --s3:#00a888;
+  --good:#53c556; --bad:#ff8a80; --warn-bg:#2b2410; --warn-ink:#f5d77a; --warn-line:#8a6d1c;
+  --chip:#1f2733;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 16px 64px}
+a{color:var(--s1)}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:22px;margin:0}
+h3{font-size:16px;margin:28px 0 8px}
+p{margin:0 0 12px}
+.lede{color:var(--ink-2);margin-bottom:20px}
+.muted{color:var(--ink-2)}
+.card,.chart-card,.acct{background:var(--surface);border:1px solid var(--ring);border-radius:12px}
+.card{padding:20px;margin:16px 0}
+.acct{padding:24px;margin:28px 0}
+.acct-head{border-bottom:1px solid var(--grid);padding-bottom:12px;margin-bottom:16px}
+.meta{color:var(--ink-2);font-size:13px;margin:4px 0 0;overflow-wrap:anywhere}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.summary .card{margin:0}
+.summary h3{margin-top:0}
+.verdict{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);margin-left:6px;vertical-align:2px}
+ul{margin:0 0 12px;padding-left:20px} li{margin:4px 0}
+.flag{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px}
+.flag strong{color:inherit}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:8px 0 18px}
+.tile{border:1px solid var(--ring);border-radius:10px;padding:12px 14px}
+.tl{font-size:12px;color:var(--ink-2)} .tv{font-size:26px;font-weight:600;line-height:1.25;margin:2px 0} .ts{font-size:12px;color:var(--ink-2)}
+.kpi-cap{font-size:13px;color:var(--ink-2);margin:0}
+.delta{font-weight:600;font-size:12px;white-space:nowrap}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)} .delta.flat{color:var(--ink-2)}
+.chart-card{padding:16px 16px 8px;margin:14px 0;border-radius:10px}
+.chart-card h3{margin:0 0 2px}
+.sub{color:var(--ink-2);font-size:13px;margin-bottom:8px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid currentColor}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:150px;display:none;z-index:2}
+.tip .d{color:var(--ink-2);margin-bottom:4px}
+.tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .r b{font-variant-numeric:tabular-nums}
+.tip .k{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.tip .k i{display:inline-block;width:12px;border-top:2px solid}
+.tbl{overflow-x:auto;border:1px solid var(--ring);border-radius:10px;margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--ink-2);background:var(--band);position:sticky;top:0}
+tbody th{font-weight:500}
+tr:last-child td,tr:last-child th{border-bottom:0}
+tr.short td,tr.short th{background:var(--warn-bg)}
+.note{display:block;font-size:11px;color:var(--ink-2);font-weight:400}
+.status{font-weight:600;white-space:nowrap}
+.ok::before{content:"✓ ";color:var(--good)} .no::before{content:"✕ ";color:var(--bad)} .wa::before{content:"! ";color:var(--warn-ink)}
+td.wrap,th.wrap{white-space:normal;min-width:220px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-size:13px}
+.toc a{text-decoration:none;background:var(--chip);padding:4px 10px;border-radius:99px;color:var(--ink)}
+pre{background:var(--band);border:1px solid var(--ring);border-radius:8px;padding:12px;overflow-x:auto;font-size:12px;line-height:1.45}
+footer{color:var(--ink-2);font-size:12px;margin-top:32px}
+@media (max-width:600px){ .acct{padding:16px} h1{font-size:23px} .tv{font-size:22px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>SelectSpecs Review Page Performance</h1>
+  <p class="lede">Google Search performance of selectspecs.com/about-us/reviews/ · prepared 7 Dec 2026 · Search Console data to 4 Dec 2026</p>
+  <nav class="toc"><a href="#summary">Summary</a><a href="#ss">Performance</a><a href="#seo">Page checks</a><a href="#recs">Recommendations</a><a href="#history">History</a><a href="#method">About the data</a></nav>
+</header>
+
+<section id="summary">
+<h2 style="margin-top:28px">Summary</h2>
+<div class="card">
+  <h3>SelectSpecs <span class="verdict">Lower, alongside a weaker site; latest window interim</span></h3>
+  <ul>
+    <li><strong>Equal 14-day windows</strong> (Nov 21–Dec 4, 14 observed days, vs Nov 7–20, 13 observed days because Nov 11 is missing): review-page impressions fell <strong>15%</strong> (30.6 → 25.9 a day), clicks were 17 against 19, and the click-through rate held at 4.7% (4.8%). Average position moved from 4.5 to 4.9.</li>
+    <li><strong>Controls on the same days:</strong> brand review and legitimacy searches across all pages fell 4% (52.2 → 50.4 a day), so lower demand explains only part of the drop. The homepage fell 10% (8,904 → 8,022 impressions a day, position 8.8 → 9.3) and the whole site 6% (40,276 → 38,019), with site clicks down 20% (420 → 336 a day) and site position 12.2 → 12.7. The review page's decline is in line with this continuing site-wide weakening rather than specific to the page.</li>
+    <li>The review page still receives the largest share of the brand review and legitimacy impressions (40% over the latest 14 days, 20.1 of 50.4 a day, from 42%), at position 3.4 (3.0 before). The homepage gained on these searches (12.2 → 15.4 a day, position 1.5).</li>
+    <li>Core queries <strong>slipped slightly</strong> over the equal windows: "selectspecs reviews" 2.6 → 3.2 (102 → 112 impressions), "select specs reviews" 2.5 → 3.0. Held: "select specs uk reviews" 3.4 → 3.2, "selectspecs review" 2.8 → 2.4. "is select specs legit" rose from 4 to 19 impressions at position 4.5.</li>
+    <li><strong>The window since Nov 25 is interim:</strong> it has 10 of the 14 days it needs (Nov 25–Dec 4: 25.4 impressions a day, position 5.2, 10 clicks, CTR 3.9%). It is shown below but is not used as a baseline; it becomes a full window once data reaches 8 Dec.</li>
+  </ul>
+</div>
+<div class="flag"><strong>Reading these figures.</strong> The Nov 25–Dec 4 window is interim (10 of 14 days) and will be replaced by a complete window at the next check. 11 Nov is missing from the Search Console data, so the Nov 7–20 and Nov 7–24 windows have one day fewer than their calendar span; every per-day figure divides by the days actually present. Search Console only reports queries above its privacy threshold, so all figures are lower bounds.</div>
+</section>
+
+
+<section class="acct" id="ss">
+  <div class="acct-head"><h2>SelectSpecs</h2><p class="meta"><a href="https://www.selectspecs.com/about-us/reviews/">https://www.selectspecs.com/about-us/reviews/</a> · Review page launched 21 Oct 2026 · data to 2026-12-04</p></div>
+  <p class="kpi-cap">Equal calendar windows: Nov 21–Dec 4 (14 observed days) vs Nov 7–20 (13 observed days, Nov 11 missing), per observed day. Positions are impression-weighted over each window.</p>
+  <div class="tiles"><div class="tile"><div class="tl">Impressions / day</div><div class="tv">25.9</div><div class="ts"><span class="delta down">▼ 15%</span> vs 30.6</div></div><div class="tile"><div class="tl">Clicks (14 days)</div><div class="tv">17</div><div class="ts"><span class="delta down">▼ 11%</span> vs 19</div></div><div class="tile"><div class="tl">CTR</div><div class="tv">4.7%</div><div class="ts"><span class="delta flat">▼ 0.1</span> vs 4.8%</div></div><div class="tile"><div class="tl">Avg position</div><div class="tv">4.9</div><div class="ts"><span class="delta down">▲ 0.4</span> vs 4.5</div></div><div class="tile"><div class="tl">Site impressions / day</div><div class="tv">38,019</div><div class="ts"><span class="delta down">▼ 6%</span> vs 40,276 (control)</div></div></div>
+  <div class="tbl" style="margin-bottom:18px"><table><thead><tr><th>Equal 14-day windows</th><th>Observed days</th><th>Review impr/day</th><th>Clicks</th><th>CTR</th><th>Avg pos</th><th>Brand review/legit impr/day (all pages)</th><th>Homepage impr/day</th><th>Homepage pos</th><th>Site impr/day</th><th>Site clicks/day</th><th>Site pos</th></tr></thead><tbody><tr><th scope='row'>Nov 7–20</th><td>13 of 14</td><td>30.6 </td><td>19</td><td>4.8%</td><td>4.5</td><td>52.23 </td><td>8,904 </td><td>8.8</td><td>40,276 </td><td>420</td><td>12.2</td></tr><tr><th scope='row'>Nov 21–Dec 4</th><td>14 of 14</td><td>25.9 <span class="delta down">▼ 15%</span></td><td>17</td><td>4.7%</td><td>4.9</td><td>50.36 <span class="delta down">▼ 4%</span></td><td>8,022 <span class="delta down">▼ 10%</span></td><td>9.3</td><td>38,019 <span class="delta down">▼ 6%</span></td><td>336</td><td>12.7</td></tr></tbody></table></div>
+  <div class="chart-card"><h3>Review page impressions per day</h3><p class="sub">Daily impressions with the 7-day average. Shaded bands are the History check windows.</p><div class="chart" data-chart="daily" data-acct="ss"></div></div>
+<div class="chart-card"><h3>Review page vs brand demand vs whole site</h3><p class="sub">Weekly impressions per day, indexed to the first window after the change (= 100). A review page rising faster than the site and brand searches suggests better visibility; it doesn't prove a ranking gain on its own (query mix and seasonality also move it).</p><div class="chart" data-chart="index" data-acct="ss"></div></div>
+<div class="chart-card"><h3>Average Google position by week</h3><p class="sub">Lower is better. Review page against the homepage; impression-weighted from daily values.</p><div class="chart" data-chart="pos" data-acct="ss"></div></div>
+
+  <h3>By check window <span class="muted">(exact)</span></h3>
+  <div class="tbl"><table><thead><tr><th>Window</th><th>Observed days</th><th>Impr/day</th><th>Clicks</th><th>CTR</th><th>Avg pos</th><th>Homepage impr/day</th><th>Homepage pos</th><th>Site impr/day</th><th>Site clicks/day</th><th>Site CTR</th><th>Site pos</th></tr></thead><tbody><tr class=""><th scope="row">Oct 17–20<span class="note">before launch</span></th><td>4 of 4</td>
+<td>22.8 </td><td>1</td><td>1.1%</td>
+<td>5.0</td><td>10,260</td><td>7.5</td><td>42,989 </td><td>515</td><td>1.20%</td><td>10.7</td></tr><tr class=""><th scope="row">Oct 21–24<span class="note">launch</span></th><td>4 of 4</td>
+<td>37.0 <span class="delta up">▲ 62%</span></td><td>5</td><td>3.4%</td>
+<td>4.7</td><td>10,241</td><td>5.9</td><td>41,869 <span class="delta down">▼ 3%</span></td><td>500</td><td>1.19%</td><td>10.1</td></tr><tr class=""><th scope="row">Oct 25–Nov 6<span class="note"></span></th><td>13 of 13</td>
+<td>43.1 <span class="delta up">▲ 16%</span></td><td>35</td><td>6.2%</td>
+<td>3.7</td><td>9,322</td><td>6.8</td><td>41,198 <span class="delta flat">▼ 2%</span></td><td>611</td><td>1.48%</td><td>10.9</td></tr><tr class=""><th scope="row">Nov 7–24<span class="note">Nov 11 missing</span></th><td>17 of 18</td>
+<td>29.8 <span class="delta down">▼ 31%</span></td><td>26</td><td>5.1%</td>
+<td>4.4</td><td>8,714</td><td>8.6</td><td>39,148 <span class="delta down">▼ 5%</span></td><td>406</td><td>1.04%</td><td>12.0</td></tr><tr class="short"><th scope="row">Nov 25–Dec 4<span class="note">interim: 10 of 14 days</span></th><td>10 of 10</td>
+<td>25.4 <span class="delta down">▼ 15%</span></td><td>10</td><td>3.9%</td>
+<td>5.2</td><td>7,991</td><td>9.9</td><td>39,033 <span class="delta flat">▼ 0%</span></td><td>327</td><td>0.84%</td><td>13.2</td></tr></tbody></table></div>
+  <h3>Who wins the brand review and legitimacy searches</h3>
+  <p class="sub">Searches matching the brand plus review / legit / scam / trust / reliable / good, across all pages. Per day; the review page's share of all such impressions in brackets.</p>
+  <div class="tbl"><table><thead><tr><th>Window</th><th>All pages</th><th>Review page</th><th>Pos</th><th>Clicks</th><th>Homepage</th><th>Pos</th><th>Clicks</th><th>Larger</th></tr></thead><tbody><tr class=""><th scope="row">Oct 17–20</th><td>66.3</td><td>20.8 <span class="muted">(31%)</span></td><td>4.7</td><td>1</td>
+<td>22.5</td><td>1.3</td><td>4</td><td>Homepage</td></tr><tr class=""><th scope="row">Oct 21–24</th><td>72.0</td><td>26.5 <span class="muted">(37%)</span></td><td>3.4</td><td>5</td>
+<td>21.8</td><td>1.4</td><td>3</td><td>Review page</td></tr><tr class=""><th scope="row">Oct 25–Nov 6</th><td>68.0</td><td>31.2 <span class="muted">(46%)</span></td><td>2.9</td><td>35</td>
+<td>21.2</td><td>1.8</td><td>19</td><td>Review page</td></tr><tr class=""><th scope="row">Nov 7–24</th><td>53.6</td><td>22.2 <span class="muted">(41%)</span></td><td>3.0</td><td>25</td>
+<td>13.8</td><td>1.8</td><td>7</td><td>Review page</td></tr><tr class="short"><th scope="row">Nov 25–Dec 4</th><td>47.2</td><td>19.2 <span class="muted">(41%)</span></td><td>3.5</td><td>10</td>
+<td>13.9</td><td>1.5</td><td>8</td><td>Review page</td></tr></tbody></table></div>
+  <h3>Core queries: position · impressions</h3>
+  <div class="tbl"><table><thead><tr><th>Query</th><th>Oct 17–20</th><th>Oct 21–24</th><th>Oct 25–Nov 6</th><th>Nov 7–24</th><th>Nov 25–Dec 4 (interim)</th></tr></thead><tbody><tr><th scope='row'>selectspecs reviews</th><td>4.2<span class='muted'> · 38</span></td><td>2.9<span class='muted'> · 46</span></td><td>2.7<span class='muted'> · 143</span></td><td>2.6<span class='muted'> · 138</span></td><td>3.5<span class='muted'> · 76</span></td></tr><tr><th scope='row'>select specs reviews</th><td>5.2<span class='muted'> · 23</span></td><td>3.4<span class='muted'> · 23</span></td><td>2.8<span class='muted'> · 148</span></td><td>2.6<span class='muted'> · 114</span></td><td>2.8<span class='muted'> · 42</span></td></tr><tr><th scope='row'>is select specs legit</th><td>5.0<span class='muted'> · 1</span></td><td>1.6<span class='muted'> · 7</span></td><td>3.7<span class='muted'> · 15</span></td><td>4.7<span class='muted'> · 9</span></td><td>4.2<span class='muted'> · 14</span></td></tr><tr><th scope='row'>selectspecs uk reviews</th><td>5.5<span class='muted'> · 4</span></td><td>4.4<span class='muted'> · 5</span></td><td>3.2<span class='muted'> · 20</span></td><td>3.7<span class='muted'> · 21</span></td><td>3.0<span class='muted'> · 4</span></td></tr><tr><th scope='row'>select specs uk reviews</th><td>3.6<span class='muted'> · 5</span></td><td>4.0<span class='muted'> · 2</span></td><td>3.3<span class='muted'> · 15</span></td><td>3.3<span class='muted'> · 22</span></td><td>3.2<span class='muted'> · 15</span></td></tr><tr><th scope='row'>are selectspecs any good</th><td>5.7<span class='muted'> · 3</span></td><td>3.5<span class='muted'> · 2</span></td><td>2.1<span class='muted'> · 10</span></td><td>2.4<span class='muted'> · 11</span></td><td>2.7<span class='muted'> · 3</span></td></tr><tr><th scope='row'>select specs trustpilot</th><td class='muted'>—</td><td>7.2<span class='muted'> · 5</span></td><td>5.9<span class='muted'> · 10</span></td><td>6.2<span class='muted'> · 24</span></td><td>6.6<span class='muted'> · 9</span></td></tr><tr><th scope='row'>selectspecs review</th><td>4.0<span class='muted'> · 1</span></td><td>3.8<span class='muted'> · 4</span></td><td>3.4<span class='muted'> · 13</span></td><td>2.8<span class='muted'> · 12</span></td><td>2.4<span class='muted'> · 8</span></td></tr></tbody></table></div>
+</section>
+
+<section id="seo" class="card">
+<h2>Page checks</h2>
+<p class="sub">Checked on 7 Dec 2026. The site's bot protection blocks automated requests, so the page title, meta description, H1 and canonical could not be read automatically; the checks below come from the review content StackTome serves on the page.</p>
+<div class="tbl"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">URL status</th><td class="status wa wrap">Automated requests are blocked by bot protection (HTTP 403). Google still crawls and shows the page: 1,560 impressions in the data period</td></tr>
+<tr><th scope="row">Canonical, title, meta description</th><td class="status wa wrap">Could not be read automatically (bot protection)</td></tr>
+<tr><th scope="row">Structured data page URL</th><td class="status ok wrap">https://www.selectspecs.com/about-us/reviews/ (matches the page)</td></tr>
+<tr><th scope="row">Structured data rating</th><td class="status ok wrap">4.48 from 84,888 reviews, matching the rating and count shown on the page</td></tr>
+<tr><th scope="row">Content freshness</th><td class="status ok wrap">Reviews and summary text refreshed 7 Dec 2026, 08:30 UTC</td></tr>
+<tr><th scope="row">Indexing</th><td class="status ok wrap">robots.txt lists the sitemaps and does not block /about-us/</td></tr>
+<tr><th scope="row">Structured data</th><td class="status ok wrap">Store rating, WebPage, breadcrumb, FAQ and 10 review entries in the served content</td></tr>
+<tr><th scope="row">Language versions</th><td class="status wa wrap">/de/, /es/, /fr/, /it/ and /cn/about-us/reviews/ are separate pages (the German page had 107 impressions); hreflang links between them are not yet confirmed</td></tr>
+<tr><th scope="row">Rich results</th><td class="wrap">Google does not show review stars for a business rating its own site, and FAQ rich results are limited to government and health sites. Judge the page by position and click-through rate.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="recs" class="card">
+<h2>Recommendations</h2>
+<ul>
+  <li><strong>Look into the site-wide decline first (highest priority).</strong> Over the equal 14-day windows site clicks fell 20% (420 → 336 a day) and site position moved from 12.2 to 12.7; on Dec 4 site position was 14.8 and site clicks 262, the weakest day in the data. The review page's 15% drop is in line with this. Search Console's manual actions, Core Web Vitals and any site or template changes since about 12 Nov are the first places to check.</li>
+  <li>Share a URL Inspection result for /about-us/reviews/ from Search Console, since bot protection prevents an automated check of the page head, and confirm hreflang links between the language versions of the review page.</li>
+  <li>Watch "selectspecs reviews" and "select specs reviews" (both about half a position lower over the latest 14 days) and the growing "is select specs legit" (19 impressions at position 4.5).</li>
+  <li>Read the trend again with a full window: the interim Nov 25–Dec 4 window will be complete once data reaches 8 Dec.</li>
+</ul>
+</section>
+
+<section id="history" class="card">
+<h2>History</h2>
+<p class="sub">Review-page impressions per day at each check. "Days" are observed days of calendar days; per-day figures divide by observed days. Highlighted rows are interim.</p>
+<div class="tbl"><table>
+<thead><tr><th>Checked</th><th>Window</th><th>Days</th><th>Impr/day</th><th>Avg pos</th><th>Clicks</th><th>CTR</th><th>Site impr/day</th></tr></thead>
+<tbody>
+<tr><td>2026-10-26</td><td>Oct 17–20 (before launch)</td><td>4 of 4</td><td>22.8</td><td>5.0</td><td>1</td><td>1.1%</td><td>~43,000</td></tr>
+<tr><td>2026-10-26</td><td>Oct 21–24</td><td>4 of 4</td><td>37.0</td><td>4.7</td><td>5</td><td>3.4%</td><td>~41,900</td></tr>
+<tr><td>2026-11-09</td><td>Oct 25–Nov 6</td><td>13 of 13</td><td>43.1</td><td>3.7</td><td>35</td><td>6.3%</td><td>~41,200</td></tr>
+<tr><td>2026-11-27</td><td>Nov 7–24 (Nov 11 missing)</td><td>17 of 18</td><td>29.8</td><td>4.4</td><td>26</td><td>5.1%</td><td>~39,100</td></tr>
+<tr class="short"><td>2026-11-30</td><td>Nov 25–27 (interim)</td><td>3 of 3</td><td>27.7</td><td>5.7</td><td>2</td><td>2.4%</td><td>~38,400</td></tr>
+<tr class="short" style="font-weight:600"><td>2026-12-07</td><td>Nov 25–Dec 4 (interim)</td><td>10 of 10</td><td>25.4</td><td>5.2</td><td>10</td><td>3.9%</td><td>~39,000</td></tr>
+</tbody></table></div>
+<div class="chart-card" style="margin-top:16px"><h3>Review page impressions per day across checks</h3><p class="sub">One point per check window. Hollow points are interim windows.</p><div class="chart" data-chart="history"></div></div>
+</section>
+
+<section id="method" class="card">
+<h2>About the data</h2>
+<ul>
+  <li>Source: Google Search Console for selectspecs.com, page https://www.selectspecs.com/about-us/reviews/, Oct 17–Dec 4 2026. No duplicate rows; one missing day (Nov 11).</li>
+  <li>Positions are averages weighted by impressions. Check windows have different lengths, so compare the per-day figures; trend statements use equal 14-day windows with the whole-site, homepage and brand-search figures for the same days.</li>
+  <li>The window that started on 25 Nov is marked interim until it has 14 complete days: it is shown, but not used as a baseline for comparisons.</li>
+  <li>"Brand review and legitimacy searches" are searches containing SelectSpecs together with review, legit, scam, trust, reliable or good. "Whole site" is every page and query on the property and serves as the demand control.</li>
+  <li>Weekly charts are computed from daily totals (daily positions rounded to 0.1), so their positions are approximate; the window tables are exact.</li>
+</ul>
+</section>
+<footer>Prepared by StackTome · 7 December 2026</footer>
+</main>
+<script>
+const DATA = {"ss": {"name": "SelectSpecs", "weekly": [{"week": "2026-10-12", "days": 2, "rv_day": 19.5, "rv_pos": 4.9, "rv_clicks": 0, "hp_pos": 7.6, "site_day": 41543, "site_clicks_day": 518, "brand_day": 58.0}, {"week": "2026-10-19", "days": 7, "rv_day": 37.0, "rv_pos": 4.4, "rv_clicks": 10.0, "hp_pos": 6.3, "site_day": 43049, "site_clicks_day": 509, "brand_day": 80.4}, {"week": "2026-10-26", "days": 7, "rv_day": 46.4, "rv_pos": 3.9, "rv_clicks": 17.0, "hp_pos": 6.5, "site_day": 40502, "site_clicks_day": 560, "brand_day": 77.0}, {"week": "2026-11-02", "days": 7, "rv_day": 32.9, "rv_pos": 3.8, "rv_clicks": 22.0, "hp_pos": 7.6, "site_day": 41685, "site_clicks_day": 638, "brand_day": 44.3}, {"week": "2026-11-09", "days": 6, "rv_day": 34.0, "rv_pos": 4.4, "rv_clicks": 6.0, "hp_pos": 8.9, "site_day": 41294, "site_clicks_day": 438, "brand_day": 57.8}, {"week": "2026-11-16", "days": 7, "rv_day": 27.3, "rv_pos": 4.6, "rv_clicks": 9.0, "hp_pos": 8.7, "site_day": 36922, "site_clicks_day": 362, "brand_day": 52.3}, {"week": "2026-11-23", "days": 7, "rv_day": 27.4, "rv_pos": 4.7, "rv_clicks": 10.0, "hp_pos": 9.5, "site_day": 37992, "site_clicks_day": 346, "brand_day": 49.1}, {"week": "2026-11-30", "days": 5, "rv_day": 24.0, "rv_pos": 5.3, "rv_clicks": 3.0, "hp_pos": 9.7, "site_day": 39789, "site_clicks_day": 319, "brand_day": 47.2}], "base": {"rv": 37.0, "site": 41869.25, "brand": 72.0}, "daily": [{"d": "2026-10-17", "rv": 22.0, "c": 0.0, "p": 4.5, "s": 42056.0, "sc": 530.0, "sp": 11.04, "hp": 10012.0, "hc": 279.0, "hpp": 7.4, "b": 68.0}, {"d": "2026-10-18", "rv": 17.0, "c": 0.0, "p": 5.5, "s": 41030.0, "sc": 505.0, "sp": 10.97, "hp": 10108.0, "hc": 308.0, "hpp": 7.8, "b": 48.0}, {"d": "2026-10-19", "rv": 26.0, "c": 0.0, "p": 5.1, "s": 42225.0, "sc": 509.0, "sp": 10.66, "hp": 10386.0, "hc": 298.0, "hpp": 7.9, "b": 66.0}, {"d": "2026-10-20", "rv": 26.0, "c": 1.0, "p": 4.9, "s": 46646.0, "sc": 514.0, "sp": 10.31, "hp": 10532.0, "hc": 297.0, "hpp": 6.7, "b": 83.0}, {"d": "2026-10-21", "rv": 36.0, "c": 3.0, "p": 4.9, "s": 43780.0, "sc": 549.0, "sp": 9.8, "hp": 10514.0, "hc": 336.0, "hpp": 5.5, "b": 81.0}, {"d": "2026-10-22", "rv": 33.0, "c": 1.0, "p": 4.5, "s": 40993.0, "sc": 522.0, "sp": 10.41, "hp": 9271.0, "hc": 306.0, "hpp": 5.9, "b": 65.0}, {"d": "2026-10-23", "rv": 30.0, "c": 0.0, "p": 5.4, "s": 41419.0, "sc": 479.0, "sp": 10.62, "hp": 10856.0, "hc": 271.0, "hpp": 5.9, "b": 43.0}, {"d": "2026-10-24", "rv": 49.0, "c": 1.0, "p": 4.4, "s": 41285.0, "sc": 449.0, "sp": 9.74, "hp": 10323.0, "hc": 249.0, "hpp": 6.5, "b": 99.0}, {"d": "2026-10-25", "rv": 59.0, "c": 4.0, "p": 3.2, "s": 44997.0, "sc": 543.0, "sp": 9.15, "hp": 10112.0, "hc": 321.0, "hpp": 5.5, "b": 126.0}, {"d": "2026-10-26", "rv": 53.0, "c": 4.0, "p": 5.8, "s": 39404.0, "sc": 537.0, "sp": 10.05, "hp": 9330.0, "hc": 298.0, "hpp": 5.7, "b": 105.0}, {"d": "2026-10-27", "rv": 45.0, "c": 4.0, "p": 3.1, "s": 38221.0, "sc": 480.0, "sp": 11.28, "hp": 8847.0, "hc": 287.0, "hpp": 6.1, "b": 94.0}, {"d": "2026-10-28", "rv": 42.0, "c": 4.0, "p": 3.7, "s": 41830.0, "sc": 485.0, "sp": 11.05, "hp": 9327.0, "hc": 275.0, "hpp": 6.0, "b": 76.0}, {"d": "2026-10-29", "rv": 38.0, "c": 0.0, "p": 3.2, "s": 40655.0, "sc": 509.0, "sp": 11.19, "hp": 9516.0, "hc": 293.0, "hpp": 7.3, "b": 58.0}, {"d": "2026-10-30", "rv": 42.0, "c": 1.0, "p": 3.2, "s": 39005.0, "sc": 460.0, "sp": 10.06, "hp": 8799.0, "hc": 281.0, "hpp": 6.5, "b": 38.0}, {"d": "2026-10-31", "rv": 35.0, "c": 1.0, "p": 5.9, "s": 39824.0, "sc": 539.0, "sp": 10.71, "hp": 8847.0, "hc": 283.0, "hpp": 7.1, "b": 45.0}, {"d": "2026-11-01", "rv": 70.0, "c": 3.0, "p": 2.9, "s": 44577.0, "sc": 910.0, "sp": 10.36, "hp": 9769.0, "hc": 579.0, "hpp": 7.0, "b": 123.0}, {"d": "2026-11-02", "rv": 43.0, "c": 5.0, "p": 3.8, "s": 42500.0, "sc": 1195.0, "sp": 10.87, "hp": 9197.0, "hc": 875.0, "hpp": 6.5, "b": 60.0}, {"d": "2026-11-03", "rv": 38.0, "c": 2.0, "p": 3.2, "s": 43140.0, "sc": 634.0, "sp": 11.59, "hp": 9610.0, "hc": 346.0, "hpp": 7.4, "b": 32.0}, {"d": "2026-11-04", "rv": 30.0, "c": 3.0, "p": 3.0, "s": 40868.0, "sc": 585.0, "sp": 12.03, "hp": 9422.0, "hc": 313.0, "hpp": 7.6, "b": 40.0}, {"d": "2026-11-05", "rv": 23.0, "c": 0.0, "p": 3.5, "s": 38107.0, "sc": 575.0, "sp": 11.35, "hp": 9024.0, "hc": 291.0, "hpp": 7.2, "b": 26.0}, {"d": "2026-11-06", "rv": 42.0, "c": 4.0, "p": 3.8, "s": 42440.0, "sc": 490.0, "sp": 12.28, "hp": 9379.0, "hc": 276.0, "hpp": 8.4, "b": 61.0}, {"d": "2026-11-07", "rv": 23.0, "c": 3.0, "p": 5.2, "s": 44194.0, "sc": 492.0, "sp": 11.32, "hp": 9712.0, "hc": 282.0, "hpp": 7.7, "b": 44.0}, {"d": "2026-11-08", "rv": 31.0, "c": 5.0, "p": 4.2, "s": 40549.0, "sc": 498.0, "sp": 12.14, "hp": 9390.0, "hc": 293.0, "hpp": 8.3, "b": 47.0}, {"d": "2026-11-09", "rv": 35.0, "c": 1.0, "p": 5.7, "s": 41567.0, "sc": 520.0, "sp": 11.41, "hp": 9893.0, "hc": 295.0, "hpp": 8.1, "b": 51.0}, {"d": "2026-11-10", "rv": 33.0, "c": 0.0, "p": 3.3, "s": 42164.0, "sc": 516.0, "sp": 11.45, "hp": 10274.0, "hc": 293.0, "hpp": 7.5, "b": 27.0}, {"d": "2026-11-12", "rv": 39.0, "c": 2.0, "p": 3.2, "s": 40374.0, "sc": 386.0, "sp": 13.1, "hp": 8589.0, "hc": 210.0, "hpp": 8.5, "b": 91.0}, {"d": "2026-11-13", "rv": 30.0, "c": 0.0, "p": 3.2, "s": 41208.0, "sc": 416.0, "sp": 13.62, "hp": 8496.0, "hc": 212.0, "hpp": 10.0, "b": 44.0}, {"d": "2026-11-14", "rv": 23.0, "c": 2.0, "p": 4.0, "s": 41509.0, "sc": 395.0, "sp": 13.71, "hp": 8678.0, "hc": 210.0, "hpp": 9.7, "b": 46.0}, {"d": "2026-11-15", "rv": 44.0, "c": 1.0, "p": 6.4, "s": 40939.0, "sc": 396.0, "sp": 13.54, "hp": 8653.0, "hc": 222.0, "hpp": 9.9, "b": 88.0}, {"d": "2026-11-16", "rv": 31.0, "c": 1.0, "p": 4.6, "s": 41407.0, "sc": 430.0, "sp": 12.84, "hp": 8426.0, "hc": 239.0, "hpp": 9.2, "b": 45.0}, {"d": "2026-11-17", "rv": 30.0, "c": 0.0, "p": 5.2, "s": 38925.0, "sc": 360.0, "sp": 10.92, "hp": 8385.0, "hc": 193.0, "hpp": 8.8, "b": 48.0}, {"d": "2026-11-18", "rv": 26.0, "c": 1.0, "p": 4.5, "s": 37734.0, "sc": 367.0, "sp": 10.72, "hp": 8549.0, "hc": 204.0, "hpp": 8.9, "b": 51.0}, {"d": "2026-11-19", "rv": 27.0, "c": 2.0, "p": 4.0, "s": 36583.0, "sc": 343.0, "sp": 11.2, "hp": 8355.0, "hc": 180.0, "hpp": 8.6, "b": 46.0}, {"d": "2026-11-20", "rv": 26.0, "c": 1.0, "p": 4.4, "s": 36433.0, "sc": 342.0, "sp": 12.78, "hp": 8351.0, "hc": 190.0, "hpp": 10.3, "b": 51.0}, {"d": "2026-11-21", "rv": 26.0, "c": 3.0, "p": 3.0, "s": 34487.0, "sc": 358.0, "sp": 11.02, "hp": 7830.0, "hc": 197.0, "hpp": 7.9, "b": 57.0}, {"d": "2026-11-22", "rv": 25.0, "c": 1.0, "p": 6.2, "s": 32887.0, "sc": 332.0, "sp": 11.02, "hp": 7333.0, "hc": 191.0, "hpp": 7.0, "b": 68.0}, {"d": "2026-11-23", "rv": 31.0, "c": 1.0, "p": 3.6, "s": 36746.0, "sc": 357.0, "sp": 10.91, "hp": 8593.0, "hc": 194.0, "hpp": 7.9, "b": 60.0}, {"d": "2026-11-24", "rv": 27.0, "c": 2.0, "p": 4.1, "s": 37816.0, "sc": 386.0, "sp": 11.56, "hp": 8634.0, "hc": 215.0, "hpp": 7.9, "b": 48.0}, {"d": "2026-11-25", "rv": 33.0, "c": 0.0, "p": 5.8, "s": 37427.0, "sc": 374.0, "sp": 12.49, "hp": 8852.0, "hc": 192.0, "hpp": 9.2, "b": 55.0}, {"d": "2026-11-26", "rv": 28.0, "c": 0.0, "p": 6.8, "s": 39407.0, "sc": 363.0, "sp": 12.73, "hp": 9203.0, "hc": 179.0, "hpp": 9.3, "b": 47.0}, {"d": "2026-11-27", "rv": 22.0, "c": 2.0, "p": 4.2, "s": 38438.0, "sc": 331.0, "sp": 12.9, "hp": 8623.0, "hc": 187.0, "hpp": 11.1, "b": 34.0}, {"d": "2026-11-28", "rv": 29.0, "c": 3.0, "p": 3.4, "s": 39554.0, "sc": 328.0, "sp": 13.09, "hp": 7366.0, "hc": 189.0, "hpp": 10.5, "b": 65.0}, {"d": "2026-11-29", "rv": 22.0, "c": 2.0, "p": 5.2, "s": 36554.0, "sc": 280.0, "sp": 13.54, "hp": 6715.0, "hc": 147.0, "hpp": 10.9, "b": 35.0}, {"d": "2026-11-30", "rv": 34.0, "c": 2.0, "p": 5.8, "s": 42492.0, "sc": 389.0, "sp": 12.61, "hp": 8472.0, "hc": 213.0, "hpp": 9.7, "b": 63.0}, {"d": "2026-12-01", "rv": 21.0, "c": 1.0, "p": 3.0, "s": 41819.0, "sc": 332.0, "sp": 13.41, "hp": 8357.0, "hc": 164.0, "hpp": 9.7, "b": 42.0}, {"d": "2026-12-02", "rv": 16.0, "c": 0.0, "p": 6.8, "s": 38992.0, "sc": 316.0, "sp": 13.41, "hp": 7847.0, "hc": 154.0, "hpp": 8.8, "b": 34.0}, {"d": "2026-12-03", "rv": 16.0, "c": 0.0, "p": 6.6, "s": 36604.0, "sc": 297.0, "sp": 13.36, "hp": 7283.0, "hc": 153.0, "hpp": 9.3, "b": 24.0}, {"d": "2026-12-04", "rv": 33.0, "c": 0.0, "p": 5.0, "s": 39038.0, "sc": 262.0, "sp": 14.8, "hp": 7195.0, "hc": 122.0, "hpp": 10.9, "b": 73.0}], "periods": [{"label": "Oct 17\u201320", "a": null}, {"label": "Oct 21\u201324", "a": null}, {"label": "Oct 25\u2013Nov 6", "a": null}, {"label": "Nov 7\u201324", "a": null}, {"label": "Nov 25\u2013Dec 4", "a": null}], "bounds": [["2026-10-17", "2026-10-20", "Before"], ["2026-10-21", "2026-10-24", "Launch"], ["2026-10-25", "2026-11-06", ""], ["2026-11-07", "2026-11-24", ""], ["2026-11-25", "2026-12-04", "Interim"]]}};
+const HIST = {"SelectSpecs": [["Oct 17–20", 22.8, 4], ["Oct 21–24", 37.0, 4], ["Oct 25–Nov 6", 43.1, 13], ["Nov 7–24", 29.8, 17], ["Nov 25–27", 27.7, 3, true], ["Nov 25–Dec 4", 25.4, 10, true]]};
+const NS = "http://www.w3.org/2000/svg";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function fmt(v, d){ return v == null ? "—" : Number(v).toLocaleString("en-GB", {maximumFractionDigits: d == null ? 1 : d, minimumFractionDigits: 0}); }
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dlabel(s){ const [y,m,d] = s.split("-"); return (+d) + " " + MON[+m-1]; }
+
+/* Generic line chart: x = category index, one y scale, crosshair tooltip listing every series. */
+function lineChart(host, cfg){
+  host.textContent = "";
+  const W = Math.max(320, host.clientWidth), H = cfg.h || 240, m = {t: 12, r: 64, b: 28, l: 44};
+  const lg = document.createElement("div"); lg.className = "legend"; host.appendChild(lg);
+  cfg.series.forEach(s => { const sp = document.createElement("span"); const i = document.createElement("i"); i.style.color = css(s.color); if (s.dash) i.style.borderTopStyle = "dashed"; sp.appendChild(i); sp.appendChild(document.createTextNode(s.label)); lg.appendChild(sp); });
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.aria}, host);
+  const n = cfg.x.length, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xs = i => m.l + (n <= 1 ? iw/2 : i * iw / (n - 1));
+  let vals = []; cfg.series.forEach(s => s.values.forEach(v => { if (v != null) vals.push(v); }));
+  let lo = cfg.min != null ? cfg.min : Math.min(0, ...vals), hi = Math.max(...vals);
+  if (cfg.invert) { lo = Math.max(0, Math.floor(Math.min(...vals)) - 1); hi = Math.ceil(hi) + 1; }
+  const step = niceStep((hi - lo) / (cfg.invert ? 5 : 4)); hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+  const ys = v => cfg.invert ? m.t + (v - lo) / (hi - lo) * ih : m.t + ih - (v - lo) / (hi - lo) * ih;
+  // bands
+  (cfg.bands || []).forEach((b, bi) => {
+    const a = cfg.x.indexOf(b[0]), z = cfg.x.indexOf(b[1]); if (a < 0 || z < 0) return;
+    const x0 = xs(a) - (n > 1 ? iw/(n-1)/2 : 0), x1 = xs(z) + (n > 1 ? iw/(n-1)/2 : 0);
+    el("rect", {x: Math.max(m.l, x0), y: m.t, width: Math.min(m.l+iw, x1) - Math.max(m.l, x0), height: ih, fill: bi % 2 ? css("--band-2") : css("--band")}, svg);
+    if (b[2]) { const t = el("text", {x: Math.max(m.l, x0) + 4, y: m.t + 12, "font-size": 10, fill: css("--ink-2")}, svg); t.textContent = b[2]; }
+  });
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    el("line", {x1: m.l, x2: m.l + iw, y1: ys(v), y2: ys(v), stroke: css("--grid"), "stroke-width": 1}, svg);
+    const t = el("text", {x: m.l - 6, y: ys(v) + 4, "text-anchor": "end", "font-size": 11, fill: css("--ink-2"), style: "font-variant-numeric:tabular-nums"}, svg); t.textContent = fmt(v, 0);
+  }
+  if (cfg.baseline != null) el("line", {x1: m.l, x2: m.l + iw, y1: ys(cfg.baseline), y2: ys(cfg.baseline), stroke: css("--axis"), "stroke-width": 1, "stroke-dasharray": "3 3"}, svg);
+  const ticks = cfg.tickEvery || Math.ceil(n / 8);
+  cfg.x.forEach((x, i) => { if (i % ticks) return; const t = el("text", {x: xs(i), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: css("--ink-2")}, svg); t.textContent = cfg.xfmt ? cfg.xfmt(x) : x; });
+  const ends = [];
+  cfg.series.forEach(s => {
+    let d = "", pen = false;
+    s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + xs(i).toFixed(1) + " " + ys(v).toFixed(1); pen = true; });
+    el("path", {d, fill: "none", stroke: css(s.color), "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "5 4" : "none"}, svg);
+    if (s.dots) s.values.forEach((v, i) => { if (v == null) return; const hollow = s.hollow && s.hollow(i); el("circle", {cx: xs(i), cy: ys(v), r: 4.5, fill: hollow ? css("--surface") : css(s.color), stroke: hollow ? css(s.color) : css("--surface"), "stroke-width": 2}, svg); });
+    if (s.endLabel) { let li = s.values.length - 1; while (li >= 0 && s.values[li] == null) li--; if (li >= 0) ends.push({x: xs(li) + 8, y: ys(s.values[li]) + 4, t: s.endLabel}); }
+  });
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 13) ends[i].y = ends[i-1].y + 13;
+  ends.forEach(e => { const t = el("text", {x: e.x, y: e.y, "font-size": 11, fill: css("--ink")}, svg); t.textContent = e.t; });
+  // crosshair + tooltip
+  const tip = document.createElement("div"); tip.className = "tip"; host.appendChild(tip);
+  const cross = el("line", {y1: m.t, y2: m.t + ih, stroke: css("--axis"), "stroke-width": 1, visibility: "hidden"}, svg);
+  const hit = el("rect", {x: m.l - 8, y: m.t, width: iw + 16, height: ih, fill: "transparent", tabindex: 0}, svg);
+  const show = i => {
+    const sx = host.clientWidth / W; cross.setAttribute("x1", xs(i)); cross.setAttribute("x2", xs(i)); cross.setAttribute("visibility", "visible");
+    tip.textContent = ""; const dd = document.createElement("div"); dd.className = "d"; dd.textContent = cfg.tipTitle ? cfg.tipTitle(i) : cfg.x[i]; tip.appendChild(dd);
+    cfg.series.forEach(s => { const r = document.createElement("div"); r.className = "r"; const k = document.createElement("span"); k.className = "k"; const ki = document.createElement("i"); ki.style.borderColor = css(s.color); k.appendChild(ki); k.appendChild(document.createTextNode(s.label)); const b = document.createElement("b"); b.textContent = fmt(s.values[i], s.dec); r.appendChild(b); r.appendChild(k); tip.appendChild(r); });
+    (cfg.tipExtra ? cfg.tipExtra(i) : []).forEach(line => { const r = document.createElement("div"); r.className = "d"; r.style.marginTop = "4px"; r.textContent = line; tip.appendChild(r); });
+    tip.style.display = "block"; const px = xs(i) * sx; tip.style.left = Math.min(host.clientWidth - tip.offsetWidth, Math.max(0, px + 12)) + "px"; tip.style.top = "36px";
+  };
+  let cur = n - 1;
+  hit.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) * W / r.width; cur = Math.max(0, Math.min(n - 1, Math.round((x - m.l) / (n <= 1 ? 1 : iw / (n - 1))))); show(cur); });
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  hit.addEventListener("focus", () => show(cur)); hit.addEventListener("blur", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  hit.addEventListener("keydown", e => { if (e.key === "ArrowRight") { cur = Math.min(n - 1, cur + 1); show(cur); } if (e.key === "ArrowLeft") { cur = Math.max(0, cur - 1); show(cur); } });
+}
+function niceStep(r){ const p = Math.pow(10, Math.floor(Math.log10(r || 1))); const f = r / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+function render(){
+  document.querySelectorAll(".chart").forEach(host => {
+    const kind = host.dataset.chart, A = DATA[host.dataset.acct];
+    if (kind === "daily") {
+      const x = A.daily.map(r => r.d), v = A.daily.map(r => r.rv);
+      const avg = v.map((_, i) => { const w = v.slice(Math.max(0, i - 6), i + 1); return w.length < 7 ? null : w.reduce((a, b) => a + (b || 0), 0) / 7; });
+      lineChart(host, {x, xfmt: dlabel, aria: A.name + " review page impressions per day", bands: A.bounds, min: 0,
+        series: [{label: "Daily impressions", color: "--s1-soft", values: v, width: 1.5, dec: 0}, {label: "7-day average", color: "--s1", values: avg, dec: 1, endLabel: fmt(avg[avg.length-1])}],
+        tipTitle: i => dlabel(x[i]) + (A.daily[i].c != null ? " · " + A.daily[i].c + " clicks" : ""), tipExtra: i => ["Site: " + fmt(A.daily[i].s, 0) + " impressions"]});
+    }
+    if (kind === "index") {
+      const W = A.weekly, x = W.map(w => w.week), B = A.base;
+      const s = (k, b) => W.map(w => w[k] == null || !b ? null : 100 * w[k] / b);
+      lineChart(host, {x, xfmt: dlabel, aria: A.name + " indexed weekly trend", baseline: 100, min: 0, tickEvery: Math.ceil(x.length / 7),
+        series: [{label: "Review page", color: "--s1", values: s("rv_day", B.rv), dots: true, dec: 0, endLabel: "Review page"},
+                 {label: "Brand review/legit searches (all pages)", color: "--s2", values: s("brand_day", B.brand), dots: true, dec: 0, endLabel: "Brand searches"},
+                 {label: "Whole site", color: "--s3", values: s("site_day", B.site), dots: true, dec: 0, endLabel: "Site"}],
+        tipTitle: i => "Week of " + dlabel(x[i]) + (W[i].days < 7 ? " (partial: " + W[i].days + " days)" : ""),
+        tipExtra: i => ["Review page " + fmt(W[i].rv_day) + "/day · site " + fmt(W[i].site_day, 0) + "/day"]});
+    }
+    if (kind === "pos") {
+      const W = A.weekly.filter(w => w.rv_pos != null), x = W.map(w => w.week);
+      lineChart(host, {x, xfmt: dlabel, aria: A.name + " weekly average position", invert: true, tickEvery: Math.ceil(x.length / 7),
+        series: [{label: "Review page", color: "--s1", values: W.map(w => w.rv_pos), dots: true, endLabel: "Review page"},
+                 {label: "Homepage (all queries)", color: "--s2", values: W.map(w => w.hp_pos), dots: true, endLabel: "Homepage"}],
+        tipTitle: i => "Week of " + dlabel(x[i]) + (W[i].days < 7 ? " (partial: " + W[i].days + " days)" : "")});
+    }
+    if (kind === "history") {
+      const ss = HIST["SelectSpecs"], labels = ss.map(w => w[0]);
+      lineChart(host, {x: labels, aria: "History of SelectSpecs review page impressions per day", min: 0, tickEvery: 1,
+        series: [{label: "SelectSpecs review page", color: "--s1", values: ss.map(w => w[1]), dots: true, hollow: i => !!ss[i][3], endLabel: "SelectSpecs"}],
+        tipTitle: i => labels[i], tipExtra: i => [ss[i][2] + " observed days" + (ss[i][3] ? " (interim)" : "")]});
+    }
+  });
+}
+render();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+</script>
+</body>
+</html>
