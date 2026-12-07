@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound Living Monthly Campaign Performance Report — November 2026</title><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 960px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 36px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #6c5ce7; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin: 18px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 8px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 20px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 28px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 8px; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding: 11px 14px; text-align: left; }
+  td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .best { color: #00b894; font-weight: 600; }
+  .worst { color: #d63031; font-weight: 600; }
+  .neutral { color: #636e72; }
+  .stars { color: #fdcb6e; }
+  .delta-up { color: #00b894; font-size: 11px; }
+  .delta-flat { color: #888; font-size: 11px; }
+  .delta-down { color: #d63031; font-size: 11px; }
+
+  .total-row td { background: #f0f0f0 !important; font-weight: 600; }
+
+  .campaign-block { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 16px; overflow: hidden; }
+  .camp-header { background: #1a1a2e; color: #fff; padding: 10px 16px; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .camp-header .badge { background: #6c5ce7; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 400; }
+  .camp-header .badge-gold { background: #fdcb6e; color: #5d4037; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-blue { background: #0984e3; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-red { background: #d63031; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .review-card { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; }
+  .review-card:last-child { border-bottom: none; }
+  .review-card.urgent { background: #fff6f6; border-left: 4px solid #d63031; }
+  .review-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .rating-badge { font-size: 11px; font-weight: 700; border-radius: 4px; padding: 2px 8px; }
+  .r1 { background: #ffeaea; color: #d63031; }
+  .r2 { background: #fff3e0; color: #e17055; }
+  .r3 { background: #fffde0; color: #b8860b; }
+  .r4 { background: #eaf4fb; color: #2980b9; }
+  .r5 { background: #e8f8f5; color: #00b894; }
+  .review-heading { font-weight: 600; color: #1a1a2e; margin-bottom: 5px; font-size: 13px; }
+  .review-text { font-style: italic; color: #555; line-height: 1.6; font-size: 13px; }
+  .review-meta-line { font-size: 11px; color: #888; margin-bottom: 6px; }
+  .tag { display: inline-block; background: #f0f0f0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #555; }
+  .tag-warn { display: inline-block; background: #fff3e0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #e17055; font-weight: 600; }
+  .tag-urgent { display: inline-block; background: #ffeaea; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #d63031; font-weight: 700; }
+  .tag-ok { display: inline-block; background: #e8f8f5; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #00b894; }
+  .name-tag { display: inline-block; background: #6c5ce7; color: #fff; border-radius: 4px; padding: 2px 8px; font-size: 11px; }
+
+  .all-clear { background: #e8f8f5; border: 1.5px solid #00b894; border-radius: 10px; padding: 20px 22px; color: #00b894; font-weight: 600; font-size: 14px; }
+  .success-banner { background: #e8f8f5; border: 2px solid #00b894; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+  .success-banner .sb-title { color: #00b894; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .warning { background: #fff9e6; border: 1.5px solid #fdcb6e; border-radius: 10px; padding: 16px 20px; color: #5d4037; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .alert { background: #fff6f6; border: 2px solid #d63031; border-radius: 10px; padding: 16px 20px; color: #7a1f1f; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .info-box { background: #f0f4ff; border: 1.5px solid #a0b4e8; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #2c3e6e; line-height: 1.6; }
+  .note { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .staff-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .staff-chip { background: #f0edff; color: #6c5ce7; border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; }
+  .staff-chip-role { font-weight: 400; color: #888; font-size: 11px; margin-left: 4px; }
+  .organic-chip { background: #f0f0f0; color: #636e72; border-radius: 20px; padding: 4px 14px; font-size: 12px; }
+
+  .footer { margin-top: 48px; font-size: 11px; color: #aaa; text-align: center; }
+</style></head><body><div class="wrapper">
+<h1>Sound Living &mdash; Monthly Campaign Performance Report</h1>
+<div class="subtitle">Trustpilot review invite analysis &nbsp;&bull;&nbsp; November 1&ndash;30, 2026 vs October 1&ndash;31, 2026 &nbsp;&bull;&nbsp; Generated 2026-12-07</div>
+<nav style="margin:24px 0 32px;padding:16px 20px;background:#f8f9fa;border-radius:8px;border-left:3px solid #6c5ce7;font-size:14px;line-height:2;">
+<strong style="display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#888;">Contents</strong>
+<a href="#s1">1. Executive Summary</a> &nbsp;&bull;&nbsp; <a href="#s2">2. Invitations, Reminders &amp; Reviews</a> &nbsp;&bull;&nbsp; <a href="#s3">3. Email Engagement</a> &nbsp;&bull;&nbsp; <a href="#s4">4. Trustpilot Links Sent</a> &nbsp;&bull;&nbsp; <a href="#s5">5. Review Sources</a> &nbsp;&bull;&nbsp; <a href="#s6">6. Individual Reviews by Source</a> &nbsp;&bull;&nbsp; <a href="#s7">7. Ratings &amp; Review Rate</a> &nbsp;&bull;&nbsp; <a href="#s8">8. Customer Feedback &amp; Negative Reviews</a> &nbsp;&bull;&nbsp; <a href="#s9">9. Key Insights &amp; Recommendations</a> &nbsp;&bull;&nbsp; <a href="#s10">10. Definitions &amp; Data Notes</a></nav>
+
+<h2 id="s1">1. Executive Summary</h2>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Invites Sent</div><div class="value">553</div><div class="sub"><span class="delta-up">up 12.4%</span> vs October (492)</div></div>
+  <div class="kpi"><div class="label">Trustpilot Reviews</div><div class="value">17</div><div class="sub"><span class="delta-up">up from 14</span>; 10 Basic Link + 7 organic</div></div>
+  <div class="kpi"><div class="label">Review Rate</div><div class="value">3.07%</div><div class="sub">17 reviews / 553 invites; <span class="delta-up">up 0.22 pts</span> from 2.85%</div></div>
+  <div class="kpi"><div class="label">Average Rating</div><div class="value">4.24★</div><div class="sub"><span class="delta-up">up 0.10★</span> from 4.14★; 3 reviews at 1&ndash;3★</div></div>
+</div>
+<p class="note">Review Rate = all Trustpilot reviews received in the month &divide; orders invited in the month. Reviews are counted by the day they were written (UTC).</p>
+
+<h3>November vs October</h3>
+<table>
+<tr><th>Metric</th><th>October</th><th>November</th><th>Change</th></tr>
+<tr><td>Invites sent (one per order)</td><td>492</td><td>553</td><td class="best">+12.4%</td></tr>
+<tr><td>Reminder emails sent</td><td>928</td><td>969</td><td>+4.4%</td></tr>
+<tr><td>All review-request emails</td><td>1,420</td><td>1,522</td><td>+7.2%</td></tr>
+<tr><td>Trustpilot reviews received</td><td>14</td><td>17</td><td class="best">+3</td></tr>
+<tr><td>&nbsp;&nbsp;via personalised Trustpilot invitation</td><td>0</td><td>0</td><td class="neutral">&mdash;</td></tr>
+<tr><td>&nbsp;&nbsp;via Basic Link</td><td>9</td><td>10</td><td>+1</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;of which from a Sound Living email</td><td>8</td><td>5</td><td class="worst">&minus;3</td></tr>
+<tr><td>&nbsp;&nbsp;direct organic</td><td>5</td><td>7</td><td>+2</td></tr>
+<tr><td>&nbsp;&nbsp;unknown source</td><td>0</td><td>0</td><td class="neutral">&mdash;</td></tr>
+<tr><td>Review Rate (all reviews &divide; invites)</td><td>2.85%</td><td>3.07%</td><td class="best">+0.22 pts</td></tr>
+<tr><td>Email-linked review rate (reviews from a Sound Living email &divide; invites)</td><td>1.63%</td><td>0.90%</td><td class="worst">&minus;0.73 pts</td></tr>
+<tr><td>Average rating</td><td>4.14★</td><td>4.24★</td><td class="best">+0.10★</td></tr>
+<tr><td>Reviews rated 1&ndash;2★</td><td>3</td><td>2</td><td class="best">&minus;1</td></tr>
+<tr><td>Email open rate&sup1;</td><td>n/a</td><td>53.0%</td><td class="neutral">&mdash;</td></tr>
+<tr><td>Email click rate&sup1;</td><td>n/a</td><td>1.65%</td><td class="neutral">&mdash;</td></tr>
+</table>
+<p class="note">&sup1; Email engagement is available for November 8&ndash;30 only. The email platform keeps about 30 days of engagement history, so October can no longer be retrieved.</p>
+
+<p><strong>What changed.</strong> Invitations rose 12.4% to 553 and Trustpilot reviews rose from 14 to 17, so the Review Rate edged up from 2.85% to 3.07%. The growth came from organic reviews (5 to 7) and a steady Basic Link count (9 to 10). Fewer Basic Link reviews could be traced to a Sound Living email in November (5, down from 8): five November Basic Link reviews give neither an order number nor a uniquely matching name, so we cannot tell which email or other channel they came from.</p>
+<p><strong>Ratings.</strong> The average rose to 4.24★ (October 4.14★). Eleven of 17 November reviews were 5★. The two 1★ reviews in November were both organic, written directly on Trustpilot. The three 1&ndash;2★ reviews in October included two from customers who had just received the second (brand) reminder.</p>
+<p><strong>Trustpilot links.</strong> Every review-request email in both months linked to Sound Living&rsquo;s public Trustpilot review page (the Basic Link). No personalised Trustpilot invitation links were sent, so no review in either month came from one.</p>
+
+<h2 id="s2">2. Invitations, Reminders &amp; Reviews</h2>
+<p>All emails in October and November were sent by the <strong>recent-delivery-on-time</strong> campaign, shortly after each order&rsquo;s scheduled dispatch, with a first reminder 7 days after the invite and a second, brand-designed reminder 30 days after the first. The <strong>history-delivered-orders</strong> campaign sent nothing in either month.</p>
+<table>
+<tr><th>Email step</th><th>October</th><th>November</th><th>Change</th></tr>
+<tr><td>Invite (Trustpilot-styled)</td><td>492</td><td>553</td><td>+12.4%</td></tr>
+<tr><td>Reminder 1 (Trustpilot-styled, +7 days)</td><td>526</td><td>446</td><td>&minus;15.2%</td></tr>
+<tr><td>Reminder 2 (Sound Living brand design, +30 days after Reminder 1)&sup2;</td><td>402</td><td>523</td><td>+30.1%</td></tr>
+<tr class="total-row"><td>All emails</td><td>1,420</td><td>1,522</td><td>+7.2%</td></tr>
+<tr><td>Unique orders emailed</td><td>1,017</td><td>1,161</td><td>+14.2%</td></tr>
+<tr><td>Unique recipients (email addresses)</td><td>1,015</td><td>1,161</td><td>+14.4%</td></tr>
+</table>
+<p class="note">&sup2; The second reminder started on October 22, so October includes only 10 days of it (402 emails, 239 of them in its first week as customers already past that point caught up). Each order received each step at most once; no order got a repeat of the same email in either month. One person can hold more than one order.</p>
+<h3>Weekly sends</h3>
+<table>
+<tr><th>Week (Mon&ndash;Sun)</th><th>Invites</th><th>Reminder 1</th><th>Reminder 2</th></tr>
+<tr><td>Oct 5&ndash;11</td><td>135</td><td>134</td><td>0</td></tr>
+<tr><td>Oct 12&ndash;18</td><td>126</td><td>135</td><td>0</td></tr>
+<tr><td>Oct 19&ndash;25</td><td>68</td><td>125</td><td>239</td></tr>
+<tr><td>Oct 26 &ndash; Nov 1</td><td>102</td><td>66</td><td>163</td></tr>
+<tr><td>Nov 2&ndash;8</td><td>80</td><td>101</td><td>124</td></tr>
+<tr><td>Nov 9&ndash;15</td><td>125</td><td>79</td><td>151</td></tr>
+<tr><td>Nov 16&ndash;22</td><td>118</td><td>124</td><td>119</td></tr>
+<tr><td>Nov 23&ndash;29</td><td>115</td><td>117</td><td>129</td></tr>
+</table>
+<p class="note">Emails were sent on every day of both months. Invite volume follows dispatched orders; the dip in the weeks of October 19 and November 2 carries through to Reminder 1 a week later.</p>
+
+<h2 id="s3">3. Email Engagement (November 8&ndash;30)</h2>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Tracked Sends</div><div class="value">1,152</div><div class="sub">invites + reminders, Nov 8&ndash;30</div></div>
+  <div class="kpi"><div class="label">Open Rate</div><div class="value">53.0%</div><div class="sub">611 unique opens</div></div>
+  <div class="kpi"><div class="label">Click Rate</div><div class="value">1.65%</div><div class="sub">19 unique clicks</div></div>
+  <div class="kpi"><div class="label">Unsubscribes</div><div class="value">34</div><div class="sub">2.95% of tracked sends</div></div>
+</div>
+<table>
+<tr><th>Email step</th><th>Tracked sends</th><th>Open rate</th><th>Click rate</th><th>Unsubscribes</th><th>Unsub. rate</th></tr>
+<tr><td>Invite</td><td>447</td><td>46.3%</td><td>2.01%</td><td>14</td><td>3.1%</td></tr>
+<tr><td>Reminder 1</td><td>331</td><td>59.8%</td><td>1.51%</td><td>5</td><td>1.5%</td></tr>
+<tr><td>Reminder 2 (brand design)</td><td>374</td><td>55.1%</td><td>1.34%</td><td>15</td><td>4.0%</td></tr>
+<tr class="total-row"><td>Total</td><td>1,152</td><td>53.0%</td><td>1.65%</td><td>34</td><td>2.95%</td></tr>
+</table>
+<p class="note">October engagement is not available (see Section 1). The tracked sends cover most of the 1,236 emails recorded for November 8&ndash;30. Click data is available in aggregate only, and individual clicks could not be matched to reviews. They understate visits to Trustpilot: some customers who reviewed shortly after an email have no recorded click.</p>
+<p><strong>Unsubscribes stand out.</strong> About 1 in 34 tracked emails led to an unsubscribe, and the brand reminder had the highest rate (4.0%). Because October cannot be compared, this is a baseline to track rather than a change.</p>
+
+<h2 id="s4">4. Trustpilot Links Sent</h2>
+<table>
+<tr><th>Email step</th><th>Review button link (October and November)</th><th>Type</th></tr>
+<tr><td>Invite</td><td><code>dk.trustpilot.com/evaluate/soundliving.dk</code></td><td>Basic Link</td></tr>
+<tr><td>Reminder 1</td><td><code>dk.trustpilot.com/evaluate/soundliving.dk</code></td><td>Basic Link</td></tr>
+<tr><td>Reminder 2</td><td><code>dk.trustpilot.com/evaluate/soundliving.dk</code></td><td>Basic Link</td></tr>
+</table>
+<p>This is the link recorded on every one of the 2,942 emails sent in October and November. It opens Sound Living&rsquo;s public &ldquo;write a review&rdquo; page, which is the same for every customer, so Trustpilot does not know which order or email the reviewer came from. A <strong>personalised Trustpilot invitation</strong> link is unique to each order: Trustpilot then knows the order and shows the review as invited.</p>
+<div class="info-box">For context: until June 2, 2026, Sound Living&rsquo;s emails used personalised Trustpilot invitation links, which brought in 13&ndash;28 reviews a month from February to May. Since June 2 all emails have used the Basic Link, and no review has come from a personalised invitation since May 27.</div>
+
+<h2 id="s5">5. Review Sources</h2>
+<p>On the public Trustpilot page, reviews from the Basic Link and reviews written directly on Trustpilot look the same: neither has an &ldquo;Invited&rdquo; label. Trustpilot&rsquo;s review data, however, records how the reviewer arrived, and it recorded that for every review in both months. So no review falls under Unknown. For Basic Link reviews we then checked whether a Sound Living email came just before the review, using the order number the reviewer entered and the send records.</p>
+<table>
+<tr><th>Source</th><th>October</th><th>Avg</th><th>November</th><th>Avg</th></tr>
+<tr><td>Personalised Trustpilot invitation</td><td>0</td><td>&mdash;</td><td>0</td><td>&mdash;</td></tr>
+<tr><td>Basic Link</td><td>9</td><td>4.11★</td><td>10</td><td>4.50★</td></tr>
+<tr><td>&nbsp;&nbsp;from a Sound Living email: order number matches</td><td>6</td><td>3.83★</td><td>4</td><td>4.75★</td></tr>
+<tr><td>&nbsp;&nbsp;likely from a Sound Living email: name and timing match</td><td>2</td><td>4.50★</td><td>1</td><td>3.00★</td></tr>
+<tr><td>&nbsp;&nbsp;email not identified (Basic Link used, channel unknown)</td><td>1</td><td>5.00★</td><td>5</td><td>4.60★</td></tr>
+<tr><td>Direct organic</td><td>5</td><td>4.20★</td><td>7</td><td>3.86★</td></tr>
+<tr><td>Unknown</td><td>0</td><td>&mdash;</td><td>0</td><td>&mdash;</td></tr>
+<tr class="total-row"><td>Total</td><td>14</td><td>4.14★</td><td>17</td><td>4.24★</td></tr>
+</table>
+<p class="note"><strong>Order number matches:</strong> the reviewer gave an order number (in Trustpilot&rsquo;s reference field or the review text) that Sound Living had emailed before the review, usually within hours. <strong>Likely (name and timing match):</strong> no order number, but the reviewer&rsquo;s name matches exactly one email recipient who was emailed 2&ndash;3.5 hours before the review. <strong>Email not identified:</strong> the review came through the Basic Link, but there is no order number and no single matching recipient. The customer may have used a Sound Living email, or the same link elsewhere. Basic Link reviews never carry the reviewer&rsquo;s email address, so the rest cannot be matched.</p>
+<h3>Which email preceded the email-linked reviews</h3>
+<table>
+<tr><th>Email step</th><th>October</th><th>November</th></tr>
+<tr><td>Invite</td><td>5</td><td>3</td></tr>
+<tr><td>Reminder 1</td><td>0</td><td>1</td></tr>
+<tr><td>Reminder 2 (brand design)</td><td>3</td><td>1</td></tr>
+<tr class="total-row"><td>Total</td><td>8</td><td>5</td></tr>
+</table>
+<p class="note">Most email-linked reviews were written within a few hours of the email (median about 3 hours). Two direct organic reviewers had also been emailed earlier (5 hours and about two months before), but they went to Trustpilot without using the link, so they stay organic.</p>
+
+<h2 id="s6">6. Individual Reviews by Source</h2>
+<p>All 31 Trustpilot reviews written in October and November, with the evidence for each source.</p>
+<h3>October (14 reviews)</h3>
+<table>
+<tr><th>Date</th><th>Reviewer</th><th>Rating</th><th>Trustpilot source</th><th>Our classification</th><th>Evidence</th></tr>
+<tr><td>Oct 6</td><td>Renè Brandt</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: likely from a Sound Living email (name and timing)</span></td><td style="font-size:12px;color:#555">Invitation to the only recipient with this name 2.6 hours before the review</td></tr>
+<tr><td>Oct 7</td><td>Trine-Lise Flannum-Larsen</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no matching recipient</td></tr>
+<tr><td>Oct 10</td><td>Vibeke Foss Hansen</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Went to Trustpilot directly. A reminder to a customer with this name was sent 5 hours earlier, so the email may have prompted it</td></tr>
+<tr><td>Oct 10</td><td>Alice</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No matching recipient</td></tr>
+<tr><td>Oct 11</td><td>Anette</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 65861 quoted in the review text; invitation for that order 24 hours earlier</td></tr>
+<tr><td>Oct 20</td><td>Henriette Reitz</td><td><span class="rating-badge r4">4★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No matching recipient</td></tr>
+<tr><td>Oct 20</td><td>Oliver Bellinger Krustrup</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No matching recipient</td></tr>
+<tr><td>Oct 21</td><td>Anja Rützou</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 66105; invitation 19 hours earlier</td></tr>
+<tr><td>Oct 21</td><td>Charlotte</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 66125; invitation 2.3 hours earlier</td></tr>
+<tr><td>Oct 21</td><td>Dennis Rasmussen</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 66114; invitation 3.6 hours earlier</td></tr>
+<tr><td>Oct 22</td><td>Trine Pedersen</td><td><span class="rating-badge r2">2★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 65083; second (brand) reminder 2.6 hours earlier</td></tr>
+<tr><td>Oct 22</td><td>Aja</td><td><span class="rating-badge r1">1★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 65100; second (brand) reminder 6 hours earlier</td></tr>
+<tr><td>Oct 26</td><td>Louise</td><td><span class="rating-badge r2">2★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Order 14027 (bought in 2023) was never emailed</td></tr>
+<tr><td>Oct 27</td><td>Kristina Jensen</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: likely from a Sound Living email (name and timing)</span></td><td style="font-size:12px;color:#555">Second (brand) reminder to the only recipient with this name 3.4 hours earlier</td></tr>
+</table>
+<h3>November (17 reviews)</h3>
+<table>
+<tr><th>Date</th><th>Reviewer</th><th>Rating</th><th>Trustpilot source</th><th>Our classification</th><th>Evidence</th></tr>
+<tr><td>Nov 2</td><td>Ole Hansen</td><td><span class="rating-badge r3">3★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: likely from a Sound Living email (name and timing)</span></td><td style="font-size:12px;color:#555">Second (brand) reminder to the only recipient with this name 2.1 hours earlier</td></tr>
+<tr><td>Nov 2</td><td>Line</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no matching recipient</td></tr>
+<tr><td>Nov 3</td><td>Eva Vedel</td><td><span class="rating-badge r1">1★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Went to Trustpilot directly. A customer with this name was last emailed in August</td></tr>
+<tr><td>Nov 5</td><td>Bettina Norge</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 66161; first reminder 2.7 hours earlier</td></tr>
+<tr><td>Nov 5</td><td>Sarah Thorvøe</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no matching recipient</td></tr>
+<tr><td>Nov 5</td><td>Gitte Hansen</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">Four different recipients share this name and the latest email was 9 days earlier, so it can&#x27;t be matched to one email</td></tr>
+<tr><td>Nov 8</td><td>Thomas BH</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no matching recipient</td></tr>
+<tr><td>Nov 8</td><td>Laura</td><td><span class="rating-badge r1">1★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Order 49486 was never emailed</td></tr>
+<tr><td>Nov 11</td><td>Christina Jakobsen</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 66435; invitation 3.9 days earlier</td></tr>
+<tr><td>Nov 11</td><td>Emil Sidelmann Larsen</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No matching recipient</td></tr>
+<tr><td>Nov 13</td><td>Vibeke</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number; first name only</td></tr>
+<tr><td>Nov 14</td><td>CB</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 66685; invitation 5.3 hours earlier</td></tr>
+<tr><td>Nov 15</td><td>Ivalu Binzer</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Order 66882 was never emailed (the customer&#x27;s only emails were in February, about another order)</td></tr>
+<tr><td>Nov 16</td><td>MT</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No matching recipient</td></tr>
+<tr><td>Nov 23</td><td>Philip J.</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No matching recipient</td></tr>
+<tr><td>Nov 23</td><td>David Bentzon</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No matching recipient</td></tr>
+<tr><td>Nov 30</td><td>Henric Andersen</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Sound Living email (order number)</span></td><td style="font-size:12px;color:#555">Order 67275; invitation 2.0 hours earlier</td></tr>
+</table>
+<p class="note">Reviewer names are the display names shown on Trustpilot. Order numbers are those the reviewers entered. Times are UTC.</p>
+
+<h2 id="s7">7. Ratings &amp; Review Rate</h2>
+<table>
+<tr><th>Rating</th><th>October</th><th>Share</th><th>November</th><th>Share</th></tr>
+<tr><td>5★</td><td>9</td><td>64.3%</td><td>11</td><td>64.7%</td></tr>
+<tr><td>4★</td><td>2</td><td>14.3%</td><td>3</td><td>17.6%</td></tr>
+<tr><td>3★</td><td>0</td><td>0.0%</td><td>1</td><td>5.9%</td></tr>
+<tr><td>2★</td><td>2</td><td>14.3%</td><td>0</td><td>0.0%</td></tr>
+<tr><td>1★</td><td>1</td><td>7.1%</td><td>2</td><td>11.8%</td></tr>
+<tr class="total-row"><td>Total / average</td><td>14</td><td>4.14★</td><td>17</td><td>4.24★</td></tr>
+</table>
+<table>
+<tr><th>Review rate</th><th>October</th><th>November</th></tr>
+<tr><td>All Trustpilot reviews &divide; invites</td><td>14 / 492 = 2.85%</td><td>17 / 553 = 3.07%</td></tr>
+<tr><td>Basic Link reviews &divide; invites</td><td>9 / 492 = 1.83%</td><td>10 / 553 = 1.81%</td></tr>
+<tr><td>Email-linked reviews &divide; invites</td><td>8 / 492 = 1.63%</td><td>5 / 553 = 0.90%</td></tr>
+</table>
+<p class="note">These are calendar-month ratios, not conversion rates: a review in one month can follow an invite from an earlier month (for example, the two October 22 reviews followed September orders). Volumes are small, so one or two reviews move the rates noticeably.</p>
+
+<h2 id="s8">8. Customer Feedback &amp; Negative Reviews</h2>
+<h3>What customers praised</h3>
+<p>Fast delivery (8 reviews); sound quality or value for money (for example Renè Brandt, Gitte Hansen, Christina Jakobsen, Philip J., David Bentzon, Oliver Bellinger Krustrup); and helpful customer service, especially quick replacements of faulty earbuds or speakers (Anette, Alice, CB, Ivalu Binzer, Charlotte).</p>
+<h3>Reviews rated 1&ndash;3★</h3>
+<div class="campaign-block">
+<div class="camp-header">October <span class="badge">3 reviews</span></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r2">2★</span><span class="tag">Basic Link, after Reminder 2</span><span class="tag">Oct 22 &middot; Trine Pedersen</span></div>
+<div class="review-heading">God pasform &ndash; men konstant forbindelsesproblemer</div><div class="review-text">Earbuds 2.0 fit well but keep losing connection; by the time she started using them the satisfaction guarantee had expired.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r1">1★</span><span class="tag">Basic Link, after Reminder 2</span><span class="tag">Oct 22 &middot; Aja</span></div>
+<div class="review-heading">Taber batteri hurtigt</div><div class="review-text">Battery drains quickly, poor microphone, connection drops.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r2">2★</span><span class="tag-warn">Direct organic</span><span class="tag">Oct 26 &middot; Louise</span></div>
+<div class="review-heading">Earbuds &ndash; manglende opladning</div><div class="review-text">Earbuds bought in 2023 have had worsening charging problems; she says it is not a warranty claim but feedback on durability.</div></div>
+</div>
+<div class="campaign-block">
+<div class="camp-header">November <span class="badge">3 reviews</span> <span class="badge-red">1 urgent</span></div>
+<div class="review-card urgent"><div class="review-meta"><span class="rating-badge r1">1★</span><span class="tag-warn">Direct organic</span><span class="tag-urgent">Billing &mdash; follow up</span><span class="tag">Nov 3 &middot; Eva Vedel</span></div>
+<div class="review-heading">Soundliving har trukket mig fire gange&hellip;</div><div class="review-text">Charged four times for one purchase; says that after more than two months and 10 contacts the extra charges have not been refunded and she has had no status update.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r1">1★</span><span class="tag-warn">Direct organic</span><span class="tag">Nov 8 &middot; Laura</span></div>
+<div class="review-heading">Dårlig kvalitet og dårlig kundeservice</div><div class="review-text">Running earbuds bought after an influencer recommendation: the first pair did not work, and the second and third pairs stopped charging after a couple of months.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r3">3★</span><span class="tag">Basic Link, after Reminder 2</span><span class="tag">Nov 2 &middot; Ole Hansen</span></div>
+<div class="review-heading">Når man snakker i telefon med dem på&hellip;</div><div class="review-text">People struggle to hear him on phone calls.</div></div>
+</div>
+<h3>Themes (1&ndash;4★ reviews with a concern)</h3>
+<table>
+<tr><th>Theme</th><th>Reviews</th><th>Examples</th></tr>
+<tr><td>Microphone / call quality</td><td>4</td><td>Aja (1★), Ole Hansen (3★), Sarah Thorvøe (4★), Vibeke (4★)</td></tr>
+<tr><td>Charging, battery or connection failures</td><td>3</td><td>Trine Pedersen (2★), Louise (2★), Laura (1★); Aja also mentions battery</td></tr>
+<tr><td>Product not as expected</td><td>2</td><td>Henriette Reitz (4★: ANC does not reduce noise), Bettina Norge (4★: sound and comfort)</td></tr>
+<tr><td>Billing / refund handling</td><td>1</td><td>Eva Vedel (1★)</td></tr>
+</table>
+<p class="note">Themes overlap; one review can raise more than one concern.</p>
+
+<h2 id="s9">9. Key Insights &amp; Recommendations</h2>
+<ol style="margin-left:20px;line-height:1.7;color:#4a4a4a">
+<li><strong>Reviews and rating up slightly; invites up 12%.</strong> 17 reviews (from 14) at 4.24★ (from 4.14★). With one link for all customers and small volumes, month-to-month changes of two or three reviews are within normal variation.</li>
+<li><strong>No personalised Trustpilot invitations were sent.</strong> All 2,942 emails used the Basic Link. Reviews through it are not labelled as invited, and Trustpilot cannot tie them to an order, so only reviewers who type in their order number (10 of 19) can be matched with certainty. Consider moving the emails back to personalised invitation links. They brought in 13&ndash;28 reviews a month from February to May, and every review would be linked to its order.</li>
+<li><strong>Ask for the order number.</strong> Until links are personalised, the order-number prompt in the emails is what makes Basic Link reviews traceable. Keeping it prominent in all three emails raises the share that can be measured.</li>
+<li><strong>Follow up Eva Vedel&rsquo;s billing complaint (1★, November 3).</strong> It describes repeated charges and 10 unanswered contacts, and it is public.</li>
+<li><strong>Microphone and call quality is the most frequent product concern</strong> (4 reviews, including two otherwise positive 4★). Charging and battery failures on earbuds follow (3 reviews). Pass both to the product team.</li>
+<li><strong>Watch the unsubscribe rate.</strong> 2.95% of tracked November emails led to an unsubscribe, 4.0% on the brand reminder. With three emails per order, check whether the third email adds reviews in proportion: it was followed by 3 email-linked reviews in October and 1 in November.</li>
+</ol>
+
+<h2 id="s10">10. Definitions &amp; Data Notes</h2>
+<ul style="margin-left:20px;line-height:1.7;color:#4a4a4a;font-size:13px">
+<li><strong>Periods:</strong> calendar months, October 1&ndash;31 and November 1&ndash;30, 2026, UTC. Reviews are dated by when they were written on Trustpilot.</li>
+<li><strong>Invites:</strong> first review-request emails; each order is invited once. <strong>Reminders:</strong> follow-up emails to the same order. Email counts are emails, not people.</li>
+<li><strong>Review Rate:</strong> all Trustpilot reviews received in the month &divide; orders invited in the month. <strong>Email-linked review rate:</strong> reviews traced to a Sound Living email &divide; orders invited in the month.</li>
+<li><strong>Review sources:</strong> <em>Personalised Trustpilot invitation</em> = review through a unique invitation link for one order. <em>Basic Link</em> = review through the public review page link, which is the one used in the emails. <em>Direct organic</em> = reviewer went to Trustpilot without any link. <em>Unknown</em> = Trustpilot&rsquo;s data does not say how the reviewer arrived (none this period). The public page shows both Basic Link and organic reviews as unprompted; the split above comes from Trustpilot&rsquo;s review data.</li>
+<li><strong>Email engagement:</strong> available for November 8&ndash;30 only; opens and clicks are unique per email.</li>
+<li>All 31 reviews count towards the TrustScore. Data covers reviews received up to December 6, 2026.</li>
+</ul>
+
+<div class="footer">Sound Living monthly campaign report &mdash; November 2026 vs October 2026 &mdash; Generated 2026-12-07</div>
+</div></body></html>
