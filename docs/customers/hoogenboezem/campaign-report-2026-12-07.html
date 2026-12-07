@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoogenboezem Monthly Campaign Performance Report — November 2026</title><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 960px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 36px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #6c5ce7; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin: 18px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 8px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 20px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 28px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 8px; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding: 11px 14px; text-align: left; }
+  td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .best { color: #00b894; font-weight: 600; }
+  .worst { color: #d63031; font-weight: 600; }
+  .neutral { color: #636e72; }
+  .stars { color: #fdcb6e; }
+  .delta-up { color: #00b894; font-size: 11px; }
+  .delta-flat { color: #888; font-size: 11px; }
+  .delta-down { color: #d63031; font-size: 11px; }
+
+  .total-row td { background: #f0f0f0 !important; font-weight: 600; }
+
+  .campaign-block { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 16px; overflow: hidden; }
+  .camp-header { background: #1a1a2e; color: #fff; padding: 10px 16px; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .camp-header .badge { background: #6c5ce7; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 400; }
+  .camp-header .badge-gold { background: #fdcb6e; color: #5d4037; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-blue { background: #0984e3; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-red { background: #d63031; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .review-card { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; }
+  .review-card:last-child { border-bottom: none; }
+  .review-card.urgent { background: #fff6f6; border-left: 4px solid #d63031; }
+  .review-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .rating-badge { font-size: 11px; font-weight: 700; border-radius: 4px; padding: 2px 8px; }
+  .r1 { background: #ffeaea; color: #d63031; }
+  .r2 { background: #fff3e0; color: #e17055; }
+  .r3 { background: #fffde0; color: #b8860b; }
+  .r4 { background: #eaf4fb; color: #2980b9; }
+  .r5 { background: #e8f8f5; color: #00b894; }
+  .review-heading { font-weight: 600; color: #1a1a2e; margin-bottom: 5px; font-size: 13px; }
+  .review-text { font-style: italic; color: #555; line-height: 1.6; font-size: 13px; }
+  .review-meta-line { font-size: 11px; color: #888; margin-bottom: 6px; }
+  .tag { display: inline-block; background: #f0f0f0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #555; }
+  .tag-warn { display: inline-block; background: #fff3e0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #e17055; font-weight: 600; }
+  .tag-urgent { display: inline-block; background: #ffeaea; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #d63031; font-weight: 700; }
+  .tag-ok { display: inline-block; background: #e8f8f5; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #00b894; }
+  .name-tag { display: inline-block; background: #6c5ce7; color: #fff; border-radius: 4px; padding: 2px 8px; font-size: 11px; }
+
+  .all-clear { background: #e8f8f5; border: 1.5px solid #00b894; border-radius: 10px; padding: 20px 22px; color: #00b894; font-weight: 600; font-size: 14px; }
+  .success-banner { background: #e8f8f5; border: 2px solid #00b894; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+  .success-banner .sb-title { color: #00b894; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .warning { background: #fff9e6; border: 1.5px solid #fdcb6e; border-radius: 10px; padding: 16px 20px; color: #5d4037; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .alert { background: #fff6f6; border: 2px solid #d63031; border-radius: 10px; padding: 16px 20px; color: #7a1f1f; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .info-box { background: #f0f4ff; border: 1.5px solid #a0b4e8; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #2c3e6e; line-height: 1.6; }
+  .note { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .staff-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .staff-chip { background: #f0edff; color: #6c5ce7; border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; }
+  .staff-chip-role { font-weight: 400; color: #888; font-size: 11px; margin-left: 4px; }
+  .organic-chip { background: #f0f0f0; color: #636e72; border-radius: 20px; padding: 4px 14px; font-size: 12px; }
+
+  .footer { margin-top: 48px; font-size: 11px; color: #aaa; text-align: center; }
+</style></head><body><div class="wrapper">
+<h1>Hoogenboezem &mdash; Monthly Campaign Performance Report</h1>
+<div class="subtitle">Review invite analysis &nbsp;&bull;&nbsp; November 1&ndash;30, 2026 vs October 1&ndash;31, 2026 &nbsp;&bull;&nbsp; Generated 2026-12-07</div>
+<nav style="margin:24px 0 32px;padding:16px 20px;background:#f8f9fa;border-radius:8px;border-left:3px solid #6c5ce7;font-size:14px;line-height:2;">
+<strong style="display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#888;">Contents</strong>
+<a href="#s1">1. Executive Summary</a> &nbsp;&bull;&nbsp; <a href="#s2">2. Trustpilot Invitations &amp; Reminders</a> &nbsp;&bull;&nbsp; <a href="#s3">3. Email Engagement</a> &nbsp;&bull;&nbsp; <a href="#s4">4. Trustpilot Links Sent</a> &nbsp;&bull;&nbsp; <a href="#s5">5. Trustpilot Review Sources</a> &nbsp;&bull;&nbsp; <a href="#s6">6. Individual Reviews by Source</a> &nbsp;&bull;&nbsp; <a href="#s7">7. Ratings &amp; Review Rate</a> &nbsp;&bull;&nbsp; <a href="#s8">8. Google Review Campaigns</a> &nbsp;&bull;&nbsp; <a href="#s9">9. Customer Feedback &amp; Negative Reviews</a> &nbsp;&bull;&nbsp; <a href="#s10">10. Key Insights &amp; Recommendations</a> &nbsp;&bull;&nbsp; <a href="#s11">11. Definitions &amp; Data Notes</a></nav>
+
+<h2 id="s1">1. Executive Summary</h2>
+<p>This report focuses on the Trustpilot campaign (invite-tp). The Google review campaigns were also active in both months and are reported separately in Section 8.</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Trustpilot Invites</div><div class="value">124</div><div class="sub"><span class="delta-down">down 16.8%</span> vs October (149)</div></div>
+  <div class="kpi"><div class="label">Trustpilot Reviews</div><div class="value">16</div><div class="sub"><span class="delta-up">up from 15</span>; 15 Basic Link + 1 Domain Link</div></div>
+  <div class="kpi"><div class="label">Review Rate</div><div class="value">12.90%</div><div class="sub">16 reviews / 124 invites; <span class="delta-up">up 2.83 pts</span> from 10.07%</div></div>
+  <div class="kpi"><div class="label">Average Rating</div><div class="value">4.19★</div><div class="sub"><span class="delta-down">down 0.14★</span> from 4.33★; 3 reviews at 1&ndash;3★</div></div>
+</div>
+<p class="note">Review Rate = all Trustpilot reviews received in the month &divide; orders invited by the Trustpilot campaign in the month. Reviews are counted by the day they were written (UTC).</p>
+
+<h3>November vs October (Trustpilot)</h3>
+<table>
+<tr><th>Metric</th><th>October</th><th>November</th><th>Change</th></tr>
+<tr><td>Invites sent (one per order)</td><td>149</td><td>124</td><td class="worst">&minus;16.8%</td></tr>
+<tr><td>Reminders sent</td><td>139</td><td>131</td><td>&minus;5.8%</td></tr>
+<tr><td>All Trustpilot review-request emails</td><td>288</td><td>255</td><td>&minus;11.5%</td></tr>
+<tr><td>Trustpilot reviews received</td><td>15</td><td>16</td><td class="best">+1</td></tr>
+<tr><td>&nbsp;&nbsp;via personalised Trustpilot invitation</td><td>0</td><td>0</td><td class="neutral">&mdash;</td></tr>
+<tr><td>&nbsp;&nbsp;via Basic Link</td><td>8</td><td>15</td><td class="best">+7</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;of which from a Trustpilot email (including likely matches)</td><td>6</td><td>8</td><td class="best">+2</td></tr>
+<tr><td>&nbsp;&nbsp;direct organic</td><td>6</td><td>0</td><td>&minus;6</td></tr>
+<tr><td>&nbsp;&nbsp;via Domain Link</td><td>1</td><td>1</td><td class="neutral">&mdash;</td></tr>
+<tr><td>&nbsp;&nbsp;unknown source</td><td>0</td><td>0</td><td class="neutral">&mdash;</td></tr>
+<tr><td>Review Rate (all reviews &divide; invites)</td><td>10.07%</td><td>12.90%</td><td class="best">+2.83 pts</td></tr>
+<tr><td>Email-linked review rate (reviews from a Trustpilot email &divide; invites)</td><td>4.03%</td><td>6.45%</td><td class="best">+2.42 pts</td></tr>
+<tr><td>Average rating</td><td>4.33★</td><td>4.19★</td><td class="worst">&minus;0.14★</td></tr>
+<tr><td>Reviews rated 1&ndash;2★</td><td>1</td><td>2</td><td class="worst">+1</td></tr>
+<tr><td>Email open rate&sup1;</td><td>n/a</td><td>52.3%</td><td class="neutral">&mdash;</td></tr>
+<tr><td>Email click rate&sup1;</td><td>n/a</td><td>15.9%</td><td class="neutral">&mdash;</td></tr>
+</table>
+<p class="note">&sup1; Email engagement is available for November 10&ndash;30 only. The email platform keeps about 30 days of engagement history, so October can no longer be retrieved.</p>
+
+<p><strong>What changed.</strong> The Trustpilot campaign sent fewer invites (124, down from 149), yet reviews held steady at 16 (October 15), so the Review Rate rose from 10.07% to 12.90%. Basic Link reviews nearly doubled (8 to 15) and more of them could be traced to a Trustpilot email (8, up from 6), while direct organic reviews fell from 6 to none. Volumes are small, so a few reviews move these rates noticeably.</p>
+<p><strong>Ratings.</strong> The average eased to 4.19★ (October 4.33★); 9 of 16 November reviews were 5★. The three November reviews at 1&ndash;3★ all came through the email link and concern delivery and service: an order not yet delivered, a refund disagreement and a long delivery time (Section 9).</p>
+<div class="info-box"><strong>Notes on the reporting period.</strong> Since May 2026, orders from the five Hoogenboezem stores (Barendrecht, Breda, Den Bosch, Den Haag and Rotterdam) have been deliberately excluded from the Trustpilot invitation, so Trustpilot invites in both months went to Profijt Meubel, Henders &amp; Hazel and Baenks orders. Both October and November used the Trustpilot Basic Link in every Trustpilot email (Section 4).</div>
+
+<h2 id="s2">2. Trustpilot Invitations &amp; Reminders</h2>
+<p>The Trustpilot campaign sends an invitation and one reminder per order. Emails go out in batches on a few days each month (October: 8 send days; November: 10). Since September 29 it has run a 50/50 split test between the original Hoogenboezem email and a Trustpilot-styled email, for both the invitation and the reminder.</p>
+<table>
+<tr><th>Email</th><th>October</th><th>November</th><th>Change</th></tr>
+<tr><td>Invite &mdash; original design</td><td>90</td><td>57</td><td>&minus;36.7%</td></tr>
+<tr><td>Invite &mdash; Trustpilot-styled design</td><td>59</td><td>67</td><td>+13.6%</td></tr>
+<tr><td>Reminder &mdash; original design</td><td>66</td><td>57</td><td>&minus;13.6%</td></tr>
+<tr><td>Reminder &mdash; Trustpilot-styled design</td><td>73</td><td>74</td><td>+1.4%</td></tr>
+<tr class="total-row"><td>All Trustpilot emails</td><td>288</td><td>255</td><td>&minus;11.5%</td></tr>
+<tr><td>Unique orders emailed</td><td>184</td><td>168</td><td>&minus;8.7%</td></tr>
+<tr><td>Unique recipients (email addresses)</td><td>184</td><td>168</td><td>&minus;8.7%</td></tr>
+</table>
+<p class="note">Each order received each email at most once. A reminder can follow an invite from the previous month, so the invite and reminder columns do not describe the same orders.</p>
+
+<h2 id="s3">3. Email Engagement (November 10&ndash;30)</h2>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Tracked Sends</div><div class="value">176</div><div class="sub">Trustpilot invites + reminders</div></div>
+  <div class="kpi"><div class="label">Open Rate</div><div class="value">52.3%</div><div class="sub">92 unique opens</div></div>
+  <div class="kpi"><div class="label">Click Rate</div><div class="value">15.9%</div><div class="sub">28 unique clicks</div></div>
+  <div class="kpi"><div class="label">Unsubscribes</div><div class="value">2</div><div class="sub">1.1% of tracked sends</div></div>
+</div>
+<table>
+<tr><th>Trustpilot email</th><th>Tracked sends</th><th>Open rate</th><th>Click rate</th><th>Unsubscribes</th></tr>
+<tr><td>Invite &mdash; original design</td><td>47</td><td>46.8%</td><td>12.8%</td><td>0</td></tr>
+<tr><td>Invite &mdash; Trustpilot-styled design</td><td>43</td><td>53.5%</td><td>23.3%</td><td>1</td></tr>
+<tr><td>Reminder &mdash; original design</td><td>38</td><td>60.5%</td><td>21.1%</td><td>1</td></tr>
+<tr><td>Reminder &mdash; Trustpilot-styled design</td><td>48</td><td>50.0%</td><td>8.3%</td><td>0</td></tr>
+<tr class="total-row"><td>Total</td><td>176</td><td>52.3%</td><td>15.9%</td><td>2</td></tr>
+</table>
+<p class="note">October engagement is not available (see Section 1). The tracked sends match the 178 Trustpilot emails recorded for November 10&ndash;30. Each variant had fewer than 50 sends, so the differences between designs are not conclusive. Click data is available in aggregate only, and individual clicks could not be matched to reviews. The Google campaigns had 377 tracked sends in the same period, with a 65.5% open rate, a 10.3% click rate and 10 unsubscribes.</p>
+
+<h2 id="s4">4. Trustpilot Links Sent</h2>
+<table>
+<tr><th>Trustpilot email</th><th>Review button link (October and November)</th><th>Type</th></tr>
+<tr><td>Invite (both designs)</td><td><code>nl.trustpilot.com/evaluate/hoogenboezem.nl</code></td><td>Basic Link</td></tr>
+<tr><td>Reminder (both designs)</td><td><code>nl.trustpilot.com/evaluate/hoogenboezem.nl</code></td><td>Basic Link</td></tr>
+</table>
+<p>This link was recorded on every one of the 543 Trustpilot emails sent in October and November. It opens Hoogenboezem&rsquo;s public &ldquo;write a review&rdquo; page, which is the same for every customer, so Trustpilot does not know which order or email the reviewer came from. A <strong>personalised Trustpilot invitation</strong> link is unique to each order, so Trustpilot knows the order and shows the review as invited.</p>
+<div class="info-box">For context: until mid-May 2026, the Trustpilot emails used personalised invitation links. Since May 23 they have used the Basic Link. That is why Trustpilot shows every review in this period as &ldquo;Review zonder uitnodiging&rdquo;, including reviews that followed a Hoogenboezem email.</div>
+
+<h2 id="s5">5. Trustpilot Review Sources</h2>
+<p>On the public Trustpilot page, reviews from the Basic Link and reviews written directly on Trustpilot look the same: both are shown as &ldquo;Review zonder uitnodiging&rdquo;. Trustpilot&rsquo;s review data, however, records how the reviewer arrived, and it recorded that for every review in both months, so no review falls under Unknown. For Basic Link reviews we then checked whether a Trustpilot campaign email came just before the review, using the order number the reviewer entered and the send records.</p>
+<table>
+<tr><th>Source</th><th>October</th><th>Avg</th><th>November</th><th>Avg</th></tr>
+<tr><td>Personalised Trustpilot invitation</td><td>0</td><td>&mdash;</td><td>0</td><td>&mdash;</td></tr>
+<tr><td>Basic Link</td><td>8</td><td>4.38★</td><td>15</td><td>4.13★</td></tr>
+<tr><td>&nbsp;&nbsp;from a Trustpilot email: order number matches</td><td>5</td><td>4.40★</td><td>6</td><td>3.33★</td></tr>
+<tr><td>&nbsp;&nbsp;likely from a Trustpilot email: surname and timing match</td><td>1</td><td>4.00★</td><td>2</td><td>5.00★</td></tr>
+<tr><td>&nbsp;&nbsp;email not identified (Basic Link used, channel unknown)</td><td>2</td><td>4.50★</td><td>7</td><td>4.57★</td></tr>
+<tr><td>Direct organic</td><td>6</td><td>4.17★</td><td>0</td><td>&mdash;</td></tr>
+<tr><td>Domain Link</td><td>1</td><td>5.00★</td><td>1</td><td>5.00★</td></tr>
+<tr><td>Unknown</td><td>0</td><td>&mdash;</td><td>0</td><td>&mdash;</td></tr>
+<tr class="total-row"><td>Total</td><td>15</td><td>4.33★</td><td>16</td><td>4.19★</td></tr>
+</table>
+<p class="note"><strong>Order number matches:</strong> the reviewer gave an order number in Trustpilot&rsquo;s reference field, and that order had received a Trustpilot email before the review. <strong>Likely (surname and timing match):</strong> no order number, but the reviewer&rsquo;s surname matches exactly one recipient emailed in the 3 days before the review. <strong>Email not identified:</strong> the review came through the Basic Link, but there is no usable order number and no single matching recipient. The customer may have used a Hoogenboezem email or the same link elsewhere. Four reviewers entered a 5-digit reference that does not match any emailed order. Basic Link reviews never carry the reviewer&rsquo;s email address, and most email contacts have no first name, so the rest cannot be matched. <strong>Domain Link:</strong> Trustpilot records these reviews as arriving through a different Trustpilot link from the one used in the emails. Neither Domain Link review matches an email.</p>
+<h3>Which email preceded the email-linked reviews</h3>
+<table>
+<tr><th>Email</th><th>October</th><th>November</th></tr>
+<tr><td>Invite &mdash; original design</td><td>0</td><td>0</td></tr>
+<tr><td>Invite &mdash; Trustpilot-styled design</td><td>0</td><td>1</td></tr>
+<tr><td>Reminder &mdash; original design</td><td>2</td><td>5</td></tr>
+<tr><td>Reminder &mdash; Trustpilot-styled design</td><td>4</td><td>2</td></tr>
+<tr class="total-row"><td>Total</td><td>6</td><td>8</td></tr>
+</table>
+<p class="note">13 of the 14 email-linked reviews followed the reminder. Most were written within a day of the email. Two direct organic reviewers in October had been emailed a few hours earlier, but they went to Trustpilot without using the link, so they stay organic.</p>
+
+<h2 id="s6">6. Individual Reviews by Source</h2>
+<p>All 31 Trustpilot reviews written in October and November, with the evidence for each source.</p>
+<h3>October (15 reviews)</h3>
+<table>
+<tr><th>Date</th><th>Reviewer</th><th>Rating</th><th>Trustpilot source</th><th>Our classification</th><th>Evidence</th></tr>
+<tr><td>Oct 2</td><td>JOHAN HULTERMANS</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 164050; reminder 28 hours earlier</td></tr>
+<tr><td>Oct 2</td><td>Arjan</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number; first name only</td></tr>
+<tr><td>Oct 6</td><td>Germ Tap</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: likely from a Trustpilot email (surname and timing)</span></td><td style="font-size:12px;color:#555">Reminder 2.5 hours earlier to the only recipient with this surname emailed in the previous 3 days</td></tr>
+<tr><td>Oct 6</td><td>Poppelaars</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 151977; reminder 3.7 hours earlier</td></tr>
+<tr><td>Oct 6</td><td>Ingrid Everaerts</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Went to Trustpilot directly. A reminder to a customer with this surname was sent 6.5 hours earlier, so the email may have prompted it</td></tr>
+<tr><td>Oct 8</td><td>Harry Van den broek</td><td><span class="rating-badge r1">1★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No order number (reference 0000) and no recent email to this name</td></tr>
+<tr><td>Oct 8</td><td>Kees Goutziers</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 152454; reminder 2.4 days earlier</td></tr>
+<tr><td>Oct 9</td><td>Christien Cooijmans</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">Reference 55486 does not match any emailed order</td></tr>
+<tr><td>Oct 9</td><td>K Wagtmans</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Reference 55625 does not match any emailed order</td></tr>
+<tr><td>Oct 14</td><td>Peter Lodder</td><td><span class="rating-badge r5">5★</span></td><td>Domain Link</td><td><span class="tag">Domain Link (not an email link)</span></td><td style="font-size:12px;color:#555">Order 167540 (Hoogenboezem Rotterdam store) was not emailed</td></tr>
+<tr><td>Oct 24</td><td>Mirjam</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">Went to Trustpilot directly. Order 173506 had been invited 2.9 hours earlier, so the email may have prompted it</td></tr>
+<tr><td>Oct 24</td><td>Jet</td><td><span class="rating-badge r4">4★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No order number and no matching recipient</td></tr>
+<tr><td>Oct 24</td><td>Tamara Kemmeren - Martens</td><td><span class="rating-badge r5">5★</span></td><td>Organic</td><td><span class="tag-warn">Direct organic</span></td><td style="font-size:12px;color:#555">No order number and no recent email to this name</td></tr>
+<tr><td>Oct 28</td><td>peter van loon</td><td><span class="rating-badge r3">3★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 159592; reminder 21.5 hours earlier</td></tr>
+<tr><td>Oct 30</td><td>Ilona</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 152187; reminder 3.2 days earlier</td></tr>
+</table>
+<h3>November (16 reviews)</h3>
+<table>
+<tr><th>Date</th><th>Reviewer</th><th>Rating</th><th>Trustpilot source</th><th>Our classification</th><th>Evidence</th></tr>
+<tr><td>Nov 4</td><td>Marion Jongmans</td><td><span class="rating-badge r5">5★</span></td><td>Domain Link</td><td><span class="tag">Domain Link (not an email link)</span></td><td style="font-size:12px;color:#555">No order number and no recent email to this name</td></tr>
+<tr><td>Nov 5</td><td>MRS denise sprangers</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no recent email to this name</td></tr>
+<tr><td>Nov 5</td><td>DHR Martin Wildschut</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">Reference 55763 does not match any emailed order</td></tr>
+<tr><td>Nov 10</td><td>Danny Van der stelt</td><td><span class="rating-badge r1">1★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 159919; reminder 9.4 hours earlier</td></tr>
+<tr><td>Nov 11</td><td>Jos</td><td><span class="rating-badge r2">2★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 151845; reminder 12 hours earlier</td></tr>
+<tr><td>Nov 12</td><td>Bjorn Van Riet</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no recent email to this name</td></tr>
+<tr><td>Nov 13</td><td>Happy</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">Reference 55890 does not match any emailed order</td></tr>
+<tr><td>Nov 14</td><td>Karin Van der Velden</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no recent Trustpilot email to this name</td></tr>
+<tr><td>Nov 17</td><td>Jan Roovers</td><td><span class="rating-badge r3">3★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 152411; reminder 4.4 hours earlier</td></tr>
+<tr><td>Nov 17</td><td>Mijland</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 152207; reminder 8.6 hours earlier</td></tr>
+<tr><td>Nov 21</td><td>Dirk</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number; first name only</td></tr>
+<tr><td>Nov 21</td><td>GG</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 151994; invitation 7.2 hours earlier</td></tr>
+<tr><td>Nov 23</td><td>wilco urgert</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag">Basic Link: email not identified</span></td><td style="font-size:12px;color:#555">No order number and no matching recipient</td></tr>
+<tr><td>Nov 24</td><td>Els</td><td><span class="rating-badge r4">4★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: from a Trustpilot email (order number)</span></td><td style="font-size:12px;color:#555">Order 151433; reminder 6.5 hours earlier</td></tr>
+<tr><td>Nov 24</td><td>Dirk Verbeek</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: likely from a Trustpilot email (surname and timing)</span></td><td style="font-size:12px;color:#555">Reminder 6.2 hours earlier to the only recipient with this surname emailed in the previous 3 days</td></tr>
+<tr><td>Nov 26</td><td>Rob Sweep</td><td><span class="rating-badge r5">5★</span></td><td>Basic Link</td><td><span class="tag-ok">Basic Link: likely from a Trustpilot email (surname and timing)</span></td><td style="font-size:12px;color:#555">Reminder 2 days earlier to the only recipient with this surname emailed in the previous 3 days</td></tr>
+</table>
+<p class="note">Reviewer names are the display names shown on Trustpilot. Order numbers are those the reviewers entered. Times are UTC. No Trustpilot reviews were written between November 27 and November 30.</p>
+
+<h2 id="s7">7. Ratings &amp; Review Rate</h2>
+<table>
+<tr><th>Rating</th><th>October</th><th>Share</th><th>November</th><th>Share</th></tr>
+<tr><td>5★</td><td>9</td><td>60.0%</td><td>9</td><td>56.3%</td></tr>
+<tr><td>4★</td><td>4</td><td>26.7%</td><td>4</td><td>25.0%</td></tr>
+<tr><td>3★</td><td>1</td><td>6.7%</td><td>1</td><td>6.3%</td></tr>
+<tr><td>2★</td><td>0</td><td>0.0%</td><td>1</td><td>6.3%</td></tr>
+<tr><td>1★</td><td>1</td><td>6.7%</td><td>1</td><td>6.3%</td></tr>
+<tr class="total-row"><td>Total / average</td><td>15</td><td>4.33★</td><td>16</td><td>4.19★</td></tr>
+</table>
+<table>
+<tr><th>Review rate</th><th>October</th><th>November</th></tr>
+<tr><td>All Trustpilot reviews &divide; Trustpilot invites</td><td>15 / 149 = 10.07%</td><td>16 / 124 = 12.90%</td></tr>
+<tr><td>Basic Link reviews &divide; Trustpilot invites</td><td>8 / 149 = 5.37%</td><td>15 / 124 = 12.10%</td></tr>
+<tr><td>Email-linked reviews &divide; Trustpilot invites</td><td>6 / 149 = 4.03%</td><td>8 / 124 = 6.45%</td></tr>
+</table>
+<p class="note">These are calendar-month ratios, not conversion rates: a review in one month can follow an invite from an earlier month. With about 15 reviews a month, one or two reviews move the rates noticeably.</p>
+
+<h2 id="s8">8. Google Review Campaigns</h2>
+<p>The Google campaigns were active in both months. Each sends an invitation and one reminder with a link to the Google profile of the store or brand.</p>
+<table>
+<tr><th>Campaign</th><th>Invites Oct</th><th>Reminders Oct</th><th>Invites Nov</th><th>Reminders Nov</th></tr>
+<tr><td>invite-google</td><td>43</td><td>48</td><td>60</td><td>54</td></tr>
+<tr><td>invite-google-HB-Barendrecht</td><td>28</td><td>27</td><td>20</td><td>21</td></tr>
+<tr><td>invite-google-HB-Den-Haag</td><td>42</td><td>41</td><td>32</td><td>40</td></tr>
+<tr><td>invite-google-HH-Breda</td><td>29</td><td>30</td><td>19</td><td>14</td></tr>
+<tr><td>invite-google-PF-Breda</td><td>47</td><td>38</td><td>38</td><td>51</td></tr>
+<tr><td>invite-google-HB-Den-Bosch</td><td>49</td><td>41</td><td>35</td><td>44</td></tr>
+<tr><td>invite-google-HB-Breda</td><td>44</td><td>41</td><td>50</td><td>43</td></tr>
+<tr><td>invite-google-HH-Barendrecht</td><td>19</td><td>19</td><td>8</td><td>8</td></tr>
+<tr><td>invite-google-Baenks-Breda</td><td>4</td><td>7</td><td>7</td><td>6</td></tr>
+<tr class="total-row"><td>All Google campaigns</td><td>305</td><td>292</td><td>269</td><td>281</td></tr>
+</table>
+<table>
+<tr><th>Google reviews</th><th>October</th><th>November</th></tr>
+<tr><td>Reviews received (all Google profiles)</td><td>36</td><td>30</td></tr>
+<tr><td>Average rating</td><td>4.58★</td><td>4.33★</td></tr>
+<tr><td>5★ / 4★ / 3★ / 2★ / 1★</td><td>29 / 4 / 0 / 1 / 2</td><td>20 / 6 / 1 / 0 / 3</td></tr>
+<tr><td>Google reviews &divide; Google invites</td><td>11.8%</td><td>11.2%</td></tr>
+</table>
+<p class="note">Google invites fell 11.8% (305 to 269) and Google reviews fell from 36 to 30. Google reviews carry no order number or email address, so they cannot be linked to individual emails, and the ratio includes reviews from customers who were not emailed. Treat it as indicative.</p>
+
+<h2 id="s9">9. Customer Feedback &amp; Negative Reviews</h2>
+<h3>What customers praised</h3>
+<p>Friendly, knowledgeable staff in the stores and in delivery planning (for example Johan Hultermans, Peter Lodder and GG), careful delivery and assembly (Poppelaars, Kees Goutziers, Mirjam), and quick after-sales fixes for damaged or missing parts (Christien Cooijmans, K Wagtmans, Marion Jongmans, Happy).</p>
+<h3>Trustpilot reviews rated 1&ndash;3★</h3>
+<div class="campaign-block">
+<div class="camp-header">October <span class="badge">2 reviews</span></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r1">1★</span><span class="tag-warn">Direct organic</span><span class="tag">Oct 8 &middot; Harry Van den broek</span></div>
+<div class="review-heading">Als je een negatieve reactie zet dat ze&hellip;</div><div class="review-text">Says the delivery team damaged his kitchen and the compensation offered (a €100 voucher) is inadequate.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r3">3★</span><span class="tag">Basic Link, after reminder</span><span class="tag">Oct 28 &middot; peter van loon</span></div>
+<div class="review-heading">Lang moeten wachten op de&hellip;</div><div class="review-text">Long wait for the order; he was told it would take longer.</div></div>
+</div>
+<div class="campaign-block">
+<div class="camp-header">November <span class="badge">3 reviews</span></div>
+<div class="review-card urgent"><div class="review-meta"><span class="rating-badge r1">1★</span><span class="tag">Basic Link, after reminder</span><span class="tag-urgent">Asked to review before delivery</span><span class="tag">Nov 10 &middot; Danny Van der stelt</span></div>
+<div class="review-heading">Jammer dat ik al 2 mails krijg om een&hellip;</div><div class="review-text">Received two emails asking him to review his sofa, but it has not been delivered yet (he has a loan sofa); he also raises a point about the new customer portal.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r2">2★</span><span class="tag">Basic Link, after reminder</span><span class="tag">Nov 11 &middot; Jos</span></div>
+<div class="review-heading">Meubels ja, personeel nee</div><div class="review-text">Very happy with the sofa, but says staff became unfriendly on the phone after a delivery change that entitled him to a partial refund, and refused to honour what had been agreed.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r3">3★</span><span class="tag">Basic Link, after reminder</span><span class="tag">Nov 17 &middot; Jan Roovers</span></div>
+<div class="review-heading">Prima kwaliteit, afspraken laten te wensen over.</div><div class="review-text">Good quality, but the promised 3-week delivery became almost 11 weeks and only moved after he called.</div></div>
+</div>
+<h3>Themes (Trustpilot and Google, 1&ndash;4★ reviews with a concern)</h3>
+<table>
+<tr><th>Theme</th><th>Trustpilot</th><th>Google 1&ndash;3★</th><th>Examples</th></tr>
+<tr><td>Delivery lead time and updates</td><td>5</td><td>2</td><td>Arjan (6 months), peter van loon, Jan Roovers (11 weeks), Danny Van der stelt (not yet delivered), Ilona (no update on a late delivery); Google: a sofa with no delivery date since June, a May order delivered in late October</td></tr>
+<tr><td>Delivery to upper floors / damage at delivery</td><td>2</td><td>2</td><td>Harry Van den broek (kitchen damage), Karin Van der Velden (tabletop could not be carried up); Google: two deliveries to upper floors</td></tr>
+<tr><td>Staff response to complaints and refunds</td><td>1</td><td>1</td><td>Jos (refund call); Google: the response to a sofa comfort complaint</td></tr>
+<tr><td>Missing parts or add-on sales</td><td>2</td><td>0</td><td>Els (missing screws), wilco urgert (cleaning products and extra warranty offered after ordering)</td></tr>
+</table>
+<p class="note">Themes overlap; one review can raise more than one concern. Google also had a 1★ review about delivery vans parked on the road and in disabled parking spaces (November 20).</p>
+
+<h2 id="s10">10. Key Insights &amp; Recommendations</h2>
+<ol style="margin-left:20px;line-height:1.7;color:#4a4a4a">
+<li><strong>Fewer invites, the same number of reviews.</strong> Trustpilot invites fell 16.8% while reviews held at 15&ndash;16, so the Review Rate rose to 12.90%. The reminder does most of the work: 13 of the 14 email-linked reviews followed it.</li>
+<li><strong>No personalised Trustpilot invitations were sent.</strong> Every Trustpilot email used the Basic Link, so reviews show as &ldquo;Review zonder uitnodiging&rdquo; and can only be tied to an order when the reviewer types the order number (11 of 23 Basic Link reviews). Consider returning to personalised invitation links: every review would then be linked to its order and shown as invited.</li>
+<li><strong>Check that review requests follow delivery.</strong> One customer was asked twice to review a sofa that had not yet arrived. Sending after confirmed delivery avoids reviews about undelivered orders.</li>
+<li><strong>Delivery lead times and updates are the main complaint</strong> on both Trustpilot and Google, followed by delivery to upper floors. Clear status updates in the customer portal would address several of these reviews.</li>
+<li><strong>Follow up the three November reviews at 1&ndash;3★</strong> (Danny Van der stelt, Jos, Jan Roovers) and the October 1★ about delivery damage.</li>
+<li><strong>Split test:</strong> each email design had fewer than 50 tracked sends in November, so keep the test running before choosing a design.</li>
+</ol>
+
+<h2 id="s11">11. Definitions &amp; Data Notes</h2>
+<ul style="margin-left:20px;line-height:1.7;color:#4a4a4a;font-size:13px">
+<li><strong>Periods:</strong> calendar months, October 1&ndash;31 and November 1&ndash;30, 2026, UTC. Reviews are dated by when they were written on Trustpilot or Google.</li>
+<li><strong>Invites:</strong> first review-request emails; each order is invited once. <strong>Reminders:</strong> follow-up emails to the same order. Email counts are emails, not people.</li>
+<li><strong>Review Rate:</strong> all Trustpilot reviews received in the month &divide; orders invited by the Trustpilot campaign in the month. <strong>Email-linked review rate:</strong> reviews traced to a Trustpilot campaign email (including likely matches) &divide; the same invites.</li>
+<li><strong>Review sources:</strong> <em>Personalised Trustpilot invitation</em> = review through a unique invitation link for one order. <em>Basic Link</em> = review through the public review page link, which is the one used in the emails. <em>Direct organic</em> = reviewer went to Trustpilot without any link. <em>Domain Link</em> = review through another Trustpilot link, not the one in the emails. <em>Unknown</em> = Trustpilot&rsquo;s data does not say how the reviewer arrived (none this period). The public page shows Basic Link and organic reviews the same way; the split above comes from Trustpilot&rsquo;s review data.</li>
+<li><strong>Email engagement:</strong> available for November 10&ndash;30 only; opens and clicks are unique per email.</li>
+<li>Trustpilot review data covers reviews up to November 26, the last review of November; the public Trustpilot page shows no reviews from November 27 to December 6. Google review data covers the full period.</li>
+</ul>
+
+<div class="footer">Hoogenboezem monthly campaign report &mdash; November 2026 vs October 2026 &mdash; Generated 2026-12-07</div>
+</div></body></html>
