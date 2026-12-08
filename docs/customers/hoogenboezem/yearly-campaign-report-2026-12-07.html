@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoogenboezem Review Campaign Report — January to November 2026</title><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 960px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 36px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #6c5ce7; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin: 18px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 8px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 20px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 28px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 8px; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding: 11px 14px; text-align: left; }
+  td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .best { color: #00b894; font-weight: 600; }
+  .worst { color: #d63031; font-weight: 600; }
+  .neutral { color: #636e72; }
+  .stars { color: #fdcb6e; }
+  .delta-up { color: #00b894; font-size: 11px; }
+  .delta-flat { color: #888; font-size: 11px; }
+  .delta-down { color: #d63031; font-size: 11px; }
+
+  .total-row td { background: #f0f0f0 !important; font-weight: 600; }
+
+  .campaign-block { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 16px; overflow: hidden; }
+  .camp-header { background: #1a1a2e; color: #fff; padding: 10px 16px; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .camp-header .badge { background: #6c5ce7; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 400; }
+  .camp-header .badge-gold { background: #fdcb6e; color: #5d4037; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-blue { background: #0984e3; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-red { background: #d63031; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .review-card { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; }
+  .review-card:last-child { border-bottom: none; }
+  .review-card.urgent { background: #fff6f6; border-left: 4px solid #d63031; }
+  .review-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .rating-badge { font-size: 11px; font-weight: 700; border-radius: 4px; padding: 2px 8px; }
+  .r1 { background: #ffeaea; color: #d63031; }
+  .r2 { background: #fff3e0; color: #e17055; }
+  .r3 { background: #fffde0; color: #b8860b; }
+  .r4 { background: #eaf4fb; color: #2980b9; }
+  .r5 { background: #e8f8f5; color: #00b894; }
+  .review-heading { font-weight: 600; color: #1a1a2e; margin-bottom: 5px; font-size: 13px; }
+  .review-text { font-style: italic; color: #555; line-height: 1.6; font-size: 13px; }
+  .review-meta-line { font-size: 11px; color: #888; margin-bottom: 6px; }
+  .tag { display: inline-block; background: #f0f0f0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #555; }
+  .tag-warn { display: inline-block; background: #fff3e0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #e17055; font-weight: 600; }
+  .tag-urgent { display: inline-block; background: #ffeaea; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #d63031; font-weight: 700; }
+  .tag-ok { display: inline-block; background: #e8f8f5; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #00b894; }
+  .name-tag { display: inline-block; background: #6c5ce7; color: #fff; border-radius: 4px; padding: 2px 8px; font-size: 11px; }
+
+  .all-clear { background: #e8f8f5; border: 1.5px solid #00b894; border-radius: 10px; padding: 20px 22px; color: #00b894; font-weight: 600; font-size: 14px; }
+  .success-banner { background: #e8f8f5; border: 2px solid #00b894; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+  .success-banner .sb-title { color: #00b894; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .warning { background: #fff9e6; border: 1.5px solid #fdcb6e; border-radius: 10px; padding: 16px 20px; color: #5d4037; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .alert { background: #fff6f6; border: 2px solid #d63031; border-radius: 10px; padding: 16px 20px; color: #7a1f1f; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .info-box { background: #f0f4ff; border: 1.5px solid #a0b4e8; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #2c3e6e; line-height: 1.6; }
+  .note { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .staff-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .staff-chip { background: #f0edff; color: #6c5ce7; border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; }
+  .staff-chip-role { font-weight: 400; color: #888; font-size: 11px; margin-left: 4px; }
+  .organic-chip { background: #f0f0f0; color: #636e72; border-radius: 20px; padding: 4px 14px; font-size: 12px; }
+
+  .footer { margin-top: 48px; font-size: 11px; color: #aaa; text-align: center; }
+</style></head><body><div class="wrapper">
+<h1>Hoogenboezem &mdash; Review Campaigns, January&ndash;November 2026</h1>
+<div class="subtitle">Trustpilot and Google review invitations by month &nbsp;&bull;&nbsp; January 1 &ndash; November 30, 2026 &nbsp;&bull;&nbsp; Generated 2026-12-08</div>
+<nav style="margin:24px 0 32px;padding:16px 20px;background:#f8f9fa;border-radius:8px;border-left:3px solid #6c5ce7;font-size:14px;line-height:2;">
+<strong style="display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#888;">Contents</strong>
+<a href="#s1">1. Executive Summary</a> &nbsp;&bull;&nbsp; <a href="#s2">2. What Changed and When</a> &nbsp;&bull;&nbsp; <a href="#s3">3. Trustpilot by Month</a> &nbsp;&bull;&nbsp; <a href="#s4">4. Trustpilot: Before vs After</a> &nbsp;&bull;&nbsp; <a href="#s5">5. Alternative Baseline: January–April</a> &nbsp;&bull;&nbsp; <a href="#s6">6. Google by Month</a> &nbsp;&bull;&nbsp; <a href="#s7">7. Google: Before vs After</a> &nbsp;&bull;&nbsp; <a href="#s8">8. Key Insights &amp; Recommendations</a> &nbsp;&bull;&nbsp; <a href="#s9">9. Definitions &amp; Data Notes</a></nav>
+
+<h2 id="s1">1. Executive Summary</h2>
+<p>In late May the Trustpilot emails switched from personalised invitation links to the Trustpilot Basic Link, and the same week orders from the five Hoogenboezem stores were deliberately excluded from the Trustpilot invitation. This report compares <strong>March&ndash;April 2026</strong> (regular sending before the changes) with <strong>June&ndash;November 2026</strong> (after them). May is a transition month. January&ndash;April is shown as an alternative baseline in Section 5.</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Trustpilot Invitations / Month</div><div class="value">129.7</div><div class="sub"><span class="delta-down">&minus;64.0%</span> vs Mar&ndash;Apr (360.0)</div></div>
+  <div class="kpi"><div class="label">Trustpilot Reviews / Month</div><div class="value">17.0</div><div class="sub"><span class="delta-down">&minus;64.6%</span> vs Mar&ndash;Apr (48.0)</div></div>
+  <div class="kpi"><div class="label">Trustpilot Review Rate</div><div class="value">13.11%</div><div class="sub"><span class="delta-flat">&minus;0.22 pts</span> vs Mar&ndash;Apr (13.33%)</div></div>
+  <div class="kpi"><div class="label">Google Review Ratio</div><div class="value">11.28%</div><div class="sub"><span class="delta-up">+0.53 pts</span> vs Mar&ndash;Apr (10.75%)</div></div>
+</div>
+<h3>March&ndash;April vs June&ndash;November</h3>
+<table>
+<tr><th>Trustpilot</th><th>Mar&ndash;Apr</th><th>Jun&ndash;Nov</th><th>Change</th></tr>
+<tr><td>Invitations per month</td><td>360.0</td><td>129.7</td><td>&minus;64.0%</td></tr>
+<tr><td>Reviews per month</td><td>48.0</td><td>17.0</td><td>&minus;31.0 (&minus;64.6%)</td></tr>
+<tr><td>Review Rate (reviews &divide; invitations)</td><td>13.33%</td><td>13.11%</td><td><strong>&minus;0.22 percentage points</strong></td></tr>
+<tr><td>Average rating</td><td>4.76★</td><td>4.39★</td><td>&minus;0.37★</td></tr>
+<tr><th>Google</th><th>Mar&ndash;Apr</th><th>Jun&ndash;Nov</th><th>Change</th></tr>
+<tr><td>Invitations per month</td><td>232.5</td><td>260.0</td><td>+11.8%</td></tr>
+<tr><td>Reviews per month</td><td>25.0</td><td>29.3</td><td>+4.3 (+17.3%)</td></tr>
+<tr><td>Review-to-invitation ratio</td><td>10.75%</td><td>11.28%</td><td><strong>+0.53 percentage points</strong></td></tr>
+<tr><td>Average rating</td><td>4.46★</td><td>4.36★</td><td>&minus;0.10★</td></tr>
+</table>
+<p><strong>Trustpilot.</strong> Invitations fell by 64% (from 360.0 to 129.7 a month) and reviews by 65% (from 48.0 to 17.0 a month). The Review Rate hardly moved: 13.33% before, 13.11% after (&minus;0.22 percentage points). By arithmetic estimate, almost all of the lower review volume (30.7 of 31.0 reviews a month) lines up with fewer invitations, and very little (0.3 a month) with the rate. The average rating moved from 4.76★ to 4.39★.</p>
+<p><strong>Google.</strong> Google invitations rose by 11.8% and the Google ratio rose slightly (10.75% to 11.28%), so Google reviews rose from 25.0 to 29.3 a month.</p>
+<p><strong>Alternative baseline.</strong> Against January&ndash;April, the Trustpilot Review Rate fell by 5.41 points (18.52% to 13.11%). February accounts for 3.23 of those 5.41 points: it had 31 reviews but no invitations (Section 5).</p>
+<table>
+<tr><th>Jan&ndash;Nov 2026 totals</th><th>Trustpilot</th><th>Google</th></tr>
+<tr><td>Invitations</td><td>1,945</td><td>2,543</td></tr>
+<tr><td>Reminders</td><td>1,830</td><td>2,477</td></tr>
+<tr><td>Reviews</td><td>315</td><td>262</td></tr>
+<tr><td>Average rating</td><td>4.58★</td><td>4.39★</td></tr>
+<tr><td>Review-to-invitation ratio</td><td>16.20%</td><td>10.30%</td></tr>
+</table>
+<p class="note">Review Rate (Trustpilot) and review-to-invitation ratio (Google) = reviews received in the period &divide; invitations sent for that platform in the period. They are calendar ratios, not conversion rates: reviews can follow invitations from an earlier month, and some reviews come without an invitation. They are N/A in months with no invitations.</p>
+
+<h2 id="s2">2. What Changed and When</h2>
+<table>
+<tr><th>Date</th><th>Change</th><th>Effect in the data</th></tr>
+<tr><td>Jan 26 &ndash; Mar 8, 2026</td><td>No Trustpilot invitations were sent (Google: none in February)</td><td>February has no invitations on either platform, so its rates are N/A</td></tr>
+<tr style="background:#fff9e6"><td>May 16 &rarr; May 23, 2026</td><td><strong>Switch to the Basic Link.</strong> The last personalised Trustpilot invitation went out on May 16; from May 23 every Trustpilot email used the Basic Link (<code>nl.trustpilot.com/evaluate/hoogenboezem.nl</code>)</td><td>Reviews through personalised invitations stop after early June</td></tr>
+<tr style="background:#fff9e6"><td>Week of May 17, 2026</td><td><strong>Five stores excluded.</strong> Orders from the Hoogenboezem stores in Barendrecht, Breda, Den Bosch, Den Haag and Rotterdam were deliberately excluded from the Trustpilot invitation</td><td>Trustpilot invitations fall from about 360 a month (Mar&ndash;Apr) to about 130, while orders do not fall</td></tr>
+<tr><td>Sep 29, 2026</td><td>Split test of two email designs started for the Trustpilot invitation and reminder</td><td>Both designs use the Basic Link</td></tr>
+</table>
+<p><strong>Comparison periods.</strong> &ldquo;Before&rdquo; is March&ndash;April: the months of regular sending after the January&ndash;March pause and before the May changes. &ldquo;After&rdquo; is June&ndash;November. May contains both changes and is shown separately.</p>
+
+<h2 id="s3">3. Trustpilot by Month</h2>
+<table>
+<tr><th rowspan="2">Month</th><th rowspan="2">Invitations</th><th rowspan="2">Reminders</th><th rowspan="2">Reviews</th><th rowspan="2">Avg</th><th rowspan="2">Review Rate</th><th colspan="4">Review source (Trustpilot data)</th></tr>
+<tr><th>Personalised invitation</th><th>Basic Link</th><th>Direct organic</th><th>Domain Link</th></tr>
+<tr><td>Jan 2026</td><td>241</td><td>222</td><td>51</td><td>4.76★</td><td>21.16%</td><td>38</td><td>13</td><td>0</td><td>0</td></tr>
+<tr><td>Feb 2026 <span class="tag">no invitations</span></td><td>0</td><td>0</td><td>31</td><td>4.48★</td><td>N/A</td><td>0</td><td>28</td><td>3</td><td>0</td></tr>
+<tr><td>Mar 2026</td><td>323</td><td>252</td><td>42</td><td>4.81★</td><td>13.00%</td><td>19</td><td>22</td><td>1</td><td>0</td></tr>
+<tr><td>Apr 2026</td><td>397</td><td>438</td><td>54</td><td>4.72★</td><td>13.60%</td><td>35</td><td>18</td><td>1</td><td>0</td></tr>
+<tr style="background:#fff9e6"><td>May 2026 <span class="tag-warn">switch to Basic Link + 5 stores excluded</span></td><td>206</td><td>191</td><td>35</td><td>4.49★</td><td>16.99%</td><td>22</td><td>9</td><td>4</td><td>0</td></tr>
+<tr><td>Jun 2026</td><td>145</td><td>133</td><td>24</td><td>4.83★</td><td>16.55%</td><td>1</td><td>22</td><td>1</td><td>0</td></tr>
+<tr><td>Jul 2026</td><td>143</td><td>127</td><td>24</td><td>4.42★</td><td>16.78%</td><td>0</td><td>21</td><td>3</td><td>0</td></tr>
+<tr><td>Aug 2026</td><td>57</td><td>75</td><td>11</td><td>4.73★</td><td>19.30%</td><td>0</td><td>11</td><td>0</td><td>0</td></tr>
+<tr><td>Sep 2026</td><td>160</td><td>122</td><td>12</td><td>3.50★</td><td>7.50%</td><td>0</td><td>8</td><td>4</td><td>0</td></tr>
+<tr><td>Oct 2026</td><td>149</td><td>139</td><td>15</td><td>4.33★</td><td>10.07%</td><td>0</td><td>8</td><td>6</td><td>1</td></tr>
+<tr><td>Nov 2026</td><td>124</td><td>131</td><td>16</td><td>4.19★</td><td>12.90%</td><td>0</td><td>15</td><td>0</td><td>1</td></tr>
+<tr class="total-row"><td>Jan&ndash;Nov 2026</td><td>1,945</td><td>1,830</td><td>315</td><td>4.58★</td><td>16.20%</td><td>115</td><td>175</td><td>23</td><td>2</td></tr>
+</table>
+<p class="note">Invitations and reminders are counted once per order. Review sources are recorded by Trustpilot for every review in the period, so no review has an unknown source. The Basic Link was already in use outside the emails before May (for example, 28 Basic Link reviews in February, when no emails were sent). Basic Link reviews after May therefore include both email-prompted and other reviews.</p>
+
+<h2 id="s4">4. Trustpilot: Before vs After</h2>
+<table>
+<tr><th>Measure</th><th>Before (Mar&ndash;Apr)</th><th>Transition (May)</th><th>After (Jun&ndash;Nov)</th><th>Change, before &rarr; after</th></tr>
+<tr><td>Months</td><td>2</td><td>1</td><td>6</td><td></td></tr>
+<tr><td>Invitations per month</td><td>360.0</td><td>206.0</td><td>129.7</td><td>&minus;64.0%</td></tr>
+<tr><td>Reminders per month</td><td>345.0</td><td>191.0</td><td>121.2</td><td>&minus;64.9%</td></tr>
+<tr><td>Reviews per month</td><td>48.0</td><td>35.0</td><td>17.0</td><td>&minus;31.0 (&minus;64.6%)</td></tr>
+<tr><td>Reviews in period</td><td>96</td><td>35</td><td>102</td><td></td></tr>
+<tr><td>Average rating</td><td>4.76★</td><td>4.49★</td><td>4.39★</td><td>&minus;0.37★</td></tr>
+<tr><td>Review Rate (reviews &divide; invitations)</td><td>13.33%</td><td>16.99%</td><td>13.11%</td><td>&minus;0.22 pts (&minus;1.7% relative)</td></tr>
+<tr><td>Orders per month (all stores, for context)</td><td>645.0</td><td>689</td><td>668.0</td><td>+3.6%</td></tr>
+</table>
+<h3>How the change in review volume splits (arithmetic estimate)</h3>
+<table>
+<tr><th>Component (arithmetic estimate)</th><th>Reviews per month</th></tr>
+<tr><td>Fewer invitations (360.0 &rarr; 129.7 a month), at the earlier Review Rate of 13.33%</td><td>&minus;30.7</td></tr>
+<tr><td>Change in Review Rate (13.33% &rarr; 13.11%), at the later invitation level</td><td>&minus;0.3</td></tr>
+<tr class="total-row"><td>Total change in Trustpilot reviews per month</td><td>&minus;31.0 (&minus;64.6%)</td></tr>
+</table>
+<p class="note">This is an arithmetic split, not a measured effect. The first line multiplies the change in invitations per month by the earlier Review Rate. The second multiplies the later invitations per month by the change in Review Rate. The two lines add up exactly to the observed change. It shows how much of the change in volume lines up with fewer invitations and how much with a different rate. It does not prove what caused either.</p>
+<h3>Review sources, before and after</h3>
+<table>
+<tr><th>Source</th><th>Before (Mar&ndash;Apr): total (per month)</th><th>After (Jun&ndash;Nov): total (per month)</th></tr>
+<tr><td>Personalised invitation</td><td>54 (27.0)</td><td>1 (0.2)</td></tr>
+<tr><td>Basic Link</td><td>40 (20.0)</td><td>85 (14.2)</td></tr>
+<tr><td>Direct organic</td><td>2 (1.0)</td><td>14 (2.3)</td></tr>
+<tr><td>Domain Link</td><td>0 (0.0)</td><td>2 (0.3)</td></tr>
+<tr class="total-row"><td>Total</td><td>96 (48.0)</td><td>102 (17.0)</td></tr>
+</table>
+<p>Reviews through personalised invitations (27.0 a month in March&ndash;April) have all but disappeared. Basic Link reviews did not rise to replace them (20.0 a month before, 14.2 after), even though the emails now use the Basic Link.</p>
+
+<h2 id="s5">5. Alternative Baseline: January&ndash;April</h2>
+<table>
+<tr><th>Trustpilot</th><th>Jan&ndash;Apr</th><th>Jun&ndash;Nov</th><th>Change</th></tr>
+<tr><td>Invitations per month</td><td>240.2</td><td>129.7</td><td>&minus;46.0%</td></tr>
+<tr><td>Reviews per month</td><td>44.5</td><td>17.0</td><td>&minus;27.5 (&minus;61.8%)</td></tr>
+<tr><td>Review Rate (reviews &divide; invitations)</td><td>18.52%</td><td>13.11%</td><td><strong>&minus;5.41 percentage points</strong></td></tr>
+<tr><td>Average rating</td><td>4.71★</td><td>4.39★</td><td>&minus;0.32★</td></tr>
+</table>
+<h3>How the change in review volume splits (arithmetic estimate, January&ndash;April baseline)</h3>
+<table>
+<tr><th>Component (arithmetic estimate)</th><th>Reviews per month</th></tr>
+<tr><td>Fewer invitations (240.2 &rarr; 129.7 a month), at the earlier Review Rate of 18.52%</td><td>&minus;20.5</td></tr>
+<tr><td>Change in Review Rate (18.52% &rarr; 13.11%), at the later invitation level</td><td>&minus;7.0</td></tr>
+<tr class="total-row"><td>Total change in Trustpilot reviews per month</td><td>&minus;27.5 (&minus;61.8%)</td></tr>
+</table>
+<h3>How February affects this baseline</h3>
+<p>February had <strong>no Trustpilot invitations but 31 Trustpilot reviews</strong> (28 through the Basic Link, 3 organic). In a January&ndash;April baseline those 31 reviews add to the reviews but add nothing to the invitations. That has two effects:</p>
+<ul style="margin-left:20px;line-height:1.7;color:#4a4a4a">
+<li><strong>It raises the baseline Review Rate.</strong> Without February, January, March and April give 15.30% (147 reviews &divide; 961 invitations). With February it is 18.52%, so February alone adds 3.23 points to the baseline.</li>
+<li><strong>It lowers the baseline invitations per month.</strong> February counts as a month with zero invitations, so the January&ndash;April average is 240.2 a month against 360.0 for March&ndash;April. The drop in invitations then looks smaller (&minus;46.0% instead of &minus;64.0%), and more of the volume change appears to come from the rate.</li>
+</ul>
+<table>
+<tr><th>Baseline months</th><th>Reviews</th><th>Invitations</th><th>Baseline rate</th><th>After (Jun&ndash;Nov)</th><th>Change in Review Rate</th></tr>
+<tr><td>March&ndash;April (main comparison)</td><td>96</td><td>720</td><td>13.33%</td><td>13.11%</td><td>&minus;0.22 pts</td></tr>
+<tr><td>January, March, April (February left out)</td><td>147</td><td>961</td><td>15.30%</td><td>13.11%</td><td>&minus;2.19 pts</td></tr>
+<tr><td>January&ndash;April (alternative)</td><td>178</td><td>961</td><td>18.52%</td><td>13.11%</td><td>&minus;5.41 pts</td></tr>
+</table>
+<p class="note">The fall in Trustpilot review volume is clear on every baseline: &minus;64.6% against March&ndash;April and &minus;61.8% against January&ndash;April. The change in Review Rate ranges from &minus;0.22 to &minus;5.41 points depending on the baseline. January&ndash;April gives the larger figure mainly because of February.</p>
+
+<h2 id="s6">6. Google by Month</h2>
+<table>
+<tr><th>Month</th><th>Invitations</th><th>Reminders</th><th>Reviews</th><th>Avg</th><th>Review-to-invitation ratio</th></tr>
+<tr><td>Jan 2026</td><td>146</td><td>146</td><td>17</td><td>4.35★</td><td>11.64%</td></tr>
+<tr><td>Feb 2026 <span class="tag">no invitations</span></td><td>0</td><td>0</td><td>3</td><td>3.33★</td><td>N/A</td></tr>
+<tr><td>Mar 2026</td><td>194</td><td>190</td><td>19</td><td>4.37★</td><td>9.79%</td></tr>
+<tr><td>Apr 2026</td><td>271</td><td>275</td><td>31</td><td>4.52★</td><td>11.44%</td></tr>
+<tr><td>May 2026</td><td>372</td><td>303</td><td>16</td><td>4.62★</td><td>4.30%</td></tr>
+<tr><td>Jun 2026</td><td>257</td><td>326</td><td>18</td><td>4.00★</td><td>7.00%</td></tr>
+<tr><td>Jul 2026</td><td>312</td><td>261</td><td>51</td><td>4.29★</td><td>16.35%</td></tr>
+<tr><td>Aug 2026</td><td>118</td><td>169</td><td>20</td><td>4.20★</td><td>16.95%</td></tr>
+<tr><td>Sep 2026</td><td>299</td><td>234</td><td>21</td><td>4.67★</td><td>7.02%</td></tr>
+<tr><td>Oct 2026</td><td>305</td><td>292</td><td>36</td><td>4.58★</td><td>11.80%</td></tr>
+<tr><td>Nov 2026</td><td>269</td><td>281</td><td>30</td><td>4.33★</td><td>11.15%</td></tr>
+<tr class="total-row"><td>Jan&ndash;Nov 2026</td><td>2,543</td><td>2,477</td><td>262</td><td>4.39★</td><td>10.30%</td></tr>
+</table>
+<p class="note">All Google campaigns combined (one per store or brand profile). Google reviews carry no order number or email address, so they cannot be linked to individual emails, and the ratio includes reviews from customers who were not emailed.</p>
+
+<h2 id="s7">7. Google: Before vs After</h2>
+<table>
+<tr><th>Measure</th><th>Before (Mar&ndash;Apr)</th><th>After (Jun&ndash;Nov)</th><th>Change</th></tr>
+<tr><td>Months</td><td>2</td><td>6</td><td></td></tr>
+<tr><td>Invitations per month</td><td>232.5</td><td>260.0</td><td>+11.8%</td></tr>
+<tr><td>Reminders per month</td><td>232.5</td><td>260.5</td><td>+12.0%</td></tr>
+<tr><td>Reviews per month</td><td>25.0</td><td>29.3</td><td>+4.3 (+17.3%)</td></tr>
+<tr><td>Reviews in period</td><td>50</td><td>176</td><td></td></tr>
+<tr><td>Average rating</td><td>4.46★</td><td>4.36★</td><td>&minus;0.10★</td></tr>
+<tr><td>Review Rate (reviews &divide; invitations)</td><td>10.75%</td><td>11.28%</td><td>+0.53 pts (+4.9% relative)</td></tr>
+</table>
+<p class="note">The Google campaigns were not part of the May changes and are shown as a comparison. Against January&ndash;April, the Google ratio was 11.46% (&minus;0.17 pts to June&ndash;November).</p>
+
+<h2 id="s8">8. Key Insights &amp; Recommendations</h2>
+<ol style="margin-left:20px;line-height:1.7;color:#4a4a4a">
+<li><strong>Trustpilot review volume fell by 65% after May</strong>, from 48.0 to 17.0 a month against March&ndash;April. By arithmetic estimate, almost all of it (30.7 of 31.0 a month) lines up with fewer Trustpilot invitations (&minus;64.0%) after the five stores were excluded. Orders did not fall.</li>
+<li><strong>The Review Rate barely changed</strong> against March&ndash;April (&minus;0.22 points). Against January&ndash;April it fell by 5.41 points, mainly because February&rsquo;s 31 reviews with no invitations inflate that baseline.</li>
+<li><strong>Reviews through personalised invitation links (27.0 a month) stopped</strong> after the switch, and Basic Link reviews did not rise to replace them.</li>
+<li><strong>Google held steady.</strong> The Google ratio was 10.75% before and 11.28% after, and more Google invitations brought more Google reviews.</li>
+<li><strong>Options to discuss:</strong> return the Trustpilot emails to personalised invitation links, so reviews are linked to orders and shown as invited. The store exclusion was a deliberate choice; if more Trustpilot reviews are a goal, it is the largest single factor to weigh.</li>
+</ol>
+
+<h2 id="s9">9. Definitions &amp; Data Notes</h2>
+<ul style="margin-left:20px;line-height:1.7;color:#4a4a4a;font-size:13px">
+<li><strong>Period:</strong> January 1 &ndash; November 30, 2026, by calendar month (UTC). Reviews are dated by when they were written.</li>
+<li><strong>Comparison periods:</strong> main = March&ndash;April vs June&ndash;November; alternative = January&ndash;April vs June&ndash;November; May = transition. Per-month figures are period totals divided by the number of months.</li>
+<li><strong>Invitations / reminders:</strong> first and follow-up review-request emails, counted once per order and month. Trustpilot = the Trustpilot invitation campaign; Google = all store and brand Google campaigns combined.</li>
+<li><strong>Review Rate / review-to-invitation ratio:</strong> reviews received on the platform in the period &divide; invitations sent for that platform in the period. N/A where no invitations were sent. Period rates are total reviews &divide; total invitations, not averages of monthly rates.</li>
+<li><strong>Volume split:</strong> an arithmetic estimate (see Section 4), not a causal measurement.</li>
+<li><strong>Review sources (Trustpilot):</strong> <em>Personalised invitation</em> = unique invitation link for one order. <em>Basic Link</em> = the public review page link. <em>Direct organic</em> = no link. <em>Domain Link</em> = another Trustpilot link, not the one in the emails. The public Trustpilot page shows Basic Link and organic reviews in the same way; these figures come from Trustpilot&rsquo;s review data.</li>
+<li><strong>Orders:</strong> distinct web orders per month, all stores, shown for context only.</li>
+<li>From May to July a separate email asking customers to vote in a retail-chain award also went to non-Gmail customers. It is not a Trustpilot or Google invitation and is not included here.</li>
+</ul>
+
+<div class="footer">Hoogenboezem review campaign report &mdash; January to November 2026 &mdash; Generated 2026-12-08</div>
+</div></body></html>
