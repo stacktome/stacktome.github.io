@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ITOL Campaign Performance Report — Dec 7 – 13, 2026</title><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #2d3436; font-size: 14px; }
+  .wrapper { max-width: 960px; margin: 40px auto; padding: 0 24px 60px; }
+  h1 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { color: #636e72; font-size: 13px; margin-bottom: 36px; }
+  h2 { font-size: 17px; font-weight: 600; color: #1a1a2e; margin: 36px 0 14px; border-left: 4px solid #6c5ce7; padding-left: 12px; }
+  h3 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin: 18px 0 10px; }
+  p { line-height: 1.6; color: #4a4a4a; margin-bottom: 10px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 8px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 20px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #888; margin-bottom: 6px; }
+  .kpi .value { font-size: 28px; font-weight: 700; color: #1a1a2e; }
+  .kpi .sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 8px; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding: 11px 14px; text-align: left; }
+  td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .best { color: #00b894; font-weight: 600; }
+  .worst { color: #d63031; font-weight: 600; }
+  .neutral { color: #636e72; }
+  .stars { color: #fdcb6e; }
+  .delta-up { color: #00b894; font-size: 11px; }
+  .delta-flat { color: #888; font-size: 11px; }
+  .delta-down { color: #d63031; font-size: 11px; }
+
+  .total-row td { background: #f0f0f0 !important; font-weight: 600; }
+
+  .campaign-block { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 16px; overflow: hidden; }
+  .camp-header { background: #1a1a2e; color: #fff; padding: 10px 16px; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .camp-header .badge { background: #6c5ce7; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 400; }
+  .camp-header .badge-gold { background: #fdcb6e; color: #5d4037; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-blue { background: #0984e3; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .camp-header .badge-red { background: #d63031; color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
+  .review-card { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; }
+  .review-card:last-child { border-bottom: none; }
+  .review-card.urgent { background: #fff6f6; border-left: 4px solid #d63031; }
+  .review-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .rating-badge { font-size: 11px; font-weight: 700; border-radius: 4px; padding: 2px 8px; }
+  .r1 { background: #ffeaea; color: #d63031; }
+  .r2 { background: #fff3e0; color: #e17055; }
+  .r3 { background: #fffde0; color: #b8860b; }
+  .r4 { background: #eaf4fb; color: #2980b9; }
+  .r5 { background: #e8f8f5; color: #00b894; }
+  .review-heading { font-weight: 600; color: #1a1a2e; margin-bottom: 5px; font-size: 13px; }
+  .review-text { font-style: italic; color: #555; line-height: 1.6; font-size: 13px; }
+  .review-meta-line { font-size: 11px; color: #888; margin-bottom: 6px; }
+  .tag { display: inline-block; background: #f0f0f0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #555; }
+  .tag-warn { display: inline-block; background: #fff3e0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #e17055; font-weight: 600; }
+  .tag-urgent { display: inline-block; background: #ffeaea; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #d63031; font-weight: 700; }
+  .tag-ok { display: inline-block; background: #e8f8f5; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #00b894; }
+  .name-tag { display: inline-block; background: #6c5ce7; color: #fff; border-radius: 4px; padding: 2px 8px; font-size: 11px; }
+
+  .all-clear { background: #e8f8f5; border: 1.5px solid #00b894; border-radius: 10px; padding: 20px 22px; color: #00b894; font-weight: 600; font-size: 14px; }
+  .success-banner { background: #e8f8f5; border: 2px solid #00b894; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+  .success-banner .sb-title { color: #00b894; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .warning { background: #fff9e6; border: 1.5px solid #fdcb6e; border-radius: 10px; padding: 16px 20px; color: #5d4037; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .alert { background: #fff6f6; border: 2px solid #d63031; border-radius: 10px; padding: 16px 20px; color: #7a1f1f; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .info-box { background: #f0f4ff; border: 1.5px solid #a0b4e8; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-size: 13px; color: #2c3e6e; line-height: 1.6; }
+  .note { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .staff-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .staff-chip { background: #f0edff; color: #6c5ce7; border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 600; }
+  .staff-chip-role { font-weight: 400; color: #888; font-size: 11px; margin-left: 4px; }
+  .organic-chip { background: #f0f0f0; color: #636e72; border-radius: 20px; padding: 4px 14px; font-size: 12px; }
+
+  .footer { margin-top: 48px; font-size: 11px; color: #aaa; text-align: center; }
+</style></head><body><div class="wrapper">
+<h1>ITOL — Campaign Performance Report</h1>
+<div class="subtitle">Review invite analysis  •  Dec 7 – 13, 2026  •  Generated 2026-12-14</div>
+<nav style="margin:24px 0 32px;padding:16px 20px;background:#f8f9fa;border-radius:8px;border-left:3px solid #6c5ce7;font-size:14px;line-height:2;">
+<strong style="display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#888;">Contents</strong>
+<a href="#s1">1. Executive Summary</a>  •  <a href="#s2">2. Campaign Performance</a>  •  <a href="#s3">3. Campaign Breakdown</a>  •  <a href="#s4">4. All Reviews</a>  •  <a href="#s5">5. Staff Mentions</a>  •  <a href="#s6">6. Action Items</a>  •  <a href="#s7">7. Staff Review Invitation Activity</a></nav>
+<h2 id="s1">1. Executive Summary</h2>
+<div class="kpi-grid"><div class="kpi"><div class="label">Invited Enrolments</div><div class="value">88</div><div class="sub">down 67.4% vs Nov 30 – Dec 6 (270); 69 unique learners</div></div><div class="kpi"><div class="label">Reviews Received</div><div class="value">12</div><div class="sub">11 from invited customers, 1 organic; prior: 21</div></div><div class="kpi"><div class="label">Review Rate</div><div class="value">13.64%</div><div class="sub">12 reviews / 88 invited enrolments; 7.78% last week</div></div><div class="kpi"><div class="label">Avg Review Rating</div><div class="value">4.75★</div><div class="sub">up 0.04★ from 4.71★; all 12 reviews at 4–5★</div></div></div>
+<p class="note">Review rate = all reviews received in the week (including organic) ÷ unique invited enrolments (campaign + learner) in the week. Reminder figures count the first reminder each learner received from each campaign. Last week’s invitation open and click rates were re-read on Dec 14, so they differ from the previous report.</p>
+<h3>Week over week</h3>
+<table><thead><tr><th>Metric</th><th>Nov 30 – Dec 6</th><th>Dec 7–13</th><th>Change</th></tr></thead><tbody>
+<tr><td>Invited enrolments (campaign + learner)</td><td>270</td><td>88</td><td><span class="delta-down">−182 (−67.4%)</span></td></tr>
+<tr><td>Learners invited (unique)</td><td>231</td><td>69</td><td><span class="delta-down">−162 (−70.1%)</span></td></tr>
+<tr><td>People invited (unique email addresses)</td><td>158</td><td>54</td><td><span class="delta-down">−104 (−65.8%)</span></td></tr>
+<tr><td>Invite emails sent</td><td>270</td><td>88</td><td><span class="delta-down">−182 (−67.4%)</span></td></tr>
+<tr><td>Learners reminded (unique)</td><td>151</td><td>61</td><td><span class="delta-down">−90 (−59.6%)</span></td></tr>
+<tr><td>Reminder emails sent</td><td>151</td><td>61</td><td><span class="delta-down">−90 (−59.6%)</span></td></tr>
+<tr><td>Total emails sent (invite + reminder emails)</td><td>421</td><td>149</td><td><span class="delta-down">−272 (−64.6%)</span></td></tr>
+<tr><td>Reviews received</td><td>21</td><td>12</td><td><span class="delta-down">−9 (−42.9%)</span></td></tr>
+<tr><td>Review rate (reviews ÷ invited enrolments)</td><td>7.78%</td><td>13.64%</td><td><span class="delta-up">+5.86 pts</span></td></tr>
+<tr><td>Average rating</td><td>4.71★</td><td>4.75★</td><td><span class="delta-up">+0.04★</span></td></tr>
+<tr><td>Reviews rated 4–5★</td><td>20</td><td>12</td><td><span class="delta-down">−8</span></td></tr>
+<tr><td>Reviews rated 3★</td><td>0</td><td>0</td><td><span class="delta-flat">0</span></td></tr>
+<tr><td>Reviews rated 1–2★</td><td>1</td><td>0</td><td><span class="delta-up">−1</span></td></tr>
+<tr><td>Invitation open rate</td><td>81.0%</td><td>67.8%</td><td><span class="delta-down">−13.2 pts</span></td></tr>
+<tr><td>Invitation click rate</td><td>6.3%</td><td>4.6%</td><td><span class="delta-down">−1.7 pts</span></td></tr>
+<tr><td>Unsubscribes (invitations)</td><td>1</td><td>0</td><td><span class="delta-up">−1</span></td></tr>
+</tbody></table>
+<p class="note">Learners are counted per enrolment record, so one person can count more than once: 69 learner records belonging to 54 people received 88 invite emails, and 61 learners received 61 reminder emails.</p>
+<div class="info-box"><strong>What changed.</strong> Invitation volume fell by two-thirds, from 270 to 88 invite emails, in line with fewer invitation requests: staff submitted 54 requests (186 last week, see section 7), with only one on Friday, Dec 11, and no invites were sent after Dec 11. Reviews fell less steeply, from 21 to 12, because most reviews come from learners invited in earlier weeks. The review rate therefore rose to 13.64% (7.78%), which reflects the smaller invite base rather than a change in how learners respond. Quality held up: all 12 reviews were 4–5★ (nine 5★, three 4★), averaging 4.75★ (4.71★), with no critical reviews this week. The smaller campaigns earned 7 of the 12 reviews.</div>
+<div class="info-box"><strong>Email activity.</strong> Invitations were opened by 67.8% of recipients (81.0% last week, re-read today) and clicked by 4.6% (6.3%), with no unsubscribes (1 last week). This week’s invites are more recent, so their rates may still rise as late opens arrive. 61 learners received a first reminder (151 last week). Reminder open and click rates are not shown, because the email platform does not report them separately for the reminders counted here.</div>
+<h3>Email design test — week 6</h3>
+<table><thead><tr><th>Dec 7–13 (invitations: platform-tracked sends)</th><th>Current email</th><th>Refreshed email</th></tr></thead><tbody>
+<tr><td>Invite emails sent</td><td>39</td><td>48</td></tr>
+<tr><td>Invite opens</td><td>26 (66.7%)</td><td>33 (68.8%)</td></tr>
+<tr><td>Invite clicks</td><td>1 (2.6%)</td><td>3 (6.2%)</td></tr>
+<tr><td>Reminder emails sent</td><td>36</td><td>25</td></tr>
+<tr><td>Reminder opens and clicks</td><td>not reported separately</td><td>not reported separately</td></tr>
+</tbody></table>
+<table><thead><tr><th>Reviews since the test began (Nov 6 – Dec 13)</th><th>Current email</th><th>Refreshed email</th></tr></thead><tbody>
+<tr><td>After the invite, before any reminder</td><td>28 of 520 learners (5.4%)</td><td>21 of 533 learners (3.9%)</td></tr>
+<tr><td>After the first reminder</td><td>27 of 324 learners (8.3%)</td><td>20 of 323 learners (6.2%)</td></tr>
+</tbody></table>
+<p class="note"><strong>The current design remains slightly ahead at both stages, but neither gap is significant</strong> (invite stage 5.4% vs 3.9%, p = 0.27; reminder stage 8.3% vs 6.2%, p = 0.29). The original subject lines are still ahead of the new ones at the invite stage (5.8% vs 3.5%) and after the first reminder (9.0% vs 5.6%), but with this week’s smaller volume the gaps are no longer significant (p = 0.07 and p = 0.10, from about 0.05 last week). Designs and subject lines are assigned at random per email, so many learners saw both; reviews are credited to the variant of the invite, or of the first reminder for reviews that followed one.</p>
+<h2 id="s2">2. Campaign Performance</h2>
+<div style="overflow-x:auto;"><table><thead><tr><th>Campaign</th><th>ID</th><th>Invites</th><th>Learners Reminded</th><th>Reminder Emails</th><th>Emails Sent</th><th>Invite Tracked Sends</th><th>Invite Open</th><th>Invite Click</th><th>Reviews</th><th>Review Rate</th><th>Avg</th></tr></thead><tbody>
+<tr><td>Hubspot (Main) Invite TP Campaign</td><td>624</td><td>30</td><td>31</td><td>31</td><td>61</td><td>30</td><td>73.3%</td><td>0.0%</td><td>2</td><td>6.7%</td><td>5.00★</td></tr>
+<tr><td>Welcome Call Campaign</td><td>824</td><td>21</td><td>0</td><td>0</td><td>21</td><td>20</td><td>65.0%</td><td>5.0%</td><td>1</td><td>4.8%</td><td>4.00★</td></tr>
+<tr><td>Welcome Call/Setup Campaign</td><td>646</td><td>19</td><td>0</td><td>0</td><td>19</td><td>19</td><td>73.7%</td><td>5.3%</td><td>1</td><td>5.3%</td><td>5.00★</td></tr>
+<tr><td>Support Campaign</td><td>647</td><td>8</td><td>17</td><td>17</td><td>25</td><td>8</td><td>50.0%</td><td>12.5%</td><td>1</td><td>12.5%</td><td>5.00★</td></tr>
+<tr><td>Exam Pass v1 Campaign</td><td>648</td><td>5</td><td>5</td><td>5</td><td>10</td><td>5</td><td>60.0%</td><td>0.0%</td><td>2</td><td>40.0%</td><td>4.50★</td></tr>
+<tr><td>Exam Pass v2 Campaign</td><td>649</td><td>2</td><td>3</td><td>3</td><td>5</td><td>2</td><td>0.0%</td><td>0.0%</td><td>2</td><td>100.0%</td><td>5.00★</td></tr>
+<tr><td>Assignment Completion Campaign (HR/CIPD)</td><td>650</td><td>1</td><td>3</td><td>3</td><td>4</td><td>1</td><td>100.0%</td><td>0.0%</td><td>0</td><td>0.0%</td><td>—</td></tr>
+<tr><td>Completion/Closure Campaign</td><td>651</td><td>1</td><td>2</td><td>2</td><td>3</td><td>1</td><td>100.0%</td><td>0.0%</td><td>1</td><td>100.0%</td><td>4.00★</td></tr>
+<tr><td>Job Placement / Successful Employment Campaign</td><td>700</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>100.0%</td><td>100.0%</td><td>1</td><td>100.0%</td><td>5.00★</td></tr>
+<tr><td>Organic (not linked to an invite)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>1</td><td>—</td><td>5.00★</td></tr>
+<tr class="total-row"><td>Total</td><td></td><td>88 (69 unique)</td><td>61 unique</td><td>61</td><td>149</td><td>87</td><td>67.8%</td><td>4.6%</td><td>12</td><td>13.64%</td><td>4.75★</td></tr></tbody></table></div>
+<p class="note">Review rate per campaign = reviews from that campaign’s customers ÷ invite emails it sent this week; the organic review is counted in the total only. Most reviews come from learners invited in earlier weeks, so campaigns that sent one or two invites can show rates of 100%. Invite emails total 88 for 69 unique learners because some learners were invited by more than one campaign; a review from such a learner is counted once, under the lower campaign ID. Welcome Call/Setup (646) and Welcome Call (824) sent invites only: 646’s last reminders went out on Nov 17, and 824 has not sent reminders. From Invite (633), CV Tailoring (698), Mock Interview (699), General Recruitment Support (701) and CV Redraft (710) sent nothing this week. Reminder emails count the first reminder each learner received from the campaign. Open and click rates are for invitations (platform-tracked sends: 87 of 88 logged invites).</p>
+<h2 id="s3">3. Campaign Breakdown</h2>
+<div class="campaign-block"><div class="camp-header">Hubspot Main Invite (624)</div><div class="review-card">Invites fell from 65 to 30 and learners reminded from 97 to 31 (31 reminder emails). Two 5★ reviews (ten last week), both naming Paul in customer service: one praises good communication from the start, the other is a one-line thank-you. Both came after a reminder. Invitations were opened by 73.3% (73.8% last week); none of this week’s 30 invitations has been clicked yet (6.2%).</div></div>
+<div class="campaign-block"><div class="camp-header">Welcome Call (824)</div><div class="review-card">Invites fell from 89 to 21, and none were sent after Dec 9. One 4★ review (none last week) says ITOL was upfront about its terms but finds the money-back guarantee quite technical. Invitations were opened by 65.0% (84.3%) and clicked by 5.0% (5.6%). This campaign sends the invite only, with no reminder. Six of the 24 people who received two or more invites this week got one from Welcome Call together with Support.</div></div>
+<div class="campaign-block"><div class="camp-header">Welcome Call/Setup (646)</div><div class="review-card">Invites fell from 59 to 19. One 5★ review (two last week), written after the invite alone, praises fast responses and staff who explain the course thoroughly (5.3% review rate, from 3.4%). Opens 73.7% (86.4%), clicks 5.3% (8.5%). No reminders since Nov 17.</div></div>
+<div class="campaign-block"><div class="camp-header">Support (647)</div><div class="review-card">Invites fell from 29 to 8, and learners reminded from 26 to 17 (17 reminder emails). One short 5★ review (three last week): “great tutor and very helpful”. Invitations were opened by 50.0% (69.0%) and clicked by 12.5% (3.4%), from only 8 sends.</div></div>
+<div class="campaign-block"><div class="camp-header">Other campaign activity</div><div class="review-card">Exam Pass v1 (648) sent 5 invites (9 last week) and earned two reviews: a 5★ praising tutor Steven Crabbe, the study content and the exam guidance, and a short 4★ on self-paced learning. Exam Pass v2 (649) sent 2 invites (4) and earned two 5★ reviews, one from a learner who passed all their project management exams and thanks tutor Steven, the other praising the teaching materials and customer service. Job Placement (700) sent 1 invite and earned a 5★ review praising Katy’s support and job leads during the recruitment process. Completion/Closure (651) sent 1 invite and earned a short 4★ review praising staff support. Assignment Completion (650) sent 1 invite, with no review. Volumes are too small for rates to be meaningful.</div></div>
+<h2 id="s4">4. All Reviews — Dec 7 – 13, 2026</h2>
+<p class="note">The 12 review cards below paraphrase customer text and omit customer email addresses. 11 reviews are linked to a campaign; 1 is organic.</p>
+<h3>Campaign 624</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Nada Boakye Sarpong</strong><span class="tag">Campaign 624</span><span class="tag">Dec 8</span></div><div class="review-heading">Communication from onset was good</div><div class="review-text">Communication was good from the start and customer service with Paul was great; course set-up and getting started have been OK.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Sarath Jayatunge Lanka Peli Gedara</strong><span class="tag">Campaign 624 (also invited by 824)</span><span class="tag">Dec 12</span></div><div class="review-heading">Paul is very helpfull</div><div class="review-text">A one-line note: Paul is very helpful.</div></div>
+<h3>Campaign 646</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Alfie Simpson</strong><span class="tag">Campaign 646</span><span class="tag">Dec 7</span></div><div class="review-heading">Fast Responses and Helpful Staff</div><div class="review-text">Staff respond quickly to any issues or concerns and explain the course thoroughly; an excellent experience with ITOL and the team overall.</div></div>
+<h3>Campaign 647</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Jesse Horsfall</strong><span class="tag">Campaign 647</span><span class="tag">Dec 9</span></div><div class="review-heading">GREAT TUTOR AND VERY HELPFUL</div><div class="review-text">A short note: a great tutor and very helpful.</div></div>
+<h3>Campaign 648</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Noemi Garcia Rivero</strong><span class="tag">Campaign 648</span><span class="tag">Dec 7</span></div><div class="review-heading">Amazing tutor support (heads up to…</div><div class="review-text">Amazing tutor support, with special mention of Steven Crabbe; the study website and content are great, and the exam guidance and support were also excellent.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r4">4★</span><strong>Olatunde Adebambo</strong><span class="tag">Campaign 648</span><span class="tag">Dec 8</span></div><div class="review-heading">Self paced learning</div><div class="review-text">A short note: self-paced learning.</div></div>
+<h3>Campaign 649</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Gift Wosu</strong><span class="tag">Campaign 649</span><span class="tag">Dec 9</span></div><div class="review-heading">I love the teaching materials and the…</div><div class="review-text">Loves the teaching materials and the customer service feedback.</div></div>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Salaam Hidaytalla</strong><span class="tag">Campaign 649</span><span class="tag">Dec 9</span></div><div class="review-heading">10/10</div><div class="review-text">A great experience with ITOL Recruit: passed all their project management exams, with special thanks to tutor Steven for being helpful and supportive throughout. Happy with their progress, looking forward to the next stage of the programme, and would recommend ITOL.</div></div>
+<h3>Campaign 651</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r4">4★</span><strong>Leandro Lenz</strong><span class="tag">Campaign 651</span><span class="tag">Dec 7</span></div><div class="review-heading">Great support by the staff!</div><div class="review-text">A short note praising the support from staff.</div></div>
+<h3>Campaign 700</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Shane Mc Duling</strong><span class="tag">Campaign 700</span><span class="tag">Dec 10</span></div><div class="review-heading">Katy was really supportive throughout…</div><div class="review-text">Katy was supportive throughout the recruitment process, consistently following up and sharing suitable job opportunities. Highly recommends ITOL.</div></div>
+<h3>Campaign 824</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r4">4★</span><strong>Vinoyen Vijayananthan</strong><span class="tag">Campaign 824</span><span class="tag">Dec 9</span></div><div class="review-heading">Clear explanation of terms</div><div class="review-text">ITOL was upfront about its terms and conditions. Finds the money-back guarantee quite technical, but expects to be on track to be hired.</div></div>
+<h3>Organic (not linked to an invite)</h3>
+<div class="review-card"><div class="review-meta"><span class="rating-badge r5">5★</span><strong>Name not provided</strong><span class="tag">Organic</span><span class="tag">Dec 10</span></div><div class="review-heading">Service was fast</div><div class="review-text">Fast, clear and reassuring service that left them time to study without worrying about exam pressure.</div></div>
+<h2 id="s5">5. Staff Mentions This Week</h2>
+<div class="staff-grid"><span class="staff-chip">Paul <span class="staff-chip-role">customer service</span></span><span class="staff-chip">Steven Crabbe <span class="staff-chip-role">PM tutor</span></span><span class="staff-chip">Katy <span class="staff-chip-role">recruitment</span></span></div>
+<p>All named staff mentions were positive. Paul in customer service was named by two Hubspot Main learners, one praising good communication from the start and one simply calling him very helpful. Steven was credited by two learners: one names Steven Crabbe for amazing tutor support and exam guidance, and another thanks tutor Steven after passing all their project management exams (Steven was also thanked last week). Katy was praised for supporting a learner throughout the recruitment process and consistently sharing suitable job opportunities. Other themes are fast responses, thorough course explanations, good study materials and self-paced learning. One 4★ review describes the money-back guarantee as quite technical, though it notes ITOL was upfront about its terms.</p>
+<h2 id="s6">6. Action Items</h2>
+<table><thead><tr><th>Priority</th><th>Action</th></tr></thead><tbody>
+<tr><td><span class="tag">Urgent</span></td><td>Confirm whether the drop in invitation requests is expected. Staff submitted 54 requests this week (186 last week): Welcome Calls fell from 93 to 24 with none after Dec 9, Set-ups from 48 to 19 with none after Dec 10, and only one request was submitted on Friday, Dec 11. HubSpot-driven invitations also fell. If this is not a planned seasonal slowdown, check that the request form and the HubSpot workflow are still being used as before, because fewer requests mean fewer invitations and, over the coming weeks, fewer reviews.</td></tr>
+<tr><td>This week</td><td>Reply publicly to this week’s reviews, in particular those naming Paul, Steven and Katy, and to the three 4★ reviews.</td></tr>
+<tr><td>This week</td><td>Pass the terms feedback to the sales and enrolment team: a 4★ review finds the money-back guarantee quite technical. Last week’s 2★ review also raised payment and retake-cost terms, so a short, plain-language summary of the guarantee and payment terms at enrolment may help.</td></tr>
+<tr><td>This week</td><td>If not already done, follow up with Matthew Bailey (2★, Dec 4, Hubspot Main, Project Management), flagged as urgent in last week’s report.</td></tr>
+<tr><td>This month</td><td>Keep the email design test running until Dec 20, as planned last week. Neither design is clearly ahead, and the original subject lines still lead, but the gap is no longer significant at this week’s lower volume.</td></tr>
+<tr><td>This month</td><td>Review the invite-only setup of the Welcome Call campaigns. Welcome Call (824) and Welcome Call/Setup (646) each earned one review this week from 21 and 19 invites, while campaigns that also send a reminder reach higher rates.</td></tr>
+<tr><td>This month</td><td>Share the praise for Paul, Steven and Katy with the teams concerned.</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:28px;"><strong>Methodology.</strong> Reviews are counted by the day received (UTC), Monday to Sunday, from review data refreshed on Dec 14, which runs to the end of Dec 13; no reviews were received on Dec 11 or Dec 13. Sends are counted from the email log, which runs to Dec 13. Open and click rates are for invitations and come from the email platform (tracked invitation sends: 87 this week, 269 last week, both read on Dec 14). Reminder figures count the first reminder each learner received from each campaign. Rates may still grow as recent emails are opened.</p>
+<h2 id="s7">7. Staff Review Invitation Activity</h2>
+<p>Staff submitted <strong>54 review invitation requests</strong> in December 7 – 13, 2026, down from 186 the week before. 10 of 25 desks submitted at least one request and 15 submitted none, down from 17 active desks last week. Welcome Calls fell from 93 to 24 and Set-ups from 48 to 19; together they accounted for 80% of requests (76% last week). Requests fell through the week: 15 on Monday, 17 on Tuesday, 14 on Wednesday, 7 on Thursday and 1 on Friday.</p>
+<table><thead><tr><th>Desk Number</th><th>Desk Name</th><th>Staff Name</th><th style="text-align:right">Requests</th></tr></thead><tbody>
+<tr><td>8</td><td>Welcome Calls</td><td>Lisa</td><td style="text-align:right">24</td></tr>
+<tr><td>9</td><td>Set-ups</td><td>Maggie</td><td style="text-align:right">19</td></tr>
+<tr><td>3</td><td>PM Tutor</td><td>Debbie</td><td style="text-align:right">2</td></tr>
+<tr><td>7</td><td>IT Tutor</td><td>Kosi</td><td style="text-align:right">2</td></tr>
+<tr><td>17</td><td>BA Tutor</td><td>Zimasa</td><td style="text-align:right">2</td></tr>
+<tr><td>4</td><td>Coding/AI Tutor</td><td>Emmanuel</td><td style="text-align:right">1</td></tr>
+<tr><td>10</td><td>Data Tutor</td><td>Neville</td><td style="text-align:right">1</td></tr>
+<tr><td>12</td><td>CIPD/CMI</td><td>Pearl</td><td style="text-align:right">1</td></tr>
+<tr><td>14</td><td>PM Tutor</td><td>Ryan</td><td style="text-align:right">1</td></tr>
+<tr><td>25</td><td>Recruitment Manager</td><td>Katy Smith</td><td style="text-align:right">1</td></tr>
+<tr><td>1</td><td>Exam Administrator</td><td>Barbara</td><td style="text-align:right">0</td></tr>
+<tr><td>2</td><td>CIPD/CMI</td><td>Courtney</td><td style="text-align:right">0</td></tr>
+<tr><td>5</td><td>IT Tutor</td><td>Jerry</td><td style="text-align:right">0</td></tr>
+<tr><td>6</td><td>Coding Tutor</td><td>Jordan</td><td style="text-align:right">0</td></tr>
+<tr><td>11</td><td>CMI/CIPD</td><td>Oni</td><td style="text-align:right">0</td></tr>
+<tr><td>13</td><td>Data Tutor</td><td>Roma</td><td style="text-align:right">0</td></tr>
+<tr><td>15</td><td>PM Tutor</td><td>Steven</td><td style="text-align:right">0</td></tr>
+<tr><td>16</td><td>Exam Administrator</td><td>Yvonne</td><td style="text-align:right">0</td></tr>
+<tr><td>18</td><td>Recruitment</td><td>Amanda Mbangi</td><td style="text-align:right">0</td></tr>
+<tr><td>19</td><td>CIPD</td><td>Brandy</td><td style="text-align:right">0</td></tr>
+<tr><td>20</td><td>Recruitment</td><td>Matthew Naughton</td><td style="text-align:right">0</td></tr>
+<tr><td>21</td><td>Recruitment</td><td>Samkele Xulu</td><td style="text-align:right">0</td></tr>
+<tr><td>22</td><td>Recruitment</td><td>Sonja Dicks</td><td style="text-align:right">0</td></tr>
+<tr><td>23</td><td>Recruitment</td><td>Zoey Van Eden</td><td style="text-align:right">0</td></tr>
+<tr><td>24</td><td>GitHub Mentor</td><td>Darren van der Velde</td><td style="text-align:right">0</td></tr>
+<tr class="total-row"><td colspan="3">Total (all staff)</td><td style="text-align:right">54</td></tr>
+</tbody></table>
+<p class="note">Counts every request staff submitted through ITOL’s request form, <strong>including requests the system held or suppressed</strong>, so these are not the number of invitations sent. Repeat submissions by the same desk for the same learner and campaign within the same minute count once. HubSpot requests are not submitted by a desk and are not included, so this total is not comparable with the invite figures elsewhere in this report. Desks are those recorded on the request form to date; staff who have never submitted a request would not appear. Some desk names are shared, so use the desk number to identify a desk. Desk 19 is recorded as CIPD (Brandy), as last week. No requests are recorded at weekends.</p>
+<div class="footer">ITOL campaign report — Dec 7 – 13, 2026 — Generated 2026-12-14</div>
+</div></body></html>
