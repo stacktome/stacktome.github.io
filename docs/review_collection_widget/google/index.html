@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Customer Reviews Opt-in — Test</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; }
+    h2 { margin-bottom: 4px; }
+    .subtitle { color: #666; font-size: 13px; margin-bottom: 24px; }
+    .subtitle code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-size: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; font-weight: 600; letter-spacing: .3px; }
+    input, select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: #fff; }
+    input:focus, select:focus { outline: none; border-color: #1a73e8; }
+    .actions { margin: 18px 0 24px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    button { padding: 10px 20px; font-size: 14px; cursor: pointer; border: none; border-radius: 5px; }
+    .btn-rand  { background: #f0f0f0; color: #333; }
+    .btn-rand:hover { background: #e2e2e2; }
+    .btn-render { background: #1a73e8; color: #fff; font-weight: 600; }
+    .btn-render:hover { background: #1765cc; }
+    .btn-clear { background: none; border: 1px solid #ccc; color: #666; font-size: 12px; padding: 6px 12px; }
+    .btn-clear:hover { background: #f5f5f5; }
+    hr { margin: 0 0 24px; border: none; border-top: 1px solid #eee; }
+    #progress-wrap { height: 3px; background: #eee; border-radius: 2px; margin-bottom: 16px; display: none; }
+    #progress-bar  { height: 100%; width: 0; background: #1a73e8; border-radius: 2px; transition: width .4s ease; }
+    #widget-status { font-size: 12px; color: #888; margin-bottom: 8px; min-height: 18px; }
+    .snippet-wrap { margin-bottom: 28px; }
+    .snippet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .snippet-header span { font-size: 12px; font-weight: 600; color: #555; letter-spacing: .3px; }
+    .btn-copy { background: none; border: 1px solid #ccc; color: #555; font-size: 12px; padding: 4px 10px; border-radius: 4px; }
+    .btn-copy:hover { background: #f5f5f5; }
+    pre#snippet { margin: 0; padding: 14px; background: #f8f8f8; border: 1px solid #e4e4e4; border-radius: 5px;
+      font-size: 12px; line-height: 1.6; white-space: pre; overflow-x: auto; color: #333; }
+    #link-result { display: none; margin-bottom: 16px; padding: 12px 16px; background: #f3f7fe; border: 1px solid #1a73e8; border-radius: 5px; }
+    #link-result strong { font-size: 12px; color: #555; }
+    #link-out { display: block; word-break: break-all; font-family: monospace; font-size: 12px; margin-top: 6px; color: #1a73e8; text-decoration: none; }
+    #link-out:hover { text-decoration: underline; }
+    .link-btns { margin-top: 10px; display: flex; gap: 8px; }
+    .link-btns button { padding: 5px 12px; font-size: 12px; border: none; border-radius: 4px; cursor: pointer; }
+    .hint { font-size: 12px; color: #777; margin: -12px 0 20px; line-height: 1.5; }
+    .hint code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+    #tracker-log { margin-top: 20px; }
+    #tracker-log h4 { font-size: 13px; color: #555; margin: 0 0 8px; font-weight: 600; letter-spacing: .3px; }
+    #tracker-events { list-style: none; padding: 0; margin: 0; font-size: 12px; font-family: monospace; }
+    #tracker-events li { padding: 6px 10px; background: #f3f7fe; border: 1px solid #1a73e8; border-radius: 4px; margin-bottom: 6px; color: #174ea6; }
+    #tracker-events li.err { background: #fdf2f2; border-color: #e55; color: #a33; }
+    #tracker-events .ts { color: #999; margin-right: 8px; }
+  </style>
+</head>
+<body>
+
+<h2>Google Customer Reviews Opt-in — Embed Test</h2>
+<p class="subtitle">
+  Survey opt-in module, rendered directly by Google (no StackTome API call).<br>
+  Loads <code>https://apis.google.com/js/platform.js?onload=renderOptIn</code> → <code>gapi.surveyoptin.render({…})</code>
+</p>
+
+<div class="form-grid">
+  <div class="full">
+    <label>Merchant ID <span style="font-weight:400;color:#999">(Merchant Center account ID)</span></label>
+    <input id="merchantId" type="text" inputmode="numeric" value="5691496277">
+  </div>
+  <div>
+    <label>Order ID <span style="font-weight:400;color:#999">(unique per order)</span></label>
+    <input id="orderId" type="text">
+  </div>
+  <div>
+    <label>Email</label>
+    <input id="email" type="email">
+  </div>
+  <div>
+    <label>Delivery country <span style="font-weight:400;color:#999">(ISO 3166-1 alpha-2, not ZZ)</span></label>
+    <input id="country" type="text" maxlength="2" placeholder="e.g. GB, US, DK">
+  </div>
+  <div>
+    <label>Estimated delivery date <span style="font-weight:400;color:#999">(YYYY-MM-DD)</span></label>
+    <input id="deliveryDate" type="date">
+  </div>
+  <div>
+    <label>Opt-in style <span style="font-weight:400;color:#999">(optional)</span></label>
+    <select id="optInStyle">
+      <option value="">CENTER_DIALOG (default)</option>
+      <option>CENTER_DIALOG</option>
+      <option>BOTTOM_RIGHT_DIALOG</option>
+      <option>BOTTOM_LEFT_DIALOG</option>
+      <option>TOP_RIGHT_DIALOG</option>
+      <option>TOP_LEFT_DIALOG</option>
+      <option>BOTTOM_TRAY</option>
+    </select>
+  </div>
+  <div>
+    <label>Language <span style="font-weight:400;color:#999">(optional — default is the browser language)</span></label>
+    <input id="lang" type="text" placeholder="e.g. en-GB, da, de, fr">
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn-rand" id="btn-rand">Randomise</button>
+  <button class="btn-render" id="btn-render">Render Opt-in</button>
+  <button class="btn-render" id="btn-get-link" style="background:#333">Get Test Link</button>
+  <button class="btn-clear" id="btn-reset" title="Reloads the page without parameters so Google's script loads fresh">Reset page</button>
+</div>
+<p class="hint">
+  The module asks the customer to opt in. Google sends the survey email after the estimated delivery date, only if they say yes —
+  nothing goes to StackTome. Use a real order ID and email only when you mean to test the full survey.
+  The language is read once, when Google's script first loads: changing it reloads the page.
+  The opt-in may not appear if Google does not accept this domain for the merchant account.
+</p>
+
+<div class="snippet-wrap">
+  <div class="snippet-header">
+    <span>Embed snippet <span style="font-weight:400;color:#999">(order confirmation page, just before &lt;/body&gt;)</span></span>
+    <button class="btn-copy" id="btn-copy">Copy</button>
+  </div>
+  <pre id="snippet"></pre>
+</div>
+
+<hr>
+
+<div id="progress-wrap"><div id="progress-bar"></div></div>
+<div id="widget-status"></div>
+
+<div id="link-result">
+  <strong>Test link</strong> <span style="font-size:12px;color:#999">(opens this page and renders the opt-in straight away)</span>
+  <a id="link-out" href="#" target="_blank"></a>
+  <div class="link-btns">
+    <button style="background:#333;color:#fff" id="link-copy-btn">Copy</button>
+    <button style="background:#1a73e8;color:#fff" id="link-open-btn">Open</button>
+  </div>
+</div>
+
+<div id="tracker-log">
+  <h4>Events <span style="font-weight:400;color:#aaa">(script load and render)</span></h4>
+  <ul id="tracker-events"><li style="color:#bbb;border-color:#ddd;background:#fafafa">No events yet — click Render Opt-in.</li></ul>
+</div>
+
+<script>
+  const HANDLES = ['james.brown', 'sofia.patel', 'lucas.meyer', 'emma.j', 'carlos.r', 'yuki.t', 'amara.osei', 'lena.m'];
+  const DOMAINS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com'];
+  const COUNTRIES = ['GB', 'US', 'DK', 'DE', 'SE', 'NL', 'FR', 'AU'];
+  const PLATFORM_SRC = 'https://apis.google.com/js/platform.js?onload=renderOptIn';
+  const FIELDS = ['merchantId', 'orderId', 'email', 'country', 'deliveryDate', 'optInStyle', 'lang'];
+  const $ = (id) => document.getElementById(id);
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function isoDate(daysAhead) {
+    const d = new Date(Date.now() + daysAhead * 86400000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function randomise() {
+    $('orderId').value      = 'ORD-' + Math.floor(10000 + Math.random() * 90000);
+    $('email').value        = pick(HANDLES) + '+' + Date.now().toString(36) + '@' + pick(DOMAINS);
+    $('country').value      = pick(COUNTRIES);
+    $('deliveryDate').value = isoDate(3 + Math.floor(Math.random() * 5));
+  }
+
+  // Remember the merchant ID across visits.
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const savedMerchant = store.get('st-gcr-test-merchant-id');
+  if (savedMerchant) $('merchantId').value = savedMerchant;
+  $('merchantId').addEventListener('input', () => store.set('st-gcr-test-merchant-id', $('merchantId').value.trim()));
+
+  function readForm() {
+    return {
+      merchantId:   $('merchantId').value.trim(),
+      orderId:      $('orderId').value.trim(),
+      email:        $('email').value.trim(),
+      country:      $('country').value.trim().toUpperCase(),
+      deliveryDate: $('deliveryDate').value.trim(),
+      optInStyle:   $('optInStyle').value,
+      lang:         $('lang').value.trim(),
+    };
+  }
+
+  function validate(f) {
+    if (!/^\d+$/.test(f.merchantId)) return 'Merchant ID must be numeric';
+    if (!f.orderId) return 'Enter an order ID';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return 'Enter a valid email';
+    if (!/^[A-Z]{2}$/.test(f.country) || f.country === 'ZZ') return 'Delivery country must be a 2-letter ISO code (not ZZ)';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.deliveryDate)) return 'Estimated delivery date must be YYYY-MM-DD';
+    return null;
+  }
+
+  function renderOptions(f) {
+    const o = {
+      merchant_id: Number(f.merchantId),
+      order_id: f.orderId,
+      email: f.email,
+      delivery_country: f.country,
+      estimated_delivery_date: f.deliveryDate,
+    };
+    if (f.optInStyle) o.opt_in_style = f.optInStyle;
+    return o;
+  }
+
+  function updateSnippet() {
+    const f = readForm();
+    const lines = [
+      `"merchant_id": ${/^\d+$/.test(f.merchantId) ? f.merchantId : '{{MERCHANT_ID}}'},`,
+      `"order_id": "{{ORDER_ID}}",`,
+      `"email": "{{CUSTOMER_EMAIL}}",`,
+      `"delivery_country": "{{COUNTRY_CODE}}",`,
+      `"estimated_delivery_date": "{{YYYY-MM-DD}}"` + (f.optInStyle ? ',' : ''),
+    ];
+    if (f.optInStyle) lines.push(`"opt_in_style": "${f.optInStyle}"`);
+    const body = lines.map(l => '          ' + l).join('\n');
+    const langBlock = f.lang ?
+`
+
+<!-- BEGIN GCR Language Code -->
+<script>
+  window.___gcfg = {
+    lang: '${f.lang}'
+  };
+<\/script>
+<!-- END GCR Language Code -->` : '';
+    $('snippet').textContent =
+`<!-- BEGIN GCR Opt-in Module Code -->
+<script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer><\/script>
+
+<script>
+  window.renderOptIn = function() {
+    window.gapi.load('surveyoptin', function() {
+      window.gapi.surveyoptin.render(
+        {
+${body}
+        });
+    });
+  }
+<\/script>
+<!-- END GCR Opt-in Module Code -->${langBlock}`;
+  }
+
+  FIELDS.forEach(id => $(id).addEventListener('input', updateSnippet));
+  $('optInStyle').addEventListener('change', updateSnippet);
+
+  $('btn-copy').addEventListener('click', () => {
+    navigator.clipboard.writeText($('snippet').textContent);
+    $('btn-copy').textContent = 'Copied ✓';
+    setTimeout(() => $('btn-copy').textContent = 'Copy', 1500);
+  });
+
+  $('btn-rand').addEventListener('click', () => { randomise(); updateSnippet(); });
+
+  function testLink(f) {
+    const p = new URLSearchParams();
+    p.set('merchant_id', f.merchantId);
+    p.set('order_id', f.orderId);
+    p.set('email', f.email);
+    p.set('delivery_country', f.country);
+    p.set('estimated_delivery_date', f.deliveryDate);
+    if (f.optInStyle) p.set('opt_in_style', f.optInStyle);
+    if (f.lang) p.set('lang', f.lang);
+    p.set('autorender', '1');
+    return location.origin + location.pathname + '?' + p.toString();
+  }
+
+  $('btn-get-link').addEventListener('click', () => {
+    const f = readForm();
+    const err = validate(f);
+    if (err) { alert(err); return; }
+    const url = testLink(f);
+    const a = $('link-out');
+    a.href = url; a.textContent = url;
+    $('link-open-btn').onclick = () => window.open(url, '_blank');
+    $('link-result').style.display = 'block';
+  });
+
+  $('link-copy-btn').addEventListener('click', () => {
+    navigator.clipboard.writeText($('link-out').href);
+    $('link-copy-btn').textContent = 'Copied ✓';
+    setTimeout(() => $('link-copy-btn').textContent = 'Copy', 1500);
+  });
+
+  $('btn-reset').addEventListener('click', () => { location.href = location.origin + location.pathname; });
+
+  let progressTimer = null;
+
+  function startProgress() {
+    const wrap = $('progress-wrap');
+    const bar  = $('progress-bar');
+    wrap.style.display = 'block';
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    bar.style.background = '#1a73e8';
+    bar.offsetWidth;
+    bar.style.transition = 'width 3s cubic-bezier(.1, .6, .4, 1)';
+    bar.style.width = '80%';
+    progressTimer = setTimeout(() => { bar.style.transition = 'width 4s ease'; bar.style.width = '90%'; }, 3000);
+  }
+
+  function completeProgress(success) {
+    clearTimeout(progressTimer);
+    const bar = $('progress-bar');
+    bar.style.transition = 'width .3s ease';
+    bar.style.width = '100%';
+    bar.style.background = success ? '#1a73e8' : '#e55';
+    setTimeout(() => { $('progress-wrap').style.display = 'none'; }, 600);
+  }
+
+  // Google's script reads window.___gcfg.lang only when it first loads.
+  let loadedLang = null;
+  let pendingOptions = null;
+
+  // Iframes Google adds for the opt-in (it injects them outside our markup).
+  function optInFrames() {
+    return [...document.querySelectorAll('iframe')].filter(fr => /google\.com/.test(fr.src || ''));
+  }
+
+  window.renderOptIn = function() {
+    logEvent('platform.js loaded — gapi.load("surveyoptin")');
+    window.gapi.load('surveyoptin', function() {
+      if (!pendingOptions) return;
+      try {
+        window.gapi.surveyoptin.render(pendingOptions);
+        logEvent('gapi.surveyoptin.render called — order_id: ' + pendingOptions.order_id +
+          ' | country: ' + pendingOptions.delivery_country + ' | delivery: ' + pendingOptions.estimated_delivery_date);
+        watchForOptIn();
+      } catch (e) {
+        completeProgress(false);
+        setStatus('render failed: ' + e.message);
+        logEvent('render failed: ' + e.message, true);
+      }
+    });
+  };
+
+  function watchForOptIn() {
+    const start = Date.now();
+    const before = new Set(window.__gcrSeenFrames || []);
+    const poll = setInterval(() => {
+      const fresh = optInFrames().filter(fr => !before.has(fr));
+      if (fresh.length) {
+        clearInterval(poll);
+        window.__gcrSeenFrames = optInFrames();
+        completeProgress(true);
+        setStatus('Opt-in rendered by Google.');
+        logEvent('opt-in iframe added — ' + fresh[0].src.split('?')[0]);
+      } else if (Date.now() - start > 10000) {
+        clearInterval(poll);
+        completeProgress(false);
+        setStatus('No opt-in appeared within 10s — check the console, the merchant ID, and that Google accepts this domain for the account.');
+        logEvent('no opt-in iframe after 10s', true);
+      }
+    }, 250);
+  }
+
+  function render() {
+    const f = readForm();
+    const err = validate(f);
+    if (err) { alert(err); return; }
+
+    // Language already fixed for this page load: reload through the test link instead.
+    if (loadedLang !== null && f.lang !== loadedLang) {
+      location.href = testLink(f);
+      return;
+    }
+
+    pendingOptions = renderOptions(f);
+    startProgress();
+    setStatus('Loading Google opt-in…');
+
+    if (window.gapi && window.gapi.surveyoptin) {
+      // Script already loaded: render again with the new order.
+      window.renderOptIn();
+      return;
+    }
+    if (loadedLang !== null) return;  // script requested, renderOptIn will fire on load
+
+    loadedLang = f.lang;
+    if (f.lang) window.___gcfg = { lang: f.lang };
+    const s = document.createElement('script');
+    s.src = PLATFORM_SRC;
+    s.async = true; s.defer = true;
+    s.onerror = () => { completeProgress(false); setStatus('Failed to load platform.js.'); logEvent('platform.js failed to load', true); };
+    document.body.appendChild(s);
+    logEvent('platform.js requested' + (f.lang ? ' (lang ' + f.lang + ')' : ''));
+  }
+
+  $('btn-render').addEventListener('click', render);
+
+  // Auto-render when opened from a test link.
+  (function autoRenderFromLink() {
+    const p = new URLSearchParams(location.search);
+    const map = { merchant_id: 'merchantId', order_id: 'orderId', email: 'email', delivery_country: 'country',
+      estimated_delivery_date: 'deliveryDate', opt_in_style: 'optInStyle', lang: 'lang' };
+    let any = false;
+    Object.entries(map).forEach(([k, id]) => { if (p.has(k)) { $(id).value = p.get(k); any = true; } });
+    if (!any) randomise();
+    updateSnippet();
+    if (p.get('autorender') === '1') render();
+  })();
+
+  function setStatus(msg) {
+    $('widget-status').textContent = msg;
+  }
+
+  function logEvent(msg, isError) {
+    const list = $('tracker-events');
+    const placeholder = list.querySelector('li[style]');
+    if (placeholder) placeholder.remove();
+    const li = document.createElement('li');
+    if (isError) li.className = 'err';
+    const ts = document.createElement('span');
+    ts.className = 'ts';
+    ts.textContent = new Date().toLocaleTimeString();
+    li.appendChild(ts);
+    li.appendChild(document.createTextNode(msg));
+    list.prepend(li);
+  }
+</script>
+
+</body>
+</html>
