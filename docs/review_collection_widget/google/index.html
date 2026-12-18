@@ -329,22 +329,48 @@ ${body}
     });
   };
 
+  // Google adds the iframe straight away, inside a dialog wrapper that stays visibility:hidden
+  // until the opt-in content loads. Success = the wrapper becomes visible, not just the iframe existing.
+  function optInDialog(frame) {
+    const d = frame && frame.closest('div[role=dialog]');
+    return d || frame;
+  }
+
+  function isShown(el) {
+    if (!el) return false;
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return cs.visibility === 'visible' && cs.display !== 'none' && r.width > 50 && r.height > 50;
+  }
+
   function watchForOptIn() {
     const start = Date.now();
     const before = new Set(window.__gcrSeenFrames || []);
+    let frame = null;
     const poll = setInterval(() => {
-      const fresh = optInFrames().filter(fr => !before.has(fr));
-      if (fresh.length) {
+      if (!frame) {
+        frame = optInFrames().find(fr => !before.has(fr)) || null;
+        if (frame) {
+          window.__gcrSeenFrames = optInFrames();
+          logEvent('opt-in iframe added (still hidden) — ' + frame.src.split('?')[0]);
+        }
+      }
+      if (frame && isShown(optInDialog(frame))) {
         clearInterval(poll);
-        window.__gcrSeenFrames = optInFrames();
         completeProgress(true);
-        setStatus('Opt-in rendered by Google.');
-        logEvent('opt-in iframe added — ' + fresh[0].src.split('?')[0]);
-      } else if (Date.now() - start > 10000) {
+        setStatus('Opt-in dialog shown by Google.');
+        logEvent('opt-in dialog visible');
+      } else if (Date.now() - start > 12000) {
         clearInterval(poll);
         completeProgress(false);
-        setStatus('No opt-in appeared within 10s — check the console, the merchant ID, and that Google accepts this domain for the account.');
-        logEvent('no opt-in iframe after 10s', true);
+        if (frame) {
+          setStatus('Google did not show the opt-in: the dialog stayed hidden. Usually the opt-in page failed to load '
+            + '(e.g. 404 in the Network tab) — check that this merchant is enrolled and active in Google Customer Reviews.');
+          logEvent('opt-in dialog stayed hidden after 12s — Google did not serve the opt-in', true);
+        } else {
+          setStatus('No opt-in iframe within 12s — check the console and the merchant ID.');
+          logEvent('no opt-in iframe after 12s', true);
+        }
       }
     }, 250);
   }
