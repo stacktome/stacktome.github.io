@@ -30,7 +30,7 @@
     .snippet-header span { font-size: 12px; font-weight: 600; color: #555; letter-spacing: .3px; }
     .btn-copy { background: none; border: 1px solid #ccc; color: #555; font-size: 12px; padding: 4px 10px; border-radius: 4px; }
     .btn-copy:hover { background: #f5f5f5; }
-    pre#snippet { margin: 0; padding: 14px; background: #f8f8f8; border: 1px solid #e4e4e4; border-radius: 5px;
+    pre { margin: 0; padding: 14px; background: #f8f8f8; border: 1px solid #e4e4e4; border-radius: 5px;
       font-size: 12px; line-height: 1.6; white-space: pre; overflow-x: auto; color: #333; }
     #link-result { display: none; margin-bottom: 16px; padding: 12px 16px; background: #f3f7fe; border: 1px solid #1a73e8; border-radius: 5px; }
     #link-result strong { font-size: 12px; color: #555; }
@@ -40,25 +40,18 @@
     .link-btns button { padding: 5px 12px; font-size: 12px; border: none; border-radius: 4px; cursor: pointer; }
     .hint { font-size: 12px; color: #777; margin: -12px 0 20px; line-height: 1.5; }
     .hint code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
-    #domain-check { margin: 18px 0 0; padding: 12px 16px; border-radius: 5px; font-size: 13px; line-height: 1.5; border: 1px solid #d93025; background: #fdf2f2; color: #7a1c14; }
-    #domain-check.ok { border-color: #188038; background: #f1f8f3; color: #0d5323; }
+    #domain-check { display: none; margin: 18px 0 0; padding: 12px 16px; border-radius: 5px; font-size: 13px; line-height: 1.5; border: 1px solid #d93025; background: #fdf2f2; color: #7a1c14; }
     #domain-check strong { display: block; font-size: 14px; }
     code { overflow-wrap: anywhere; }
     .section { margin-bottom: 28px; font-size: 13px; line-height: 1.6; color: #444; }
-    .section h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+    .section h3 { font-size: 13px; margin: 20px 0 6px; color: #222; }
+    .section summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #222; margin-bottom: 10px; }
     .section p { margin: 0 0 10px; }
-    .section ol { margin: 0 0 10px; padding-left: 20px; }
     .section code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
     .section table { width: 100%; border-collapse: collapse; }
     .section th, .section td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid #eee; }
     .section th { font-size: 12px; color: #555; }
-    .section img { display: block; width: 100%; max-width: 480px; height: auto; margin-top: 10px; }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tabs button { background: none; border: 1px solid #ccc; color: #555; font-size: 12px; padding: 4px 10px; border-radius: 4px; }
-    .tabs button.on { background: #1a73e8; border-color: #1a73e8; color: #fff; }
     @media (max-width: 520px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
-    #tracker-log { margin: 20px 0 32px; }
-    #tracker-log h4 { font-size: 13px; color: #555; margin: 0 0 8px; font-weight: 600; letter-spacing: .3px; }
     #tracker-events { list-style: none; padding: 0; margin: 0; font-size: 12px; font-family: monospace; }
     #tracker-events li { padding: 6px 10px; background: #f3f7fe; border: 1px solid #1a73e8; border-radius: 4px; margin-bottom: 6px; color: #174ea6; }
     #tracker-events li.err { background: #fdf2f2; border-color: #e55; color: #a33; }
@@ -69,8 +62,8 @@
 
 <h2>Google Customer Reviews Opt-in — Embed Test</h2>
 <p class="subtitle">
-  Shows Google's survey opt-in with a StackTome Review Collection style embed: one script tag with <code>filter-params</code>.<br>
-  Demo only. StackTome has no Google collector on its CDN yet, so this page uses its own <code>widget.js</code> and calls no StackTome API.
+  Demo of Google's survey opt-in as a StackTome-style embed.
+  From the support site, Render Opt-in opens the Shopify test page, because Google only shows the dialog on the merchant's verified domain.
 </p>
 
 <div class="form-grid">
@@ -124,20 +117,14 @@
   <button class="btn-render" id="btn-get-link" style="background:#333">Get Test Link</button>
   <button class="btn-clear" id="btn-reset" title="Reloads the page without parameters so Google's script loads fresh">Reset page</button>
 </div>
-<p class="hint">
-  Google emails its survey after the estimated delivery date, only if the customer clicks YES. Clicking YES here sends the order to Google, so use test data.
-</p>
+<p class="hint">Use test data only: clicking YES sends the order to Google.</p>
 
 <div class="snippet-wrap">
   <div class="snippet-header">
-    <div class="tabs" id="snippet-tabs">
-      <button data-tab="embed" class="on">Embed snippet</button>
-      <button data-tab="console">Console test</button>
-      <button data-tab="google">Google script only</button>
-    </div>
+    <span>Embed snippet</span>
     <button class="btn-copy" id="btn-copy">Copy</button>
   </div>
-  <p class="hint" id="snippet-hint" style="margin:0 0 8px"></p>
+  <p class="hint" style="margin:0 0 8px">Goes on the order confirmation page, just before <code>&lt;/body&gt;</code>. Fill the <code>{{…}}</code> values from the order.</p>
   <pre id="snippet"></pre>
 </div>
 
@@ -155,27 +142,11 @@
   </div>
 </div>
 
-<div id="tracker-log">
-  <h4>Events <span style="font-weight:400;color:#aaa">(st:google-optin)</span></h4>
-  <ul id="tracker-events"><li style="color:#bbb;border-color:#ddd;background:#fafafa">No events yet — click Render Opt-in.</li></ul>
-</div>
+<details class="section" id="details">
+  <summary>Integration details</summary>
+  <p>Demo only: StackTome has no Google collector on its CDN yet, so the snippet loads this demo's <code>widget.js</code> and calls no StackTome API.</p>
 
-<div class="section">
-  <h3>See the live dialog</h3>
-  <p>For the demo merchant, click <b>Render Opt-in</b>. For another merchant, run the test on its verified domain:</p>
-  <ol>
-    <li>Open <a id="live-link" target="_blank" rel="noopener"></a> in Chrome.</li>
-    <li>Open DevTools (F12) and go to the Console.</li>
-    <li>Paste the <b>Console test</b> snippet from above and press Enter. Chrome may ask you to type <code>allow pasting</code> first.</li>
-  </ol>
-  <p>This runs only in your browser and changes nothing on the website. You should see this:</p>
-  <img src="optin-dialog.png" width="652" height="274" alt="Google opt-in dialog titled Share your opinion, with NO and YES buttons">
-  <p>To make <b>Render Opt-in</b> work for another merchant, create a page on its verified domain (in Shopify: Online Store → Pages → Add page → <code>&lt;/&gt;</code> HTML view) with this one line:</p>
-  <p><code>&lt;script src="https://support.stacktome.com/review_collection_widget/google/store-page.js"&gt;&lt;/script&gt;</code></p>
-</div>
-
-<div class="section">
-  <h3>How it fits StackTome Review Collection</h3>
+  <h3>Field mapping</h3>
   <table>
     <tr><th>Trustpilot collector</th><th>Google opt-in</th></tr>
     <tr><td><code>reference</code></td><td><code>order_id</code></td></tr>
@@ -189,7 +160,13 @@
     <tr><td>Thumbs up/down prefilter</td><td>Left out. <a href="https://support.google.com/merchants/answer/14629305" target="_blank" rel="noopener">Google requires the opt-in to be shown to all customers</a>.</td></tr>
     <tr><td><code>st:review-invite</code> on star click</td><td><code>st:google-optin</code> when the dialog is shown or stays hidden. Google documents no callback for YES or NO.</td></tr>
   </table>
-</div>
+
+  <h3>Google's own script</h3>
+  <pre id="google-snippet"></pre>
+
+  <h3>Event log (<code>st:google-optin</code>)</h3>
+  <ul id="tracker-events"><li style="color:#bbb;border-color:#ddd;background:#fafafa">No events yet.</li></ul>
+</details>
 
 <script>
 (() => {  // own scope: store-page.js also runs this inside a store's page
@@ -252,23 +229,15 @@
   function updateDomainCheck() {
     const domain = cleanDomain($('verifiedDomain').value);
     const ok = domainMatches(domain);
-    const box = $('domain-check');
     const viaStore = !!storePage(readForm());
-    box.className = ok || viaStore ? 'ok' : '';
+    const box = $('domain-check');
+    box.style.display = ok || viaStore ? 'none' : 'block';
+    if (ok || viaStore) return;
     const title = document.createElement('strong');
-    title.textContent = ok ? 'This page is on the verified domain'
-      : viaStore ? 'Render Opt-in opens the test store'
-      : domain ? 'The dialog cannot appear on this page' : 'Enter the verified domain first';
-    const text = ok ? `Google can show this merchant's opt-in on ${location.hostname}.`
-      : viaStore ? `Google only shows this merchant's opt-in on its verified domain, ${domain}, not on ${location.hostname}. `
-          + 'Render Opt-in takes you to this same test page on the store, with your values, and shows the dialog there.'
-      : domain ? `Google only shows this merchant's opt-in on its verified domain, ${domain}, or a subdomain of it. You are on ${location.hostname}, `
-          + 'so Render Opt-in will load the script and then get a 404. To see the dialog, use the Console test below.'
-      : 'Google only shows the opt-in on the website claimed for this merchant in Merchant Center, and returns 404 elsewhere.';
-    box.replaceChildren(title, text);
-    const link = $('live-link');
-    link.textContent = domain ? 'https://' + domain + '/' : 'the verified domain';
-    if (domain) link.href = 'https://' + domain + '/'; else link.removeAttribute('href');
+    title.textContent = domain ? 'The dialog cannot appear on this page' : 'Enter the verified domain first';
+    box.replaceChildren(title, domain
+      ? `Google only shows this merchant's opt-in on its verified domain, ${domain}, or a subdomain of it. You are on ${location.hostname}.`
+      : 'Google only shows the opt-in on the website claimed for this merchant in Merchant Center.');
   }
 
   function readForm() {
@@ -308,30 +277,21 @@
     return o;
   }
 
-  const SNIPPET_HINTS = {
-    embed: 'Goes on the order confirmation page, just before </body>. Fill the {{…}} values from the order. The script URL is this demo, not a production file.',
-    console: 'Uses the test order from the form. Run it in the browser console on the verified domain.',
-    google: "Google's own code without StackTome, for comparison.",
-  };
-  let snippetTab = 'embed';
-
-  function buildSnippet(f) {
-    const vars = { ...f, merchantId: f.merchantId || '{{MERCHANT_ID}}', orderId: '{{ORDER_ID}}', email: '{{CUSTOMER_EMAIL}}',
+  // Order values stay as {{…}} placeholders in the copyable code.
+  function withPlaceholders(f) {
+    return { ...f, merchantId: f.merchantId || '{{MERCHANT_ID}}', orderId: '{{ORDER_ID}}', email: '{{CUSTOMER_EMAIL}}',
       country: '{{COUNTRY_CODE}}', deliveryDate: '{{YYYY-MM-DD}}' };
-    if (snippetTab === 'console') {
-      return `(() => {
-  const s = document.createElement('script');
-  s.src = '${WIDGET_SRC}';
-  s.setAttribute('filter-params', JSON.stringify(${JSON.stringify(filterParams(f), null, 2).replace(/\n/g, '\n  ')}));
-  document.body.appendChild(s);
-})();`;
-    }
-    if (snippetTab === 'embed') {
-      const json = JSON.stringify(filterParams(vars), null, 2).replace(/'/g, '&#39;').replace(/\n/g, '\n  ');
-      return `<script src="${WIDGET_SRC}"
+  }
+
+  function embedSnippet(f) {
+    const json = JSON.stringify(filterParams(withPlaceholders(f)), null, 2).replace(/'/g, '&#39;').replace(/\n/g, '\n  ');
+    return `<script src="${WIDGET_SRC}"
   filter-params='${json}'>
 <\/script>`;
-    }
+  }
+
+  function googleSnippet(f) {
+    const vars = withPlaceholders(f);
     const o = { merchant_id: Number(f.merchantId) || '{{MERCHANT_ID}}', order_id: vars.orderId, email: vars.email,
       delivery_country: vars.country, estimated_delivery_date: vars.deliveryDate };
     if (f.optInStyle) o.opt_in_style = f.optInStyle;
@@ -349,17 +309,11 @@
   }
 
   function updateSnippet() {
-    $('snippet').textContent = buildSnippet(readForm());
-    $('snippet-hint').textContent = SNIPPET_HINTS[snippetTab];
-    document.querySelectorAll('#snippet-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === snippetTab));
+    const f = readForm();
+    $('snippet').textContent = embedSnippet(f);
+    $('google-snippet').textContent = googleSnippet(f);
     updateDomainCheck();
   }
-
-  $('snippet-tabs').addEventListener('click', (e) => {
-    if (!e.target.dataset.tab) return;
-    snippetTab = e.target.dataset.tab;
-    updateSnippet();
-  });
 
   FIELDS.forEach(id => $(id).addEventListener('input', updateSnippet));
   $('optInStyle').addEventListener('change', updateSnippet);
