@@ -214,3 +214,61 @@ Example of a working trigger configuration:
 If you encounter any issues or have additional questions, please reach out to **StackTome Support**.
 
 <iframe width="640" height="364" src="https://www.loom.com/embed/066359f809994f5d87a08818e2d449ba" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+
+---
+
+## Connecting Trustpilot to StackTome via Forwarding Email (SiteGround)
+
+This guide provides step-by-step instructions on how to connect **Trustpilot** to **StackTome** by forwarding your Trustpilot login emails using a **SiteGround** email filter. Use it if your Trustpilot login inbox is a mailbox hosted by SiteGround.
+
+You will set up a filter in SiteGround Site Tools that sends your Trustpilot login verification emails to your dedicated StackTome group email address.
+
+---
+
+## Prerequisites
+* A valid **Trustpilot** account, with its login inbox hosted by **SiteGround**.
+* Your dedicated **StackTome** account group email address (e.g., `demo@stacktome.com`).
+* Access to SiteGround **Site Tools** for your domain, and to your StackTome group email inbox.
+
+---
+
+## Step-by-Step Instructions
+
+### Step 1: Open Email Filters in Site Tools
+1. Log in to SiteGround and open **Site Tools** for the domain of your Trustpilot login inbox.
+2. Go to **Email > Filters**.
+3. Select the **User-Level Filters** tab and choose the email account that receives your Trustpilot login emails.
+
+### Step 2: Create the Forwarding Filter
+1. Under **Create New Filter**, enter a **Filter Name**, e.g. "StackTome Trustpilot login".
+2. Add a condition that matches the sender `noreply.login@trustpilot.com`.
+3. Choose the action **Redirect to Email** and enter your StackTome account email address — this is your account name tagged `@stacktome.com` (e.g. for an account named `julies-shop`, use `julies-shop@stacktome.com`).
+4. Click **Create**.
+
+> **Important:** Use **Email > Filters**, not **Email > Forwarders**. A forwarder has no conditions, so it would forward all of your email, not only the Trustpilot login emails.
+
+> **Note:** SiteGround filtering does not leave a copy of the email in the filtered mailbox. While this filter is active, your Trustpilot login emails arrive in the StackTome group inbox instead of your own. If you need a sign-in link yourself, open it from the group inbox.
+
+See SiteGround's guide for more on [email filtering](https://www.siteground.com/tutorials/email/useraccount-filtering).
+
+---
+
+## Step 3: Verify the Setup
+1. Go to the Trustpilot Business login screen and request a fresh login email.
+2. Open your **StackTome group inbox** and confirm that the login email arrived.
+
+---
+
+## Step 4: Connect inside StackTome (Optional) - Can ask support to do it
+1. Within your StackTome dashboard, use your dedicated StackTome email address to initiate the connection.
+2. Select the appropriate **Country** you normally use for connecting to Trustpilot.
+3. Proceed with **ConnectAsUser**. The system will now automatically capture the forwarded login tokens, and your integration should function smoothly.
+
+---
+
+## Troubleshooting & Support
+* **Login email never arrives?** Check that the filter is on the mailbox that receives the Trustpilot login email, and that the condition matches the sender `noreply.login@trustpilot.com`.
+* **Filter never applies?** Confirm that SiteGround hosts your email. If your domain's email is on Google Workspace or Microsoft 365, SiteGround filters do not see it, so use the Gmail or Outlook guide above.
+* **Want to stop forwarding?** Go to **Email > Filters**, open the filter list under **Manage filters**, and delete the filter.
+
+If you encounter any issues or have additional questions, please reach out to **StackTome Support**.
