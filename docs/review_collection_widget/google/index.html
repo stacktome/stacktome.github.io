@@ -169,6 +169,8 @@
   </ol>
   <p>This runs only in your browser and changes nothing on the store. You should see this:</p>
   <img src="optin-dialog.png" width="652" height="274" alt="Google opt-in dialog titled Share your opinion, with NO and YES buttons">
+  <p>To make <b>Render Opt-in</b> itself work, open this test page on the verified domain. Create a page there (in Shopify: Online Store → Pages → Add page → <code>&lt;/&gt;</code> HTML view) with this one line:</p>
+  <p><code>&lt;script src="https://support.stacktome.com/review_collection_widget/google/store-page.js"&gt;&lt;/script&gt;</code></p>
 </div>
 
 <div class="section">
@@ -189,6 +191,7 @@
 </div>
 
 <script>
+(() => {  // own scope: store-page.js also runs this inside a store's page
   const HANDLES = ['james.brown', 'sofia.patel', 'lucas.meyer', 'emma.j', 'carlos.r', 'yuki.t', 'amara.osei', 'lena.m'];
   // example.com only: a YES in the live dialog makes Google email this address.
   const EMAIL_DOMAIN = 'example.com';
@@ -486,6 +489,7 @@
     li.appendChild(document.createTextNode(msg));
     list.prepend(li);
   }
+})();
 </script>
 
 </body>
