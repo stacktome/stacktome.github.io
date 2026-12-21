@@ -24,6 +24,8 @@
     hr { margin: 0 0 24px; border: none; border-top: 1px solid #eee; }
     #progress-wrap { height: 3px; background: #eee; border-radius: 2px; margin-bottom: 16px; display: none; }
     #progress-bar  { height: 100%; width: 0; background: #1a73e8; border-radius: 2px; transition: width .4s ease; }
+    .toggle-row { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin: 0; cursor: pointer; }
+    .toggle-row input { width: auto; }
     #widget-status { font-size: 12px; color: #888; margin-bottom: 8px; min-height: 18px; }
     .snippet-wrap { margin-bottom: 28px; }
     .snippet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -115,23 +117,14 @@
   <button class="btn-rand" id="btn-rand">Randomise</button>
   <button class="btn-render" id="btn-render">Render Opt-in</button>
   <button class="btn-render" id="btn-get-link" style="background:#333">Get Test Link</button>
+  <label class="toggle-row"><input type="checkbox" id="prefilter-toggle"> Prefilter (👍 / 👎)</label>
   <button class="btn-clear" id="btn-reset" title="Reloads the page without parameters so Google's script loads fresh">Reset page</button>
 </div>
 <p class="hint">Use test data only: clicking YES sends the order to Google.</p>
 
-<div class="snippet-wrap">
-  <div class="snippet-header">
-    <span>Embed snippet</span>
-    <button class="btn-copy" id="btn-copy">Copy</button>
-  </div>
-  <p class="hint" style="margin:0 0 8px">Goes on the order confirmation page, just before <code>&lt;/body&gt;</code>. Fill the <code>{{…}}</code> values from the order.</p>
-  <pre id="snippet"></pre>
-</div>
-
-<hr>
-
 <div id="progress-wrap"><div id="progress-bar"></div></div>
-<div id="widget-status"></div>
+<div id="widget-status" role="status"></div>
+<div id="widget-container"></div>
 
 <div id="link-result">
   <strong>Test link</strong> <span style="font-size:12px;color:#999">(opens the test page and renders the opt-in straight away)</span>
@@ -141,6 +134,17 @@
     <button style="background:#1a73e8;color:#fff" id="link-open-btn">Open</button>
   </div>
 </div>
+
+<div class="snippet-wrap">
+  <div class="snippet-header">
+    <span>Embed snippet</span>
+    <button class="btn-copy" id="btn-copy">Copy</button>
+  </div>
+  <p class="hint" style="margin:0 0 8px">Goes on the order confirmation page. With the prefilter on, the thumbs appear where you place it. Fill the <code>{{…}}</code> values from the order.</p>
+  <pre id="snippet"></pre>
+</div>
+
+<hr>
 
 <details class="section" id="details">
   <summary>Integration details</summary>
@@ -157,7 +161,7 @@
     <tr><td>No equivalent</td><td><code>delivery_country</code> and <code>estimated_delivery_date</code>, both required. The order page has to supply them.</td></tr>
     <tr><td>Stars inside a placeholder div</td><td>Google's own dialog over the page, so no placeholder is needed</td></tr>
     <tr><td>Embed on a page, or link from an invite email</td><td>Embed only. <a href="https://support.google.com/merchants/answer/14629205" target="_blank" rel="noopener">Google places the opt-in on the order confirmation page</a>.</td></tr>
-    <tr><td>Thumbs up/down prefilter</td><td>Left out. <a href="https://support.google.com/merchants/answer/14629305" target="_blank" rel="noopener">Google requires the opt-in to be shown to all customers</a>.</td></tr>
+    <tr><td>Thumbs up/down prefilter</td><td><code>prefilter</code> and <code>supportEmail</code>. Demo only: <a href="https://support.google.com/merchants/answer/14629305" target="_blank" rel="noopener">Google requires the opt-in to be shown to all customers</a>, and 👎 skips it.</td></tr>
     <tr><td><code>st:review-invite</code> on star click</td><td><code>st:google-optin</code> when the dialog is shown or stays hidden. Google documents no callback for YES or NO.</td></tr>
   </table>
 
@@ -179,6 +183,7 @@
   // The same test page on the demo merchant's own store, loaded there by store-page.js.
   const DEMO_STORE_PAGE = 'https://test2-fuzzylabs-store.myshopify.com/pages/google-reviews-opt-in-test';
   const WIDGET_SRC = 'https://support.stacktome.com/review_collection_widget/google/widget.js';
+  const SUPPORT_EMAIL = 'support@stacktome.com';  // shown after 👎
   const FIELDS = ['merchantId', 'verifiedDomain', 'orderId', 'email', 'country', 'deliveryDate', 'optInStyle', 'lang'];
   const $ = (id) => document.getElementById(id);
 
@@ -250,6 +255,7 @@
       deliveryDate: $('deliveryDate').value.trim(),
       optInStyle:   $('optInStyle').value,
       lang:         $('lang').value.trim(),
+      prefilter:    $('prefilter-toggle').checked,
     };
   }
 
@@ -274,6 +280,7 @@
     };
     if (f.lang) o.locale = f.lang;
     if (f.optInStyle) o.optInStyle = f.optInStyle;
+    if (f.prefilter) { o.prefilter = true; o.supportEmail = SUPPORT_EMAIL; }
     return o;
   }
 
@@ -317,6 +324,7 @@
 
   FIELDS.forEach(id => $(id).addEventListener('input', updateSnippet));
   $('optInStyle').addEventListener('change', updateSnippet);
+  $('prefilter-toggle').addEventListener('change', () => { $('widget-container').replaceChildren(); setStatus(''); updateSnippet(); });
 
   $('btn-copy').addEventListener('click', () => {
     navigator.clipboard.writeText($('snippet').textContent);
@@ -336,6 +344,7 @@
     p.set('estimated_delivery_date', f.deliveryDate);
     if (f.optInStyle) p.set('opt_in_style', f.optInStyle);
     if (f.lang) p.set('lang', f.lang);
+    if (f.prefilter) p.set('prefilter', '1');
     p.set('autorender', '1');
     return (storePage(f) || location.origin + location.pathname) + '?' + p.toString();
   }
@@ -386,16 +395,16 @@
   // Google reads the language once, when its script first loads.
   let loadedLang = null;
 
-  function render() {
+  let rendered = null;  // form values behind the thumbs on screen
+
+  function render({ thumbsUp = false } = {}) {
     const f = readForm();
+    const gate = f.prefilter && !thumbsUp;
     const err = validate(f);
     if (err) { alert(err); return; }
 
-    if (storePage(f)) {
-      setStatus('Opening the test store…');
-      location.href = testLink(f);
-      return;
-    }
+    // The thumbs work on any domain; only Google's dialog needs the store.
+    if (storePage(f) && !gate) { openStore(f); return; }
 
     // Language already fixed for this page load: reload through the test link instead.
     if (loadedLang !== null && f.lang !== loadedLang) {
@@ -404,15 +413,20 @@
     }
     loadedLang = f.lang;
 
-    document.querySelectorAll('script[data-st-embed-test]').forEach(s => s.remove());
+    rendered = f;
+    $('widget-container').replaceChildren();
     startProgress();
-    setStatus('Loading Google opt-in…');
+    setStatus(gate ? 'Loading prefilter…' : 'Loading Google opt-in…');
     const s = document.createElement('script');
-    s.setAttribute('data-st-embed-test', '1');
     s.src = 'widget.js?' + Date.now();
-    s.setAttribute('filter-params', JSON.stringify(filterParams(f)));
+    s.setAttribute('filter-params', JSON.stringify(filterParams({ ...f, prefilter: gate })));
     s.onerror = () => { completeProgress(false); setStatus('Failed to load widget.js.'); };
-    document.body.appendChild(s);
+    $('widget-container').appendChild(s);
+  }
+
+  function openStore(f) {
+    setStatus('Opening the test store…');
+    location.href = testLink(f) + (f.prefilter ? '&thumbs=up' : '');  // thumbs=up: do not ask again there
   }
 
   // Tracker event, fired by widget.js (e.g. forward to GTM)
@@ -421,7 +435,15 @@
     const failed = d.status === 'not_shown' || d.status === 'error';
     logEvent(`st:google-optin — status: ${d.status} | order_id: ${d.order_id} | merchant_id: ${d.merchant_id} | page: ${d.page_host}`, failed);
     if (d.status === 'requested') return;
+    if (d.status === 'thumbs_up') {
+      if (storePage(rendered)) { e.preventDefault(); openStore(rendered); return; }
+      startProgress();
+      setStatus('Loading Google opt-in…');
+      return;
+    }
     completeProgress(!failed);
+    if (d.status === 'prefilter_shown') { setStatus('Prefilter: choose 👍 or 👎.'); return; }
+    if (d.status === 'thumbs_down') { setStatus('Thumbs down: Google opt-in not requested.'); return; }
     if (d.status === 'shown') { setStatus('Opt-in dialog shown by Google.'); return; }
     if (d.status === 'error') { setStatus('Error: ' + d.message); return; }
     const domain = readForm().domain;
@@ -430,7 +452,7 @@
       : 'Google did not show the dialog. Check that this website is the one claimed for the merchant and that Customer Reviews is active in Merchant Center.');
   });
 
-  $('btn-render').addEventListener('click', render);
+  $('btn-render').addEventListener('click', () => render());
 
   // Auto-render when opened from a test link.
   (function autoRenderFromLink() {
@@ -439,9 +461,10 @@
       estimated_delivery_date: 'deliveryDate', opt_in_style: 'optInStyle', lang: 'lang' };
     let any = false;
     Object.entries(map).forEach(([k, id]) => { if (p.has(k)) { $(id).value = p.get(k); any = true; } });
+    $('prefilter-toggle').checked = p.get('prefilter') === '1';
     if (!any) randomise();
     updateSnippet();
-    if (p.get('autorender') === '1') render();
+    if (p.get('autorender') === '1') render({ thumbsUp: p.get('thumbs') === 'up' });
   })();
 
   function setStatus(msg) {

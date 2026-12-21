@@ -8,10 +8,15 @@
  *                     "deliveryCountry":"GB","estimatedDeliveryDate":"2026-01-31"}'>
  *   </script>
  *
+ * Optional thumbs gate, as in the Trustpilot collector: add "prefilter":true and "supportEmail":"...".
+ * The thumbs appear where the script tag is placed. 👍 asks Google for the opt-in, 👎 shows the support email.
+ *
  * No placeholder div: Google draws the opt-in as its own dialog on top of the page.
  * Google only serves it on the website claimed for merchantId in Merchant Center (or a subdomain of it).
  *
- * Fires `st:google-optin` on document: detail.status is requested | shown | not_shown | error.
+ * Fires `st:google-optin` on document: detail.status is requested | shown | not_shown | error,
+ * and with the gate also prefilter_shown | thumbs_up | thumbs_down. Calling preventDefault() on thumbs_up
+ * stops the opt-in (the test page uses it to continue on the verified domain).
  * Google documents no callback for the customer's YES / NO, so that answer is not reported.
  */
 (function () {
@@ -30,7 +35,8 @@
 
   function emit(status, message) {
     if (status === 'error' || status === 'not_shown') console.error(TAG, message);
-    document.dispatchEvent(new CustomEvent('st:google-optin', {
+    return document.dispatchEvent(new CustomEvent('st:google-optin', {
+      cancelable: status === 'thumbs_up',
       detail: { status, message, order_id: p.reference, merchant_id: p.merchantId, page_host: location.hostname },
     }));
   }
@@ -87,14 +93,59 @@
     });
   }
 
-  emit('requested', 'opt-in requested');
-  if (window.gapi && window.gapi.load) { render(); return; }
+  function requestOptIn() {
+    emit('requested', 'opt-in requested');
+    if (window.gapi && window.gapi.load) { render(); return; }
 
-  if (p.locale) window.___gcfg = { ...window.___gcfg, lang: p.locale };  // read once, when platform.js loads
-  window.renderOptIn = render;
-  const s = document.createElement('script');
-  s.src = 'https://apis.google.com/js/platform.js?onload=renderOptIn';
-  s.async = true;
-  s.onerror = () => emit('error', 'platform.js failed to load');
-  document.body.appendChild(s);
+    if (p.locale) window.___gcfg = { ...window.___gcfg, lang: p.locale };  // read once, when platform.js loads
+    window.renderOptIn = render;
+    const s = document.createElement('script');
+    s.src = 'https://apis.google.com/js/platform.js?onload=renderOptIn';
+    s.async = true;
+    s.onerror = () => emit('error', 'platform.js failed to load');
+    document.body.appendChild(s);
+  }
+
+  function showSupportContact(box) {
+    const link = document.createElement('a');
+    link.href = `mailto:${p.supportEmail}?subject=${encodeURIComponent('Feedback on order ' + p.reference)}`;
+    link.textContent = p.supportEmail;
+    const title = document.createElement('strong');
+    title.textContent = 'Sorry to hear that';
+    const text = document.createElement('p');
+    text.style.margin = '6px 0 0';
+    text.append('Please email us at ', link, ' and we will help.');
+    box.replaceChildren(title, text);
+  }
+
+  function showPrefilter() {
+    const box = document.createElement('div');
+    box.className = 'st-google-prefilter';
+    box.style.cssText = 'text-align:center;padding:24px;font-family:sans-serif';
+    // No question text, as in the Trustpilot gate: the page supplies its own heading.
+    const button = 'font-size:24px;border:none;background:none;cursor:pointer;margin:0 12px';
+    box.innerHTML = `
+      <button type="button" data-choice="up" aria-label="Thumbs up" style="${button}">👍</button>
+      <button type="button" data-choice="down" aria-label="Thumbs down" style="${button}">👎</button>`;
+    box.addEventListener('click', (e) => {
+      const button = e.target.closest('[data-choice]');
+      if (!button) return;
+      if (button.dataset.choice === 'down') {
+        showSupportContact(box);
+        emit('thumbs_down', 'support email shown');
+        return;
+      }
+      box.remove();
+      if (emit('thumbs_up', 'opt-in wanted')) requestOptIn();
+    });
+    script.before(box);
+    emit('prefilter_shown', 'thumbs shown');
+  }
+
+  if (!p.prefilter) { requestOptIn(); return; }
+  if (!/^[^\s@<>"'?&]+@[^\s@<>"'?&]+\.[^\s@<>"'?&]+$/.test(p.supportEmail || '')) {
+    emit('error', 'prefilter needs a valid supportEmail');
+    return;
+  }
+  showPrefilter();
 })();
