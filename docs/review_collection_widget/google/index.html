@@ -40,7 +40,24 @@
     .link-btns button { padding: 5px 12px; font-size: 12px; border: none; border-radius: 4px; cursor: pointer; }
     .hint { font-size: 12px; color: #777; margin: -12px 0 20px; line-height: 1.5; }
     .hint code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
-    #tracker-log { margin-top: 20px; }
+    #domain-check { margin: 18px 0 0; padding: 12px 16px; border-radius: 5px; font-size: 13px; line-height: 1.5; border: 1px solid #d93025; background: #fdf2f2; color: #7a1c14; }
+    #domain-check.ok { border-color: #188038; background: #f1f8f3; color: #0d5323; }
+    #domain-check strong { display: block; font-size: 14px; }
+    code { overflow-wrap: anywhere; }
+    .section { margin-bottom: 28px; font-size: 13px; line-height: 1.6; color: #444; }
+    .section h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+    .section p { margin: 0 0 10px; }
+    .section ol { margin: 0 0 10px; padding-left: 20px; }
+    .section code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+    .section table { width: 100%; border-collapse: collapse; }
+    .section th, .section td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid #eee; }
+    .section th { font-size: 12px; color: #555; }
+    .section img { display: block; width: 100%; max-width: 480px; height: auto; margin-top: 10px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tabs button { background: none; border: 1px solid #ccc; color: #555; font-size: 12px; padding: 4px 10px; border-radius: 4px; }
+    .tabs button.on { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+    #tracker-log { margin: 20px 0 32px; }
     #tracker-log h4 { font-size: 13px; color: #555; margin: 0 0 8px; font-weight: 600; letter-spacing: .3px; }
     #tracker-events { list-style: none; padding: 0; margin: 0; font-size: 12px; font-family: monospace; }
     #tracker-events li { padding: 6px 10px; background: #f3f7fe; border: 1px solid #1a73e8; border-radius: 4px; margin-bottom: 6px; color: #174ea6; }
@@ -52,14 +69,18 @@
 
 <h2>Google Customer Reviews Opt-in — Embed Test</h2>
 <p class="subtitle">
-  Survey opt-in module, rendered directly by Google (no StackTome API call).<br>
-  Loads <code>https://apis.google.com/js/platform.js?onload=renderOptIn</code> → <code>gapi.surveyoptin.render({…})</code>
+  Shows Google's survey opt-in with a StackTome Review Collection style embed: one script tag with <code>filter-params</code>.<br>
+  Demo only. StackTome has no Google collector on its CDN yet, so this page uses its own <code>widget.js</code> and calls no StackTome API.
 </p>
 
 <div class="form-grid">
   <div class="full">
     <label>Merchant ID <span style="font-weight:400;color:#999">(Merchant Center account ID)</span></label>
     <input id="merchantId" type="text" inputmode="numeric" value="5691496277">
+  </div>
+  <div class="full">
+    <label>Verified domain <span style="font-weight:400;color:#999">(website claimed for this merchant in Merchant Center)</span></label>
+    <input id="verifiedDomain" type="text" placeholder="e.g. merchant.com">
   </div>
   <div>
     <label>Order ID <span style="font-weight:400;color:#999">(unique per order)</span></label>
@@ -95,6 +116,8 @@
   </div>
 </div>
 
+<div id="domain-check" role="status"></div>
+
 <div class="actions">
   <button class="btn-rand" id="btn-rand">Randomise</button>
   <button class="btn-render" id="btn-render">Render Opt-in</button>
@@ -102,17 +125,19 @@
   <button class="btn-clear" id="btn-reset" title="Reloads the page without parameters so Google's script loads fresh">Reset page</button>
 </div>
 <p class="hint">
-  The module asks the customer to opt in. Google sends the survey email after the estimated delivery date, only if they say yes —
-  nothing goes to StackTome. Use a real order ID and email only when you mean to test the full survey.
-  The language is read once, when Google's script first loads: changing it reloads the page.
-  The opt-in may not appear if Google does not accept this domain for the merchant account.
+  Google emails its survey after the estimated delivery date, only if the customer clicks YES. Clicking YES here sends the order to Google, so use test data.
 </p>
 
 <div class="snippet-wrap">
   <div class="snippet-header">
-    <span>Embed snippet <span style="font-weight:400;color:#999">(order confirmation page, just before &lt;/body&gt;)</span></span>
+    <div class="tabs" id="snippet-tabs">
+      <button data-tab="embed" class="on">Embed snippet</button>
+      <button data-tab="console">Console test</button>
+      <button data-tab="google">Google script only</button>
+    </div>
     <button class="btn-copy" id="btn-copy">Copy</button>
   </div>
+  <p class="hint" id="snippet-hint" style="margin:0 0 8px"></p>
   <pre id="snippet"></pre>
 </div>
 
@@ -131,16 +156,47 @@
 </div>
 
 <div id="tracker-log">
-  <h4>Events <span style="font-weight:400;color:#aaa">(script load and render)</span></h4>
+  <h4>Events <span style="font-weight:400;color:#aaa">(st:google-optin)</span></h4>
   <ul id="tracker-events"><li style="color:#bbb;border-color:#ddd;background:#fafafa">No events yet — click Render Opt-in.</li></ul>
+</div>
+
+<div class="section">
+  <h3>See the live dialog</h3>
+  <ol>
+    <li>Open <a id="live-link" target="_blank" rel="noopener"></a> in Chrome.</li>
+    <li>Open DevTools (F12) and go to the Console.</li>
+    <li>Paste the <b>Console test</b> snippet from above and press Enter. Chrome may ask you to type <code>allow pasting</code> first.</li>
+  </ol>
+  <p>This runs only in your browser and changes nothing on the store. You should see this:</p>
+  <img src="optin-dialog.png" width="652" height="274" alt="Google opt-in dialog titled Share your opinion, with NO and YES buttons">
+</div>
+
+<div class="section">
+  <h3>How it fits StackTome Review Collection</h3>
+  <table>
+    <tr><th>Trustpilot collector</th><th>Google opt-in</th></tr>
+    <tr><td><code>reference</code></td><td><code>order_id</code></td></tr>
+    <tr><td><code>email</code></td><td><code>email</code></td></tr>
+    <tr><td><code>locale</code></td><td><code>___gcfg.lang</code></td></tr>
+    <tr><td><code>name</code></td><td>Not used</td></tr>
+    <tr><td><code>apiKey</code>, <code>widgetId</code></td><td>Not used in this demo. A StackTome version would keep the merchant ID in the widget config.</td></tr>
+    <tr><td>No equivalent</td><td><code>delivery_country</code> and <code>estimated_delivery_date</code>, both required. The order page has to supply them.</td></tr>
+    <tr><td>Stars inside a placeholder div</td><td>Google's own dialog over the page, so no placeholder is needed</td></tr>
+    <tr><td>Embed on a page, or link from an invite email</td><td>Embed only. <a href="https://support.google.com/merchants/answer/14629205" target="_blank" rel="noopener">Google places the opt-in on the order confirmation page</a>.</td></tr>
+    <tr><td>Thumbs up/down prefilter</td><td>Left out. <a href="https://support.google.com/merchants/answer/14629305" target="_blank" rel="noopener">Google requires the opt-in to be shown to all customers</a>.</td></tr>
+    <tr><td><code>st:review-invite</code> on star click</td><td><code>st:google-optin</code> when the dialog is shown or stays hidden. Google documents no callback for YES or NO.</td></tr>
+  </table>
 </div>
 
 <script>
   const HANDLES = ['james.brown', 'sofia.patel', 'lucas.meyer', 'emma.j', 'carlos.r', 'yuki.t', 'amara.osei', 'lena.m'];
-  const DOMAINS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com'];
+  // example.com only: a YES in the live dialog makes Google email this address.
+  const EMAIL_DOMAIN = 'example.com';
   const COUNTRIES = ['GB', 'US', 'DK', 'DE', 'SE', 'NL', 'FR', 'AU'];
-  const PLATFORM_SRC = 'https://apis.google.com/js/platform.js?onload=renderOptIn';
-  const FIELDS = ['merchantId', 'orderId', 'email', 'country', 'deliveryDate', 'optInStyle', 'lang'];
+  const DEMO_MERCHANT = '5691496277';
+  const DEMO_DOMAIN   = 'test2-fuzzylabs-store.myshopify.com';
+  const WIDGET_SRC = 'https://support.stacktome.com/review_collection_widget/google/widget.js';
+  const FIELDS = ['merchantId', 'verifiedDomain', 'orderId', 'email', 'country', 'deliveryDate', 'optInStyle', 'lang'];
   const $ = (id) => document.getElementById(id);
 
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -151,23 +207,59 @@
 
   function randomise() {
     $('orderId').value      = 'ORD-' + Math.floor(10000 + Math.random() * 90000);
-    $('email').value        = pick(HANDLES) + '+' + Date.now().toString(36) + '@' + pick(DOMAINS);
+    $('email').value        = pick(HANDLES) + '+' + Date.now().toString(36) + '@' + EMAIL_DOMAIN;
     $('country').value      = pick(COUNTRIES);
     $('deliveryDate').value = isoDate(3 + Math.floor(Math.random() * 5));
   }
 
-  // Remember the merchant ID across visits.
+  // Remember the merchant ID and its domain across visits.
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
-  const savedMerchant = store.get('st-gcr-test-merchant-id');
-  if (savedMerchant) $('merchantId').value = savedMerchant;
-  $('merchantId').addEventListener('input', () => store.set('st-gcr-test-merchant-id', $('merchantId').value.trim()));
+  $('merchantId').value = store.get('st-gcr-test-merchant-id') || DEMO_MERCHANT;
+  $('verifiedDomain').value = store.get('st-gcr-test-domain') || ($('merchantId').value === DEMO_MERCHANT ? DEMO_DOMAIN : '');
+  $('merchantId').addEventListener('input', () => {
+    const id = $('merchantId').value.trim();
+    store.set('st-gcr-test-merchant-id', id);
+    // The demo domain belongs to the demo merchant only.
+    if (id === DEMO_MERCHANT) $('verifiedDomain').value = DEMO_DOMAIN;
+    else if (cleanDomain($('verifiedDomain').value) === DEMO_DOMAIN) $('verifiedDomain').value = '';
+    store.set('st-gcr-test-domain', $('verifiedDomain').value.trim());
+  });
+  $('verifiedDomain').addEventListener('input', () => store.set('st-gcr-test-domain', $('verifiedDomain').value.trim()));
+
+  function cleanDomain(v) {
+    return v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[\/:?#].*$/, '').replace(/^www\./, '');
+  }
+
+  // Google serves the opt-in on the claimed website and its subdomains, and returns 404 anywhere else.
+  function domainMatches(domain) {
+    return !!domain && (location.hostname === domain || location.hostname.endsWith('.' + domain));
+  }
+
+  function updateDomainCheck() {
+    const domain = cleanDomain($('verifiedDomain').value);
+    const ok = domainMatches(domain);
+    const box = $('domain-check');
+    box.className = ok ? 'ok' : '';
+    const title = document.createElement('strong');
+    title.textContent = ok ? 'This page is on the verified domain'
+      : domain ? 'The dialog cannot appear on this page' : 'Enter the verified domain first';
+    const text = ok ? `Google can show this merchant's opt-in on ${location.hostname}.`
+      : domain ? `Google only shows this merchant's opt-in on its verified domain, ${domain}, or a subdomain of it. You are on ${location.hostname}, `
+          + 'so Render Opt-in will load the script and then get a 404. To see the dialog, use the Console test below.'
+      : 'Google only shows the opt-in on the website claimed for this merchant in Merchant Center, and returns 404 elsewhere.';
+    box.replaceChildren(title, text);
+    const link = $('live-link');
+    link.textContent = domain ? 'https://' + domain + '/' : 'the verified domain';
+    if (domain) link.href = 'https://' + domain + '/'; else link.removeAttribute('href');
+  }
 
   function readForm() {
     return {
       merchantId:   $('merchantId').value.trim(),
+      domain:       cleanDomain($('verifiedDomain').value),
       orderId:      $('orderId').value.trim(),
       email:        $('email').value.trim(),
       country:      $('country').value.trim().toUpperCase(),
@@ -186,55 +278,73 @@
     return null;
   }
 
-  function renderOptions(f) {
+  // Same shape as the Trustpilot collector's filter-params, plus the fields only Google needs.
+  function filterParams(f) {
     const o = {
-      merchant_id: Number(f.merchantId),
-      order_id: f.orderId,
+      mode: 'embed',
+      merchantId: f.merchantId,
+      reference: f.orderId,
       email: f.email,
-      delivery_country: f.country,
-      estimated_delivery_date: f.deliveryDate,
+      deliveryCountry: f.country,
+      estimatedDeliveryDate: f.deliveryDate,
     };
-    if (f.optInStyle) o.opt_in_style = f.optInStyle;
+    if (f.lang) o.locale = f.lang;
+    if (f.optInStyle) o.optInStyle = f.optInStyle;
     return o;
   }
 
-  function updateSnippet() {
-    const f = readForm();
-    const lines = [
-      `"merchant_id": ${/^\d+$/.test(f.merchantId) ? f.merchantId : '{{MERCHANT_ID}}'},`,
-      `"order_id": "{{ORDER_ID}}",`,
-      `"email": "{{CUSTOMER_EMAIL}}",`,
-      `"delivery_country": "{{COUNTRY_CODE}}",`,
-      `"estimated_delivery_date": "{{YYYY-MM-DD}}"` + (f.optInStyle ? ',' : ''),
-    ];
-    if (f.optInStyle) lines.push(`"opt_in_style": "${f.optInStyle}"`);
-    const body = lines.map(l => '          ' + l).join('\n');
-    const langBlock = f.lang ?
-`
-
-<!-- BEGIN GCR Language Code -->
-<script>
-  window.___gcfg = {
-    lang: '${f.lang}'
+  const SNIPPET_HINTS = {
+    embed: 'Goes on the order confirmation page, just before </body>. Fill the {{…}} values from the order. The script URL is this demo, not a production file.',
+    console: 'Uses the test order from the form. Run it in the browser console on the verified domain.',
+    google: "Google's own code without StackTome, for comparison.",
   };
-<\/script>
-<!-- END GCR Language Code -->` : '';
-    $('snippet').textContent =
-`<!-- BEGIN GCR Opt-in Module Code -->
-<script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer><\/script>
+  let snippetTab = 'embed';
 
+  function buildSnippet(f) {
+    const vars = { ...f, merchantId: f.merchantId || '{{MERCHANT_ID}}', orderId: '{{ORDER_ID}}', email: '{{CUSTOMER_EMAIL}}',
+      country: '{{COUNTRY_CODE}}', deliveryDate: '{{YYYY-MM-DD}}' };
+    if (snippetTab === 'console') {
+      return `(() => {
+  const s = document.createElement('script');
+  s.src = '${WIDGET_SRC}';
+  s.setAttribute('filter-params', JSON.stringify(${JSON.stringify(filterParams(f), null, 2).replace(/\n/g, '\n  ')}));
+  document.body.appendChild(s);
+})();`;
+    }
+    if (snippetTab === 'embed') {
+      const json = JSON.stringify(filterParams(vars), null, 2).replace(/'/g, '&#39;').replace(/\n/g, '\n  ');
+      return `<script src="${WIDGET_SRC}"
+  filter-params='${json}'>
+<\/script>`;
+    }
+    const o = { merchant_id: Number(f.merchantId) || '{{MERCHANT_ID}}', order_id: vars.orderId, email: vars.email,
+      delivery_country: vars.country, estimated_delivery_date: vars.deliveryDate };
+    if (f.optInStyle) o.opt_in_style = f.optInStyle;
+    return `${f.lang ? `<script>
+  window.___gcfg = { lang: ${JSON.stringify(f.lang)} };
+<\/script>
+` : ''}<script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer><\/script>
 <script>
   window.renderOptIn = function() {
     window.gapi.load('surveyoptin', function() {
-      window.gapi.surveyoptin.render(
-        {
-${body}
-        });
+      window.gapi.surveyoptin.render(${JSON.stringify(o, null, 2).replace(/\n/g, '\n      ')});
     });
+  };
+<\/script>`;
   }
-<\/script>
-<!-- END GCR Opt-in Module Code -->${langBlock}`;
+
+  function updateSnippet() {
+    $('snippet').textContent = buildSnippet(readForm());
+    $('snippet-hint').textContent = SNIPPET_HINTS[snippetTab];
+    document.querySelectorAll('#snippet-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === snippetTab));
+    updateDomainCheck();
   }
+
+  $('snippet-tabs').addEventListener('click', (e) => {
+    if (!e.target.dataset.tab) return;
+    snippetTab = e.target.dataset.tab;
+    updateSnippet();
+  });
 
   FIELDS.forEach(id => $(id).addEventListener('input', updateSnippet));
   $('optInStyle').addEventListener('change', updateSnippet);
@@ -250,6 +360,7 @@ ${body}
   function testLink(f) {
     const p = new URLSearchParams();
     p.set('merchant_id', f.merchantId);
+    if (f.domain) p.set('verified_domain', f.domain);
     p.set('order_id', f.orderId);
     p.set('email', f.email);
     p.set('delivery_country', f.country);
@@ -303,77 +414,8 @@ ${body}
     setTimeout(() => { $('progress-wrap').style.display = 'none'; }, 600);
   }
 
-  // Google's script reads window.___gcfg.lang only when it first loads.
+  // Google reads the language once, when its script first loads.
   let loadedLang = null;
-  let pendingOptions = null;
-
-  // Iframes Google adds for the opt-in (it injects them outside our markup).
-  function optInFrames() {
-    return [...document.querySelectorAll('iframe')].filter(fr => /google\.com/.test(fr.src || ''));
-  }
-
-  window.renderOptIn = function() {
-    logEvent('platform.js loaded — gapi.load("surveyoptin")');
-    window.gapi.load('surveyoptin', function() {
-      if (!pendingOptions) return;
-      try {
-        window.gapi.surveyoptin.render(pendingOptions);
-        logEvent('gapi.surveyoptin.render called — order_id: ' + pendingOptions.order_id +
-          ' | country: ' + pendingOptions.delivery_country + ' | delivery: ' + pendingOptions.estimated_delivery_date);
-        watchForOptIn();
-      } catch (e) {
-        completeProgress(false);
-        setStatus('render failed: ' + e.message);
-        logEvent('render failed: ' + e.message, true);
-      }
-    });
-  };
-
-  // Google adds the iframe straight away, inside a dialog wrapper that stays visibility:hidden
-  // until the opt-in content loads. Success = the wrapper becomes visible, not just the iframe existing.
-  function optInDialog(frame) {
-    const d = frame && frame.closest('div[role=dialog]');
-    return d || frame;
-  }
-
-  function isShown(el) {
-    if (!el) return false;
-    const cs = getComputedStyle(el);
-    const r = el.getBoundingClientRect();
-    return cs.visibility === 'visible' && cs.display !== 'none' && r.width > 50 && r.height > 50;
-  }
-
-  function watchForOptIn() {
-    const start = Date.now();
-    const before = new Set(window.__gcrSeenFrames || []);
-    let frame = null;
-    const poll = setInterval(() => {
-      if (!frame) {
-        frame = optInFrames().find(fr => !before.has(fr)) || null;
-        if (frame) {
-          window.__gcrSeenFrames = optInFrames();
-          logEvent('opt-in iframe added (still hidden) — ' + frame.src.split('?')[0]);
-        }
-      }
-      if (frame && isShown(optInDialog(frame))) {
-        clearInterval(poll);
-        completeProgress(true);
-        setStatus('Opt-in dialog shown by Google.');
-        logEvent('opt-in dialog visible');
-      } else if (Date.now() - start > 12000) {
-        clearInterval(poll);
-        completeProgress(false);
-        if (frame) {
-          setStatus('Google did not show the opt-in: the dialog stayed hidden. Usually the opt-in page failed to load '
-            + '(e.g. 404 in the Network tab) — check that this merchant is enrolled and active in Google Customer Reviews.');
-          logEvent('opt-in dialog stayed hidden after 12s — Google did not serve the opt-in', true);
-        } else {
-          setStatus('No opt-in iframe within 12s — check the console and the merchant ID.');
-          logEvent('no opt-in iframe after 12s', true);
-        }
-      }
-    }, 250);
-  }
 
   function render() {
     const f = readForm();
@@ -385,34 +427,40 @@ ${body}
       location.href = testLink(f);
       return;
     }
+    loadedLang = f.lang;
 
-    pendingOptions = renderOptions(f);
+    document.querySelectorAll('script[data-st-embed-test]').forEach(s => s.remove());
     startProgress();
     setStatus('Loading Google opt-in…');
-
-    if (window.gapi && window.gapi.surveyoptin) {
-      // Script already loaded: render again with the new order.
-      window.renderOptIn();
-      return;
-    }
-    if (loadedLang !== null) return;  // script requested, renderOptIn will fire on load
-
-    loadedLang = f.lang;
-    if (f.lang) window.___gcfg = { lang: f.lang };
     const s = document.createElement('script');
-    s.src = PLATFORM_SRC;
-    s.async = true; s.defer = true;
-    s.onerror = () => { completeProgress(false); setStatus('Failed to load platform.js.'); logEvent('platform.js failed to load', true); };
+    s.setAttribute('data-st-embed-test', '1');
+    s.src = 'widget.js?' + Date.now();
+    s.setAttribute('filter-params', JSON.stringify(filterParams(f)));
+    s.onerror = () => { completeProgress(false); setStatus('Failed to load widget.js.'); };
     document.body.appendChild(s);
-    logEvent('platform.js requested' + (f.lang ? ' (lang ' + f.lang + ')' : ''));
   }
+
+  // Tracker event, fired by widget.js (e.g. forward to GTM)
+  document.addEventListener('st:google-optin', (e) => {
+    const d = e.detail;
+    const failed = d.status === 'not_shown' || d.status === 'error';
+    logEvent(`st:google-optin — status: ${d.status} | order_id: ${d.order_id} | merchant_id: ${d.merchant_id} | page: ${d.page_host}`, failed);
+    if (d.status === 'requested') return;
+    completeProgress(!failed);
+    if (d.status === 'shown') { setStatus('Opt-in dialog shown by Google.'); return; }
+    if (d.status === 'error') { setStatus('Error: ' + d.message); return; }
+    const domain = readForm().domain;
+    setStatus(domain && !domainMatches(domain)
+      ? `No dialog, as expected here: Google only serves it on ${domain}, not on ${location.hostname}.`
+      : 'Google did not show the dialog. Check that this website is the one claimed for the merchant and that Customer Reviews is active in Merchant Center.');
+  });
 
   $('btn-render').addEventListener('click', render);
 
   // Auto-render when opened from a test link.
   (function autoRenderFromLink() {
     const p = new URLSearchParams(location.search);
-    const map = { merchant_id: 'merchantId', order_id: 'orderId', email: 'email', delivery_country: 'country',
+    const map = { merchant_id: 'merchantId', verified_domain: 'verifiedDomain', order_id: 'orderId', email: 'email', delivery_country: 'country',
       estimated_delivery_date: 'deliveryDate', opt_in_style: 'optInStyle', lang: 'lang' };
     let any = false;
     Object.entries(map).forEach(([k, id]) => { if (p.has(k)) { $(id).value = p.get(k); any = true; } });
