@@ -147,7 +147,7 @@
 <div id="widget-status"></div>
 
 <div id="link-result">
-  <strong>Test link</strong> <span style="font-size:12px;color:#999">(opens this page and renders the opt-in straight away)</span>
+  <strong>Test link</strong> <span style="font-size:12px;color:#999">(opens the test page and renders the opt-in straight away)</span>
   <a id="link-out" href="#" target="_blank"></a>
   <div class="link-btns">
     <button style="background:#333;color:#fff" id="link-copy-btn">Copy</button>
@@ -162,14 +162,15 @@
 
 <div class="section">
   <h3>See the live dialog</h3>
+  <p>For the demo merchant, click <b>Render Opt-in</b>. For another merchant, run the test on its verified domain:</p>
   <ol>
     <li>Open <a id="live-link" target="_blank" rel="noopener"></a> in Chrome.</li>
     <li>Open DevTools (F12) and go to the Console.</li>
     <li>Paste the <b>Console test</b> snippet from above and press Enter. Chrome may ask you to type <code>allow pasting</code> first.</li>
   </ol>
-  <p>This runs only in your browser and changes nothing on the store. You should see this:</p>
+  <p>This runs only in your browser and changes nothing on the website. You should see this:</p>
   <img src="optin-dialog.png" width="652" height="274" alt="Google opt-in dialog titled Share your opinion, with NO and YES buttons">
-  <p>To make <b>Render Opt-in</b> itself work, open this test page on the verified domain. Create a page there (in Shopify: Online Store → Pages → Add page → <code>&lt;/&gt;</code> HTML view) with this one line:</p>
+  <p>To make <b>Render Opt-in</b> work for another merchant, create a page on its verified domain (in Shopify: Online Store → Pages → Add page → <code>&lt;/&gt;</code> HTML view) with this one line:</p>
   <p><code>&lt;script src="https://support.stacktome.com/review_collection_widget/google/store-page.js"&gt;&lt;/script&gt;</code></p>
 </div>
 
@@ -198,6 +199,8 @@
   const COUNTRIES = ['GB', 'US', 'DK', 'DE', 'SE', 'NL', 'FR', 'AU'];
   const DEMO_MERCHANT = '5691496277';
   const DEMO_DOMAIN   = 'test2-fuzzylabs-store.myshopify.com';
+  // The same test page on the demo merchant's own store, loaded there by store-page.js.
+  const DEMO_STORE_PAGE = 'https://test2-fuzzylabs-store.myshopify.com/pages/google-reviews-opt-in-test';
   const WIDGET_SRC = 'https://support.stacktome.com/review_collection_widget/google/widget.js';
   const FIELDS = ['merchantId', 'verifiedDomain', 'orderId', 'email', 'country', 'deliveryDate', 'optInStyle', 'lang'];
   const $ = (id) => document.getElementById(id);
@@ -241,15 +244,24 @@
     return !!domain && (location.hostname === domain || location.hostname.endsWith('.' + domain));
   }
 
+  // Where Render must run: the demo store's page when this page is not on the claimed domain, else here.
+  function storePage(f) {
+    return f.merchantId === DEMO_MERCHANT && f.domain === DEMO_DOMAIN && !domainMatches(f.domain) ? DEMO_STORE_PAGE : null;
+  }
+
   function updateDomainCheck() {
     const domain = cleanDomain($('verifiedDomain').value);
     const ok = domainMatches(domain);
     const box = $('domain-check');
-    box.className = ok ? 'ok' : '';
+    const viaStore = !!storePage(readForm());
+    box.className = ok || viaStore ? 'ok' : '';
     const title = document.createElement('strong');
     title.textContent = ok ? 'This page is on the verified domain'
+      : viaStore ? 'Render Opt-in opens the test store'
       : domain ? 'The dialog cannot appear on this page' : 'Enter the verified domain first';
     const text = ok ? `Google can show this merchant's opt-in on ${location.hostname}.`
+      : viaStore ? `Google only shows this merchant's opt-in on its verified domain, ${domain}, not on ${location.hostname}. `
+          + 'Render Opt-in takes you to this same test page on the store, with your values, and shows the dialog there.'
       : domain ? `Google only shows this merchant's opt-in on its verified domain, ${domain}, or a subdomain of it. You are on ${location.hostname}, `
           + 'so Render Opt-in will load the script and then get a 404. To see the dialog, use the Console test below.'
       : 'Google only shows the opt-in on the website claimed for this merchant in Merchant Center, and returns 404 elsewhere.';
@@ -371,7 +383,7 @@
     if (f.optInStyle) p.set('opt_in_style', f.optInStyle);
     if (f.lang) p.set('lang', f.lang);
     p.set('autorender', '1');
-    return location.origin + location.pathname + '?' + p.toString();
+    return (storePage(f) || location.origin + location.pathname) + '?' + p.toString();
   }
 
   $('btn-get-link').addEventListener('click', () => {
@@ -424,6 +436,12 @@
     const f = readForm();
     const err = validate(f);
     if (err) { alert(err); return; }
+
+    if (storePage(f)) {
+      setStatus('Opening the test store…');
+      location.href = testLink(f);
+      return;
+    }
 
     // Language already fixed for this page load: reload through the test link instead.
     if (loadedLang !== null && f.lang !== loadedLang) {
