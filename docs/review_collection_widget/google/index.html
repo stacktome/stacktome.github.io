@@ -148,7 +148,7 @@
 
 <details class="section" id="details">
   <summary>Integration details</summary>
-  <p>Demo only: StackTome has no Google collector on its CDN yet, so the snippet loads this demo's <code>widget.js</code> and calls no StackTome API.</p>
+  <p>The snippet loads the widget from the StackTome CDN. It calls no StackTome API.</p>
 
   <h3>Field mapping</h3>
   <table>
@@ -161,7 +161,7 @@
     <tr><td>No equivalent</td><td><code>delivery_country</code> and <code>estimated_delivery_date</code>, both required. The order page has to supply them.</td></tr>
     <tr><td>Stars inside a placeholder div</td><td>Google's own dialog over the page, so no placeholder is needed</td></tr>
     <tr><td>Embed on a page, or link from an invite email</td><td>Embed only. <a href="https://support.google.com/merchants/answer/14629205" target="_blank" rel="noopener">Google places the opt-in on the order confirmation page</a>.</td></tr>
-    <tr><td>Thumbs up/down prefilter</td><td><code>prefilter</code> and <code>supportEmail</code>. Demo only: <a href="https://support.google.com/merchants/answer/14629305" target="_blank" rel="noopener">Google requires the opt-in to be shown to all customers</a>, and 👎 skips it.</td></tr>
+    <tr><td>Thumbs up/down prefilter</td><td><code>prefilter</code> and <code>supportEmail</code>, plus an optional <code>prefilterTitle</code> heading above the thumbs (not shown when unset). Demo only: <a href="https://support.google.com/merchants/answer/14629305" target="_blank" rel="noopener">Google requires the opt-in to be shown to all customers</a>, and 👎 skips it.</td></tr>
     <tr><td><code>st:review-invite</code> on star click</td><td><code>st:google-optin</code> when the dialog is shown or stays hidden. Google documents no callback for YES or NO.</td></tr>
   </table>
 
@@ -182,8 +182,9 @@
   const DEMO_DOMAIN   = 'test2-fuzzylabs-store.myshopify.com';
   // The same test page on the demo merchant's own store, loaded there by store-page.js.
   const DEMO_STORE_PAGE = 'https://test2-fuzzylabs-store.myshopify.com/pages/google-reviews-opt-in-test';
-  const WIDGET_SRC = 'https://support.stacktome.com/review_collection_widget/google/widget.js';
+  const WIDGET_SRC = 'https://cdn.stacktome.com/frontend/collect/google/production/widget.js';
   const SUPPORT_EMAIL = 'support@stacktome.com';  // shown after 👎
+  const PREFILTER_TITLE = 'How was your shopping experience?';  // heading above the thumbs
   const FIELDS = ['merchantId', 'verifiedDomain', 'orderId', 'email', 'country', 'deliveryDate', 'optInStyle', 'lang'];
   const $ = (id) => document.getElementById(id);
 
@@ -280,7 +281,7 @@
     };
     if (f.lang) o.locale = f.lang;
     if (f.optInStyle) o.optInStyle = f.optInStyle;
-    if (f.prefilter) { o.prefilter = true; o.supportEmail = SUPPORT_EMAIL; }
+    if (f.prefilter) { o.prefilter = true; o.supportEmail = SUPPORT_EMAIL; o.prefilterTitle = PREFILTER_TITLE; }
     return o;
   }
 
@@ -424,7 +425,7 @@
     startProgress();
     setStatus(gate ? 'Loading prefilter…' : 'Loading Google opt-in…');
     const s = document.createElement('script');
-    s.src = 'widget.js?' + Date.now();
+    s.src = WIDGET_SRC + '?' + Date.now();
     s.setAttribute('filter-params', JSON.stringify(filterParams({ ...f, prefilter: gate })));
     s.onerror = () => { completeProgress(false); setStatus('Failed to load widget.js.'); };
     s.setAttribute('data-st-test-embed', '');
