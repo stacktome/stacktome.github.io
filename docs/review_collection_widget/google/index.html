@@ -124,7 +124,7 @@
 
 <div id="progress-wrap"><div id="progress-bar"></div></div>
 <div id="widget-status" role="status"></div>
-<div id="widget-container"></div>
+<div id="stacktome-widget-google-optin"></div>
 
 <div id="link-result">
   <strong>Test link</strong> <span style="font-size:12px;color:#999">(opens the test page and renders the opt-in straight away)</span>
@@ -140,7 +140,7 @@
     <span>Embed snippet</span>
     <button class="btn-copy" id="btn-copy">Copy</button>
   </div>
-  <p class="hint" style="margin:0 0 8px">Goes on the order confirmation page. With the prefilter on, the thumbs appear where you place it. Fill the <code>{{…}}</code> values from the order.</p>
+  <p class="hint" style="margin:0 0 8px">Goes on the order confirmation page. With the prefilter on, the thumbs and the support message appear in the placeholder div; without it, just before the script. Fill the <code>{{…}}</code> values from the order.</p>
   <pre id="snippet"></pre>
 </div>
 
@@ -292,7 +292,12 @@
 
   function embedSnippet(f) {
     const json = JSON.stringify(filterParams(withPlaceholders(f)), null, 2).replace(/'/g, '&#39;').replace(/\n/g, '\n  ');
-    return `<script src="${WIDGET_SRC}"
+    const div = f.prefilter ? `<!-- placeholder: the thumbs and the support message appear here -->
+<div id="stacktome-widget-google-optin"></div>
+
+<!-- embed script -->
+` : '';
+    return `${div}<script src="${WIDGET_SRC}"
   filter-params='${json}'>
 <\/script>`;
   }
@@ -324,7 +329,7 @@
 
   FIELDS.forEach(id => $(id).addEventListener('input', updateSnippet));
   $('optInStyle').addEventListener('change', updateSnippet);
-  $('prefilter-toggle').addEventListener('change', () => { $('widget-container').replaceChildren(); setStatus(''); updateSnippet(); });
+  $('prefilter-toggle').addEventListener('change', () => { $('stacktome-widget-google-optin').replaceChildren(); setStatus(''); updateSnippet(); });
 
   $('btn-copy').addEventListener('click', () => {
     navigator.clipboard.writeText($('snippet').textContent);
@@ -414,14 +419,16 @@
     loadedLang = f.lang;
 
     rendered = f;
-    $('widget-container').replaceChildren();
+    $('stacktome-widget-google-optin').replaceChildren();
+    document.querySelectorAll('script[data-st-test-embed]').forEach(s => s.remove());
     startProgress();
     setStatus(gate ? 'Loading prefilter…' : 'Loading Google opt-in…');
     const s = document.createElement('script');
     s.src = 'widget.js?' + Date.now();
     s.setAttribute('filter-params', JSON.stringify(filterParams({ ...f, prefilter: gate })));
     s.onerror = () => { completeProgress(false); setStatus('Failed to load widget.js.'); };
-    $('widget-container').appendChild(s);
+    s.setAttribute('data-st-test-embed', '');
+    document.body.appendChild(s);
   }
 
   function openStore(f) {

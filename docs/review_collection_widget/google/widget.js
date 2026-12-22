@@ -8,10 +8,14 @@
  *                     "deliveryCountry":"GB","estimatedDeliveryDate":"2026-01-31"}'>
  *   </script>
  *
- * Optional thumbs gate, as in the Trustpilot collector: add "prefilter":true and "supportEmail":"...".
- * The thumbs appear where the script tag is placed. 👍 asks Google for the opt-in, 👎 shows the support email.
+ * Nothing here is tied to one website: Google checks the page's own domain against the website claimed
+ * for merchantId, so the same file works for any merchant whose claimed site the page is on.
  *
- * No placeholder div: Google draws the opt-in as its own dialog on top of the page.
+ * Optional thumbs gate, as in the Trustpilot collector: add "prefilter":true and "supportEmail":"...".
+ * 👍 asks Google for the opt-in, 👎 shows the support email. The thumbs and the support message go into
+ *   <div id="stacktome-widget-google-optin"></div>
+ * (Trustpilot convention: #stacktome-widget-{widgetId}; widgetId defaults to "google-optin").
+ * Without that div they appear just before the script tag. Google's own dialog always opens over the page.
  * Google only serves it on the website claimed for merchantId in Merchant Center (or a subdomain of it).
  *
  * Fires `st:google-optin` on document: detail.status is requested | shown | not_shown | error,
@@ -118,6 +122,12 @@
     box.replaceChildren(title, text);
   }
 
+  // Trustpilot convention: <div id="stacktome-widget-{widgetId}">. Looked up once the page is parsed,
+  // so the script may come before the div.
+  function placeholder() {
+    return document.getElementById('stacktome-widget-' + (p.widgetId || 'google-optin'));
+  }
+
   function showPrefilter() {
     const box = document.createElement('div');
     box.className = 'st-google-prefilter';
@@ -138,7 +148,12 @@
       box.remove();
       if (emit('thumbs_up', 'opt-in wanted')) requestOptIn();
     });
-    script.before(box);
+    const target = placeholder();
+    if (target) target.replaceChildren(box);
+    else {
+      if (p.widgetId) console.warn(TAG, `#stacktome-widget-${p.widgetId} not found, showing the thumbs before the script tag`);
+      script.before(box);
+    }
     emit('prefilter_shown', 'thumbs shown');
   }
 
@@ -147,5 +162,7 @@
     emit('error', 'prefilter needs a valid supportEmail');
     return;
   }
-  showPrefilter();
+  // Keep the tag's position now: currentScript is only set while the script first runs.
+  if (document.readyState === 'loading' && !placeholder()) document.addEventListener('DOMContentLoaded', showPrefilter);
+  else showPrefilter();
 })();
