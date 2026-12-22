@@ -16,8 +16,7 @@
     try {
       const res = await fetch(base + 'index.html');
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      // Load widget.js from the demo folder, not from the merchant's site.
-      const html = (await res.text()).replace(/(['"])widget\.js/g, `$1${base}widget.js`);
+      const html = await res.text();
       // Stop the theme's running animations and timers; their elements are about to go.
       for (let id = requestAnimationFrame(() => {}); id > 0; id--) cancelAnimationFrame(id);
       for (let id = setTimeout(() => {}); id > 0; id--) clearTimeout(id);
