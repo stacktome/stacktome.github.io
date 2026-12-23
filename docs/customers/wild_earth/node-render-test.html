@@ -26,6 +26,9 @@
 <!-- Static snapshot for testing the customer photo and video gallery. The page render is production
      template 723 (as currently cached); the gallery section, its styles and the ImageObject data come from
      the review-service renderer on branch feature/review-page-media-gallery, which is not deployed. -->
+<!-- Static snapshot for testing the customer photo and video gallery. The page render is production
+     template 723 (as currently cached); the gallery section, its styles and the ImageObject data come from
+     the review-service renderer on branch feature/review-page-media-gallery, which is not deployed. -->
 <p class="status">Test snapshot, 23 December 2026: customer photo and video gallery with review popup, product links and loading from the reviews API (above “Read reviews”). <a href="#st-gallery">Jump to gallery</a></p>
 <main id="app"><div id="wildearth-reviews" data-st-updated="2026-12-23T08:16:26.461Z" data-st-api="https://services.stacktome.com/api/reviews" data-st-auth-header="apikey" data-st-auth-value="U4AOHMDgHD5343f4Ubj4QtX8k7TxNxci" lang="en" data-st-i18n="{&quot;locale&quot;:&quot;en-GB&quot;,&quot;strings&quot;:{&quot;aiError&quot;:&quot;Sorry, something went wrong. Please try again.&quot;,&quot;aiLoading&quot;:&quot;Looking through customer reviews…&quot;,&quot;aiMatchingReviews&quot;:&quot;Answer drawn from matching customer reviews.&quot;,&quot;aiOverallReviews&quot;:&quot;Based on our overall reviews.&quot;,&quot;aiUnavailable&quot;:&quot;Sorry, we can&#39;t answer questions right now — try the reviews below.&quot;,&quot;allCountries&quot;:&quot;All countries&quot;,&quot;allLanguages&quot;:&quot;All languages&quot;,&quot;allRatings&quot;:&quot;All ratings&quot;,&quot;allReviews&quot;:&quot;All reviews&quot;,&quot;allSentiment&quot;:&quot;All sentiment&quot;,&quot;allSources&quot;:&quot;All sources&quot;,&quot;alsoRatedOn&quot;:&quot;Also rated on&quot;,&quot;anonymous&quot;:&quot;Anonymous&quot;,&quot;answeredByAi&quot;:&quot;Answered by AI&quot;,&quot;apply&quot;:&quot;Apply&quot;,&quot;clearFilters&quot;:&quot;Clear filters&quot;,&quot;clearProductFilter&quot;:&quot;Clear product filter&quot;,&quot;close&quot;:&quot;Close&quot;,&quot;configuredRatings&quot;:&quot;Configured ratings&quot;,&quot;country.au&quot;:&quot;Australia&quot;,&quot;country.de&quot;:&quot;Germany&quot;,&quot;country.dk&quot;:&quot;Denmark&quot;,&quot;country.fr&quot;:&quot;France&quot;,&quot;country.gb&quot;:&quot;United Kingdom&quot;,&quot;country.nl&quot;:&quot;Netherlands&quot;,&quot;country.no&quot;:&quot;Norway&quot;,&quot;country.pt&quot;:&quot;Portugal&quot;,&quot;country.ru&quot;:&quot;Russia&quot;,&quot;country.se&quot;:&quot;Sweden&quot;,&quot;country.tr&quot;:&quot;Turkey&quot;,&quot;country.us&quot;:&quot;United States&quot;,&quot;customerPhoto&quot;:&quot;Customer photo&quot;,&quot;distributionDescription&quot;:&quot;How {storePossessive} {count} customer reviews break down by star rating, from 1 to 5 stars.&quot;,&quot;distributionName&quot;:&quot;{store} rating distribution&quot;,&quot;faqIntro&quot;:&quot;Don&#39;t see your question? Ask below and we&#39;ll answer it using real customer reviews.&quot;,&quot;faqSearchAria&quot;:&quot;Search reviews and Q&amp;A&quot;,&quot;faqSearchPlaceholder&quot;:&quot;Search reviews and Q&amp;A…&quot;,&quot;faqTitle&quot;:&quot;Questions shoppers ask&quot;,&quot;filterCountry&quot;:&quot;Filter by country&quot;,&quot;filterLanguage&quot;:&quot;Filter by language&quot;,&quot;filterRating&quot;:&quot;Filter by rating&quot;,&quot;filterReviews&quot;:&quot;Filter reviews →&quot;,&quot;filterSentiment&quot;:&quot;Filter by sentiment&quot;,&quot;filterSource&quot;:&quot;Filter by review source&quot;,&quot;filterType&quot;:&quot;Filter by review type&quot;,&quot;heroTitle&quot;:&quot;What our customers really think&quot;,&quot;highestRated&quot;:&quot;Highest rated&quot;,&quot;home&quot;:&quot;Home&quot;,&quot;language.da&quot;:&quot;Danish&quot;,&quot;language.de&quot;:&quot;German&quot;,&quot;language.en&quot;:&quot;English&quot;,&quot;language.es&quot;:&quot;Spanish&quot;,&quot;language.fr&quot;:&quot;French&quot;,&quot;language.nl&quot;:&quot;Dutch&quot;,&quot;language.no&quot;:&quot;Norwegian&quot;,&quot;language.pt&quot;:&quot;Portuguese&quot;,&quot;language.ru&quot;:&quot;Russian&quot;,&quot;language.sv&quot;:&quot;Swedish&quot;,&quot;language.tr&quot;:&quot;Turkish&quot;,&quot;loadReviewsError&quot;:&quot;We could not load the reviews. Please try again.&quot;,&quot;lowestRated&quot;:&quot;Lowest rated&quot;,&quot;methodTitle&quot;:&quot;How we collect reviews&quot;,&quot;methodologyText&quot;:&quot;After every completed order, we automatically invite the customer. Reviews are published unedited, and organized by topic so it&#39;s easy to find what matters to you.&quot;,&quot;mostRecent&quot;:&quot;Most recent&quot;,&quot;negative&quot;:&quot;Negative&quot;,&quot;next&quot;:&quot;Next ›&quot;,&quot;noMatchingQuestions&quot;:&quot;No matching questions —&quot;,&quot;noTrend.product&quot;:&quot;Not enough product reviews in the last 12 months to chart a trend.&quot;,&quot;noTrend.service&quot;:&quot;Not enough service reviews in the last 12 months to chart a trend.&quot;,&quot;openPhoto&quot;:&quot;Open full-size customer photo&quot;,&quot;overall&quot;:&quot;Overall&quot;,&quot;pageInfo&quot;:&quot;Page {page} of {pages} ({count} reviews)&quot;,&quot;pageInfoUnknown&quot;:&quot;Page {page}+&quot;,&quot;pageName&quot;:&quot;{store} Reviews&quot;,&quot;positive&quot;:&quot;Positive&quot;,&quot;previous&quot;:&quot;‹ Prev&quot;,&quot;productReviews&quot;:&quot;Product reviews&quot;,&quot;ratingsUpdate&quot;:&quot;Ratings update automatically as new reviews come in.&quot;,&quot;readReviews&quot;:&quot;Read the reviews&quot;,&quot;replyFromUs&quot;:&quot;Reply from us&quot;,&quot;reviewCount.product&quot;:&quot;{count} product reviews&quot;,&quot;reviewCount.service&quot;:&quot;{count} service reviews&quot;,&quot;reviews&quot;:&quot;Reviews&quot;,&quot;reviewsCount&quot;:&quot;{count} reviews&quot;,&quot;search&quot;:&quot;Search&quot;,&quot;searchAllReviews&quot;:&quot;search all reviews instead →&quot;,&quot;searchReviewsAria&quot;:&quot;Search reviews&quot;,&quot;searchReviewsPlaceholder&quot;:&quot;Search reviews…&quot;,&quot;serviceReviews&quot;:&quot;Service reviews&quot;,&quot;showProductReviews&quot;:&quot;Show all reviews for this product&quot;,&quot;showingProduct&quot;:&quot;Showing reviews for: {product}&quot;,&quot;shownReviews&quot;:&quot;Showing {count} reviews on this page&quot;,&quot;sortReviews&quot;:&quot;Sort reviews&quot;,&quot;starOne&quot;:&quot;1 star&quot;,&quot;starReviews&quot;:&quot;{star}-star reviews&quot;,&quot;stars&quot;:&quot;{count} stars&quot;,&quot;summaryTitle&quot;:&quot;The short version&quot;,&quot;topic.delivery&quot;:&quot;Delivery&quot;,&quot;topic.other&quot;:&quot;Price &amp; website&quot;,&quot;topic.packaging&quot;:&quot;Packaging&quot;,&quot;topic.quality&quot;:&quot;Quality&quot;,&quot;topic.returns&quot;:&quot;Returns&quot;,&quot;topic.service&quot;:&quot;Service&quot;,&quot;topicDatasetDescription&quot;:&quot;Average rating and review volume for each topic customers discuss in {storePossessive} {type} reviews.&quot;,&quot;topicDatasetName&quot;:&quot;{store} per-topic {type} review breakdown&quot;,&quot;topicDatasetValue&quot;:&quot;{positive}% of {count} reviews mentioning {topic} rate it 4 stars or above&quot;,&quot;topicQuestion&quot;:&quot;How do customers rate {storePossessive} {topic}?&quot;,&quot;topicVerdict&quot;:&quot;across {count} reviews — {positive}% rate it 4★ or above&quot;,&quot;topicsSubtitle&quot;:&quot;Click a topic to see matching reviews below.&quot;,&quot;topicsTitle&quot;:&quot;What customers talk about&quot;,&quot;trendAria&quot;:&quot;Line chart of monthly average rating by topic, last 12 months&quot;,&quot;trendDescription.product&quot;:&quot;Average rating by month, last 12 months — product reviews.&quot;,&quot;trendDescription.service&quot;:&quot;Average rating by month, last 12 months — service reviews.&quot;,&quot;trendTitle&quot;:&quot;Consistent over time&quot;,&quot;type.product&quot;:&quot;product&quot;,&quot;type.service&quot;:&quot;service&quot;,&quot;verificationText&quot;:&quot;Every review from a real order&quot;,&quot;verifiedOrder&quot;:&quot;Verified order&quot;,&quot;viaSource&quot;:&quot;via {source}&quot;,&quot;viewProduct&quot;:&quot;View product ↗&quot;}}" data-st-filters="{&quot;country&quot;:&quot;au&quot;,&quot;language&quot;:&quot;en&quot;,&quot;timeout&quot;:{&quot;timeoutMillis&quot;:1000}}"><style>
 #wildearth-reviews{--st-navy:#16324f;--st-blue:#2563eb;--st-star:#f59e0b;--st-star-empty:#e2e2e2;--st-ink:#26303a;--st-muted:#67737f;--st-line:#e8eaee;--st-paper:#ffffff;--st-wash:#f7f8fa;--st-soft:#eef3f9;--st-good:#2f8f5b;--st-bad:#c4453c;--st-radius:14px;--st-max:880px;}
@@ -738,9 +741,78 @@ Keeps sunglasses in place while running - love it 😊</p>
     // with the date moved forward after each response: every request costs the same.
     var DAY = 86400000, PAGE = 100, BATCH = 12;
     var shown = {}, seen = {}, queue = [];
-    thumbs().forEach(function(a){ shown[a.getAttribute('href')] = true; });
+    thumbs().forEach(function(a){ shown[assetKey(a.getAttribute('href'))] = true; });
     shown['https://cdn.stacktome.com/media/f8b422d7db31faa68f5b38f4804fbd41/stacktome/31d1cb0ac42a46d483ebde4f_HEL650cht-BK_2c9265fb-2e54-4186-af86-ccbded9cfce7_original.mp4'] = true;
     var oldest = null, windowEnd = null, span = 7 * DAY, finished = false, loading = false, failed = false;
+
+    // --- Duplicates ---------------------------------------------------------------------------
+    // The same picture is often stored twice under different file names (uploaded twice, or
+    // attached to two products), so a photo is identified by its bytes, not its address. Where
+    // they cannot be read (no CORS on the host, no Web Crypto) the address is the identity, and
+    // nothing is dropped on a guess. Videos are too large to read and go by address.
+    var identities = {}, unique = [], initialCheck = null;
+    var refused = {}, readable = {};
+    function digest(url, cache){
+      var abort = window.AbortController ? new AbortController() : null;
+      var timer = abort && setTimeout(function(){ abort.abort(); }, 8000);
+      return fetch(url, { cache: cache, signal: abort ? abort.signal : undefined })
+        .then(function(r){ if (!r.ok) throw new Error('unreadable'); return r.arrayBuffer(); })
+        .then(function(bytes){ return window.crypto.subtle.digest('SHA-256', bytes); })
+        .then(function(hash){
+          clearTimeout(timer);
+          return 'sha256:' + Array.prototype.map.call(new Uint8Array(hash), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+        });
+    }
+    function identify(url, video){
+      var host = url.split('/')[2];
+      if (video || !(window.crypto && window.crypto.subtle) || (!readable[host] && refused[host] >= 3))
+        return Promise.resolve('url:' + assetKey(url));
+      // The retry skips a copy the browser cached for an <img>, which may lack the CORS header.
+      return digest(url, 'default').catch(function(){ return digest(url, 'reload'); })
+        .then(function(key){ readable[host] = true; return key; })
+        .catch(function(){ refused[host] = (refused[host] || 0) + 1; return 'url:' + assetKey(url); });
+    }
+    // The first copy in gallery order stays, with its own review and product link.
+    function isNew(key){
+      if (identities[key]) return false;
+      identities[key] = true;
+      return true;
+    }
+    // A removed tile's image must also leave the structured data, which describes what is shown.
+    function forgetImages(urls){
+      var script = root.querySelector('script[type="application/ld+json"]');
+      if (!script || !urls.length) return;
+      var data = JSON.parse(script.textContent);
+      data['@graph'] = data['@graph'].filter(function(node){
+        return node['@type'] !== 'ImageObject' || urls.indexOf(node.contentUrl) === -1;
+      });
+      script.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+    }
+    function dedupeInitial(){
+      if (initialCheck) return initialCheck;
+      var tiles = thumbs();
+      initialCheck = Promise.all(tiles.map(function(a){
+        return identify(a.getAttribute('href'), a.getAttribute('data-video') === 'true');
+      })).then(function(keys){
+        var removed = [];
+        keys.forEach(function(key, i){
+          if (isNew(key)) return;
+          removed.push(tiles[i].getAttribute('href'));
+          grid.removeChild(tiles[i].parentNode);
+        });
+        forgetImages(removed);
+      });
+      return initialCheck;
+    }
+    // Reading the first tiles costs a download each, so it waits until the gallery is near.
+    if (window.IntersectionObserver) {
+      var near = new window.IntersectionObserver(function(entries){
+        if (!entries[0].isIntersecting) return;
+        near.disconnect();
+        dedupeInitial();
+      }, { rootMargin: '600px 0px' });
+      near.observe(gallery);
+    } else dedupeInitial();
 
     function request(from, size){
       var body = baseBody();
@@ -805,16 +877,27 @@ Keeps sunglasses in place while running - love it 😊</p>
 
     // The same rules as the server: only resized photo renditions, never a camera original.
     function isVideoUrl(u){ return /\.(mp4|webm)(\?.*)?$/i.test(u); }
+    // What a photo is, whatever size it is served at: Trustpilot lists each size of one picture
+    // as its own entry.
+    function assetKey(u){
+      return isVideoUrl(u) ? u : u.replace(/_(\d+pxWide|thumb|original)(\.\w+)?(\?.*)?$/, '');
+    }
     function mediaOf(review){
-      var out = [];
+      var out = [], renditions = {}, order = [];
       (review.images || []).concat(review.videos || []).forEach(function(entry){
         var urls = String(entry).split(';').map(function(u){ return u.trim(); })
           .filter(function(u){ return u.indexOf('https://') === 0; });
         urls.filter(isVideoUrl).forEach(function(u){ out.push({ url: u, video: true }); });
-        var photos = urls.filter(function(u){ return !isVideoUrl(u); });
-        var tokens = ['_1024pxWide', '_360pxWide', '_thumb'];
+        urls.filter(function(u){ return !isVideoUrl(u); }).forEach(function(u){
+          var key = assetKey(u);
+          if (!renditions[key]) { renditions[key] = []; order.push(key); }
+          renditions[key].push(u);
+        });
+      });
+      var tokens = ['_1024pxWide', '_360pxWide', '_thumb'];
+      order.forEach(function(key){
         for (var i = 0; i < tokens.length; i++) {
-          var hit = photos.filter(function(u){ return u.indexOf(tokens[i]) > -1; })[0];
+          var hit = renditions[key].filter(function(u){ return u.indexOf(tokens[i]) > -1; })[0];
           if (hit) { out.push({ url: hit, video: false }); break; }
         }
       });
@@ -823,8 +906,9 @@ Keeps sunglasses in place while running - love it 😊</p>
     function collect(item){
       var review = item.review.products[0];
       mediaOf(review).forEach(function(media){
-        if (shown[media.url]) return;
-        shown[media.url] = true;
+        var key = assetKey(media.url);
+        if (shown[key]) return;
+        shown[key] = true;
         queue.push({ media: media, item: item, review: review });
       });
     }
@@ -892,23 +976,32 @@ Keeps sunglasses in place while running - love it 😊</p>
       more.textContent = more.getAttribute(collapsed ? 'data-more' : failed ? 'data-retry' : 'data-less');
       more.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     }
-    function fillQueue(){
-      if (queue.length >= BATCH || finished) return Promise.resolve();
-      return nextWindow().then(fillQueue);
+    // Moves queued media into the next batch, dropping copies. Keeps reading older windows until
+    // the batch is full or history ends, so a run of copies cannot stall the gallery.
+    function fillBatch(){
+      if (unique.length >= BATCH) return Promise.resolve();
+      if (!queue.length) return finished ? Promise.resolve() : nextWindow().then(fillBatch);
+      var next = queue.splice(0, BATCH - unique.length);
+      return Promise.all(next.map(function(entry){ return identify(entry.media.url, entry.media.video); }))
+        .then(function(keys){
+          keys.forEach(function(key, i){ if (isNew(key)) unique.push(next[i]); });
+          return fillBatch();
+        });
     }
+    function exhausted(){ return finished && !queue.length && !unique.length; }
     function nearBottom(){ return sentinel.getBoundingClientRect().top < window.innerHeight + 300; }
     function loadBatch(){
-      if (!live || loading || (finished && !queue.length)) return;
+      if (!live || loading || exhausted()) return;
       loading = true; failed = false;
       setStatus(labels.loading);
       updateButton();
-      fillQueue().catch(function(error){
+      dedupeInitial().then(fillBatch).catch(function(error){
         failed = true;
         console.warn('[stacktome-reviews] gallery could not load more:', error);
       }).then(function(){
         loading = false;
-        queue.splice(0, BATCH).forEach(function(entry){ grid.appendChild(tile(entry)); });
-        setStatus(failed ? labels.error : (finished && !queue.length) ? labels.end : '');
+        unique.splice(0, BATCH).forEach(function(entry){ grid.appendChild(tile(entry)); });
+        setStatus(failed ? labels.error : exhausted() ? labels.end : '');
         updateButton();
         // The observer only reports changes, so keep going while the end is still on screen.
         if (!failed) setTimeout(autoLoad, 250);
